@@ -1,0 +1,2 @@
+-- Pega aquí los INSERT de Mockaroo para "Cliente".
+-- Usa los IDs de cliente acordados y reserva al menos cinco nombres que empiecen con R.

@@ -1,0 +1,2 @@
+-- i. Clientes cuyo nombre empiece con R.
+-- Escribe aquí el SELECT y comprueba que devuelva al menos cinco filas.

@@ -1,0 +1,3 @@
+-- Pega aquí los INSERT de Mockaroo para "Encargado de premios".
+-- Usa IDs de sucursales existentes, CURP y RFC únicos y los horarios que permite el DDL.
+-- Publica las CURP sintéticas en claves.md para canjes.

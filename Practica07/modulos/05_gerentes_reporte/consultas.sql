@@ -1,0 +1,2 @@
+-- iii. Gerentes que hayan nacido en noviembre.
+-- Escribe aquí el SELECT y comprueba que devuelva al menos cinco filas.

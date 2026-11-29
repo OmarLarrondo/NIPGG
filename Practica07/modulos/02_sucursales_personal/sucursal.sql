@@ -1,0 +1,2 @@
+-- Pega aquí los INSERT de Mockaroo para "SUCURSAL".
+-- Usa los IDs de sucursal acordados en el README.md interno de Practica07.

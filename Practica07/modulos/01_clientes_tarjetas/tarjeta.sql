@@ -1,0 +1,3 @@
+-- Pega aquí los INSERT de Mockaroo para "Tarjeta".
+-- Usa una tarjeta por cliente y CURP de "Cajero".
+-- Conserva los pares ("idCliente", "numeroTarjeta") acordados con el módulo de recargas.

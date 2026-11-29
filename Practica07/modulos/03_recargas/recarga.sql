@@ -1,0 +1,3 @@
+-- Pega aquí los INSERT de Mockaroo para "RECARGA".
+-- Usa pares de "Tarjeta", IDs de "SUCURSAL" y CURP de "Cajero".
+-- La llave primaria combina cliente, tarjeta, sucursal, ID de recarga y CURP.

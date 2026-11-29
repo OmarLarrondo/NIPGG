@@ -1,0 +1,2 @@
+-- Pega aquí los INSERT de Mockaroo para "Genrente", así se llama la tabla en el DDL.
+-- Usa IDs de sucursales existentes e incluye al menos cinco nacimientos en noviembre.

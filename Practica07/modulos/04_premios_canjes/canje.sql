@@ -1,0 +1,3 @@
+-- Pega aquí los INSERT de Mockaroo para "Canje".
+-- Usa IDs de "SUCURSAL", "Cliente" y "Premio", y CURP de "Encargado de premios".
+-- Incluye al menos cinco fechas del 2 de octubre al 2 de noviembre de 2026, inclusive.

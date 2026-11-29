@@ -1,0 +1,2 @@
+-- v. Todas las recargas registradas.
+-- Escribe aquí el SELECT y comprueba que devuelva al menos cinco filas.

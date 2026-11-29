@@ -1,0 +1,2 @@
+-- Pega aquí los INSERT de Mockaroo para "Premio".
+-- Incluye al menos cinco premios con rango de edad juvenil y más de 2000 puntos necesarios.
