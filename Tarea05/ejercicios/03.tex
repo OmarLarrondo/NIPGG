@@ -1,8 +1,93 @@
 \section{Relación Pedido}
+\begin{multline*}
+\text{Pedido} = \{ \text{ID\_Producto}, \text{Nombre\_Producto}, \text{ID\_Cliente}, \text{Nombre\_Cliente}, \text{Fecha\_Pedido}, \\
+\text{Precio\_Articulo}, \text{Cantidad\_Articulos}, \text{IVA}, \text{Total\_Bruto}, \text{Total\_Neto} \}
+\end{multline*}
+Para las \textbf{preguntas siguientes}, se hacen las \textbf{siguientes suposiciones}:
+\begin{itemize}
+    \item El \textbf{valor del impuesto al valor agregado (\textit{IVA})} puede variar según el \textbf{producto} (por ejemplo, \textbf{8\%} para \textbf{libros}, \textbf{16\%} para \textbf{artículos de lujo}).
+    \item El \textbf{\textit{Total\_Bruto}} es el \textbf{\textit{Total\_Neto}} más el \textbf{\textit{IVA}}.
+    \item El \textbf{\textit{Total\_Neto}} es el \textbf{\textit{Precio\_Articulo}} multiplicado por \textbf{\textit{Cantidad\_Articulos}}.
+    \item Los \textbf{\textit{pedidos}} de un \textbf{mismo día} se combinan. Solo hay \textbf{un pedido por cliente} y \textbf{por día}.
+    \item Un \textbf{pedido} de un cliente en un día determinado puede constar de \textbf{varios productos}.
+    \item Las \textbf{propiedades} no cambian con el tiempo; todo se escribe una sola vez.
+\end{itemize}
+
 \subsection*{a) Dependencias funcionales}
-% Vinculen las dependencias con los supuestos del enunciado.
-\pendiente
+
+\textbf{Dependencias Funcionales Explícitas:}
+\begin{itemize}
+    \item \textbf{Producto:} El identificador del producto determina el nombre, su precio y su IVA (ya que el IVA varía según el producto).
+    \[
+    ID\_Producto \to Nombre\_Producto, Precio\_Articulo, IVA
+    \]
+    
+    \item \textbf{Cliente:} El identificador del cliente determina su nombre.
+    \[
+    ID\_Cliente \to Nombre\_Cliente
+    \]
+    
+    \item \textbf{Cálculo del Total Neto:} El total neto es el precio del artículo por la cantidad.
+    \[
+    Precio\_Articulo, Cantidad\_Articulos \to Total\_Neto
+    \]
+    
+    \item \textbf{Cálculo del Total Bruto:} El total bruto es el total neto más el IVA.
+    \[
+    Total\_Neto, IVA \to Total\_Bruto
+    \]
+\end{itemize}
+\textbf{Dependencias Funcionales Implícitas:}
+\begin{itemize}
+    \item Dado que una línea de pedido se compone de un producto, un cliente y una fecha, y la cantidad es un valor único para esa línea:
+    \[
+    ID\_Cliente, Fecha\_Pedido, ID\_Producto \to Cantidad\_Articulos
+    \]
+    
+    \item Por transitividad y aumentación (usando \(ID\_Producto \to Precio\_Articulo\)):
+    \[
+    ID\_Producto, Cantidad\_Articulos \to Total\_Neto
+    \]
+    \[
+    ID\_Producto, Cantidad\_Articulos, IVA \to Total\_Bruto
+    \]
+\end{itemize}
+\textbf{Dependencia Multivaluada (MVD):}
+El enunciado indica que un pedido puede constar de varios productos. Esto genera una dependencia multivaluada:
+\[
+ID\_Cliente, Fecha\_Pedido \twoheadrightarrow ID\_Producto
+\]
+
 
 \subsection*{b) Llaves candidatas}
-% Justifiquen la cobertura de atributos y la minimalidad de cada llave.
-\pendiente
+Sabemos que aquellos atributos que no aparecen en el lado derecho (RHS) de ninguna DF no trivial deben formar parte de \textbf{todas} las llaves candidatas.
+Revisando las DFs principales:
+\begin{itemize}
+    \item \(ID\_Producto\): No está en el RHS.
+    \item \(ID\_Cliente\): No está en el RHS.
+    \item \(Fecha\_Pedido\): No está en el RHS.
+\end{itemize}
+
+Llave candidata propuesta:
+\[
+K = \{ID\_Cliente, Fecha\_Pedido, ID\_Producto\}
+\]
+
+Ahora debemos calcular \(K^{+}\) para comprobar si determina a todos los atributos de la relación.
+
+\begin{align*}
+K &= \{ID\_Cliente, Fecha\_Pedido, ID\_Producto\} \\
+K^{+} &= \{ID\_Cliente, Fecha\_Pedido, ID\_Producto\} && \text{(Reflexividad)} \\
+&\cup \{Nombre\_Cliente\} && \text{(por } ID\_Cliente \to Nombre\_Cliente \text{)} \\
+&\cup \{Nombre\_Producto, Precio\_Articulo, IVA\} && \text{(por } ID\_Producto \to Nombre\_Producto, Precio\_Articulo, IVA \text{)} \\
+&\cup \{Cantidad\_Articulos\} && \text{(por DF implícita de la línea de pedido)} \\
+&\cup \{Total\_Neto\} && \text{(por } Precio\_Articulo, Cantidad\_Articulos \to Total\_Neto \text{)} \\
+&\cup \{Total\_Bruto\} && \text{(por } Total\_Neto, IVA \to Total\_Bruto \text{)}
+\end{align*}
+
+Como \(K^{+}\) contiene todos los atributos de la relación \(Pedido\), \(K\) es una \textbf{superllave}. 
+Además, como ninguno de los atributos de \(K\) puede ser eliminado sin perder la capacidad de determinar el resto de la relación 
+(es decir, \(ID\_Cliente\), \(Fecha\_Pedido\) e \(ID\_Producto\) son indispensables), \(K\) es una \textbf{llave candidata}
+\[
+\text{Llave Candidata} = \{ID\_Cliente, Fecha\_Pedido, ID\_Producto\}
+\]
