@@ -1,6 +1,211 @@
-\subsection{Premios y canjes}
-
 % Por cada tabla, indica cuántas filas generaste y qué tipos de campo, fórmulas o listas usaste en Mockaroo.
 % Explica cómo generaste los rangos de edad, los puntos y las fechas de los canjes.
 % Indica cómo reservaste premios y canjes que cumplan los filtros y cómo asignaste sus llaves foráneas.
 % Indica el formato de exportación y el nombre de los archivos generados.
+\subsection{Premios y canjes}
+
+\subsubsection{Generación de premios}
+
+Para generar los registros de la tabla \texttt{Premio} se utilizó Mockaroo, obteniendo un total de 150 tuplas, las cuales fueron exportadas en formato SQL en el archivo \texttt{premio.sql}.
+
+La generación se realizó mediante campos de tipo \textit{Row Number} y \textit{Formula}. También se utilizaron campos auxiliares para
+calcular los puntos necesarios, la categoría y el rango de edad antes de generar los valores definitivos. Estos campos auxiliares
+se identificaron mediante el prefijo \texttt{\_\_}, por lo que no forman parte de los registros exportados.
+
+Los campos utilizados fueron los siguientes:
+
+\begin{itemize}
+    \item \textbf{idPremio:} se utilizó un campo de tipo \textit{Row Number},para generar identificadores consecutivos desde 1.
+
+    \item \textbf{\_\_idPremio:} campo auxiliar de tipo \textit{Row Number} utilizado para realizar los cálculos relacionados con la distribución de los registros.
+
+    \item \textbf{\_\_puntos:} campo auxiliar de tipo \textit{Formula}, utilizado para generar los puntos necesarios para cada premio.
+
+    \item \textbf{\_\_categoría:} campo auxiliar de tipo \textit{Formula}, utilizado para determinar la categoría correspondiente según los puntos generados.
+
+    \item \textbf{\_\_rangoEdad:} campo auxiliar de tipo \textit{Formula}, utilizado para asignar el rango de edad correspondiente.
+
+    \item \textbf{puntosNecesarios:} se obtuvo directamente del valor calculado en \texttt{\_\_puntos}.
+
+    \item \textbf{valorAproximado:} se calculó dividiendo los puntos necesarios entre dos, siguiendo la relación establecida en el caso de uso.
+
+    \item \textbf{nombre:} se utilizó una fórmula condicional que selecciona el nombre del premio de acuerdo con su categoría y rango de edad.
+
+    \item \textbf{categoría y rangoEdad:} se obtuvieron de los respectivos campos auxiliares.
+\end{itemize}
+
+\paragraph{Generación de puntos.}
+
+Para generar los puntos necesarios se utilizó una fórmula condicional que toma como referencia el identificador auxiliar \texttt{\_\_idPremio}. Mediante el operador módulo (\texttt{\%}) se divide la generación en grupos de registros, permitiendo establecer diferentes intervalos de puntos.
+
+Los intervalos utilizados fueron:
+
+\begin{itemize}
+    \item Premios bajos: de 20 a 1000 puntos.
+    \item Premios medios: de 1001 a 3999 puntos. 
+    \item Premios grandes: de 4000 puntos en adelante.
+\end{itemize}
+
+Para generar valores aleatorios dentro de estos intervalos se utilizó la función \texttt{random()}. Se emplearon incrementos
+de dos unidades para obtener cantidades pares, lo que permite calcular el valor aproximado sin obtener decimales.
+
+\begin{verbatim}
+if (field("__idPremio") - 1) % 50 < 20 then
+    20 + 2 * random(0, 490)
+elsif (field("__idPremio") - 1) % 50 < 40 then
+    if field("__idPremio") > 50 and field("__idPremio") <= 100 then
+        2002 + 2 * random(0, 998)
+    else
+        1002 + 2 * random(0, 1498)
+    end
+else
+    4000 + 2 * random(0, 4000)
+end
+\end{verbatim}
+
+\paragraph{Clasificación por categoría.}
+
+La categoría se determinó mediante una fórmula que evalúa el valor de \texttt{\_\_puntos}. Si los puntos son menores o iguales a 1000, se asigna la categoría \textit{Premios Bajos}; si se encuentran entre 1001 y 3999, se asigna \textit{Premios Medios}; y si son iguales o superiores a 4000, se asigna \textit{Premios Grandes}.
+
+\begin{verbatim}
+if field("__puntos") <= 1000 then
+    "Premios Bajos"
+elsif field("__puntos") <= 3999 then
+    "Premios Medios"
+else
+    "Premios Grandes"
+end
+\end{verbatim}
+
+\paragraph{Clasificación por rango de edad.}
+
+Para distribuir los premios entre los tres rangos de edad se utilizó el identificador auxiliar \texttt{\_\_idPremio}. Los primeros 50 registros se asignaron al rango \textit{Infantil}, los siguientes 50 al rango \textit{Juvenil} y los últimos 50 al rango \textit{Adulto}.
+
+De esta manera se obtuvieron 50 premios para cada rango de edad.
+
+\begin{verbatim}
+if field("__idPremio") <= 50 then
+    "Infantil"
+elsif field("__idPremio") <= 100 then
+    "Juvenil"
+else
+    "Adulto"
+end
+\end{verbatim}
+
+\paragraph{Generación de nombres.}
+
+El nombre de cada premio se generó mediante una fórmula condicional anidada que evalúa primero el rango de edad y posteriormente la categoría.
+
+Para cada combinación se definió una lista de cinco nombres posibles. La selección se realiza utilizando el identificador auxiliar y el operador módulo (\texttt{\% 5}), de manera que los nombres se distribuyen entre las opciones disponibles. Esto permite que los premios sean coherentes con su clasificación.
+
+Por ejemplo, para el rango infantil se incluyen juguetes y materiales recreativos, mientras que para el rango adulto se incluyen artículos de uso personal, accesorios y dispositivos electrónicos.
+
+\begin{verbatim}
+if field("__rangoEdad") == "Infantil" then
+
+    if field("__categoría") == "Premios Bajos" then
+        ["Golosinas", "Carrito pequeño", "Rompecabezas infantil",
+         "Lápices de colores", "Pelota pequeña"]
+         [(field("__idPremio") - 1) % 5]
+
+    elsif field("__categoría") == "Premios Medios" then
+        ["Peluche gigante", "Bicicleta infantil", "Set de construcción",
+         "Patines infantiles", "Juego de mesa infantil"]
+         [(field("__idPremio") - 1) % 5]
+
+    else
+        ["Tableta infantil", "Consola portátil", "Bicicleta de marca",
+         "Casa de juegos", "Kit electrónico educativo"]
+         [(field("__idPremio") - 1) % 5]
+    end
+
+elsif field("__rangoEdad") == "Juvenil" then
+
+    if field("__categoría") == "Premios Bajos" then
+        ["Golosinas", "Balón sencillo", "Juego de cartas",
+         "Cuaderno de dibujo", "Accesorio deportivo"]
+         [(field("__idPremio") - 1) % 5]
+
+    elsif field("__categoría") == "Premios Medios" then
+        ["Peluche gigante", "Artículo deportivo",
+         "Set de construcción tipo Lego", "Audífonos",
+         "Mochila deportiva"]
+         [(field("__idPremio") - 1) % 5]
+
+    else
+        ["Consola portátil", "Audífonos de marca", "Bocina Bluetooth",
+         "Tableta", "Reloj inteligente"]
+         [(field("__idPremio") - 1) % 5]
+    end
+
+else
+
+    if field("__categoría") == "Premios Bajos" then
+        ["Taza", "Libreta", "Llavero", "Termo sencillo",
+         "Accesorio de escritorio"]
+         [(field("__idPremio") - 1) % 5]
+
+    elsif field("__categoría") == "Premios Medios" then
+        ["Mochila", "Artículo deportivo", "Audífonos",
+         "Bocina Bluetooth", "Juego de mesa"]
+         [(field("__idPremio") - 1) % 5]
+
+    else
+        ["Tableta", "Reloj inteligente", "Consola portátil",
+         "Audífonos de marca", "Dispositivo electrónico"]
+         [(field("__idPremio") - 1) % 5]
+    end
+
+end
+\end{verbatim}
+
+\paragraph{Relación entre puntos y valor aproximado.}
+
+El valor aproximado se calculó utilizando la siguiente expresión:
+
+\[
+    valorAproximado =
+    \frac{puntosNecesarios}{2}
+\]
+
+Esta operación mantiene la relación del 50\% establecida en el caso de uso.
+
+\paragraph{Distribución de los registros.}
+
+La distribución final de los 150 premios generados fue la siguiente:
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Rango de edad} &
+\textbf{Premios bajos} &
+\textbf{Premios medios} &
+\textbf{Premios grandes} \\
+\hline
+Infantil & 20 & 20 & 10 \\
+Juvenil  & 20 & 20 & 10 \\
+Adulto   & 20 & 20 & 10 \\
+\hline
+Total    & 60 & 60 & 30 \\
+\hline
+\end{tabular}
+\end{center}
+
+Adicionalmente, se verificó que existieran premios juveniles con más de 2000 puntos, cumpliendo con la condición solicitada para las consultas de la práctica. Se generaron 30 registros que cumplen dicha condición.
+
+\subsubsection{Generación de canjes}
+
+\subsubsection{Archivos generados}
+
+Se cuenta con los siguientes archivos:
+
+\begin{itemize}
+    \item \texttt{premio.sql}: contiene las 150 tuplas generadas para la tabla \texttt{Premio}, exportadas desde Mockaroo en formato SQL.
+
+    \item \texttt{consultas.sql}: contiene las consultas correspondientes a los filtros solicitados para las tablas \texttt{Premio} y \texttt{Canje}.
+
+    \item \texttt{canje.sql}: contiene las 150 tuplas generadas para la tabla \texttt{Canje}, exportadas desde Mockaroo en formato SQL.
+\end{itemize}
+
+Para la exportación de los registros se conservaron los nombres de las tablas y columnas definidos en el DDL de la Práctica 06, incluyendo el uso de comillas dobles para respetar las mayúsculas y los acentos de los identificadores en PostgreSQL.
