@@ -5,17 +5,17 @@
 % Indica cómo generaste los montos, fechas y métodos de abono.
 % Indica el formato de exportación y el nombre de los archivos generados.
 
-Para la población de la tabla \texttt{"RECARGA"} se generaron un total de \textbf{150 filas} utilizando la herramienta \textbf{Mockaroo}. 
+Para la población de la tabla "RECARGA" se generaron un total de \textbf{150 filas} utilizando la herramienta \textbf{Mockaroo}. 
 
 \subsubsection{Configuración de Campos y Fórmulas en Mockaroo}
 Para respetar las restricciones del DDL y las reglas de integridad del equipo, se configuraron los siguientes tipos de campo:
 \begin{itemize}
     \item \texttt{idCliente}: Tipo \textit{Number}, con valores aleatorios entre 1 y 150.
-    \item \texttt{numeroTarjeta}: Tipo \textit{Formula}. Se utilizó la fórmula \texttt{this.idCliente + 10000} para garantizar que el par exacto \texttt{(idCliente, numeroTarjeta)} exista en la tabla \texttt{Tarjeta} y no viole la llave foránea compuesta.
+    \item \texttt{numeroTarjeta}: Tipo \textit{Formula}, Se utilizó la fórmula \texttt{this.idCliente + 10000} para garantizar que el par exacto 
+    (idCliente, numeroTarjeta) exista en la tabla Tarjeta y no viole la llave foránea compuesta.
     \item \texttt{idSucursal}: Tipo \textit{Number}, con valores aleatorios entre 1 y 150, respetando el rango asignado por el equipo.
     \item \texttt{idRecarga}: Tipo \textit{Number} secuencial (del 1 al 150) para evitar duplicados en la llave primaria compuesta.
-    % Modificar la linea siguiente una vez que se tenga la lista de CURP reales de los cajeros.
-    \item \texttt{CURP}: Tipo \textit{Regex}. Se usó la expresión regular \texttt{[A-Z]\{4\}[0-9]\{6\}[HM][A-Z]\{5\}[0-9A-Z]\{2\}} para cumplir con el CHECK del DDL. \textit{(Nota: Estas CURP son temporales y deberán ser sustituidas por las publicadas en claves.md por el Integrante 2)}.
+    \item \texttt{CURP}: Tipo \textit{Regex}, Se usó la expresión regular \\\texttt{[A-Z]\{4\}[0-9]\{6\}[HM][A-Z]\{5\}[0-9A-Z]\{2\}}. Posteriormente, estos valores fueron reemplazados por las CURP reales de \texttt{cajero.sql}, garantizando así la integridad referencial de la llave foránea.
     \item \texttt{monto}: Tipo \textit{Number}, generando valores enteros aleatorios entre 50 y 1000.
     \item \texttt{fecha}: Tipo \textit{Date}, con fechas aleatorias durante el año 2026 (formato YYYY-MM-DD).
     \item \texttt{hora}: Tipo \textit{Time}, generando horas aleatorias en formato HH:mm:ss.
@@ -26,8 +26,7 @@ Para respetar las restricciones del DDL y las reglas de integridad del equipo, s
 \begin{itemize}
     \item \textbf{Pares Cliente-Tarjeta:} Se usó la fórmula mencionada para asegurar que si el cliente es el \texttt{id 1}, su tarjeta sea la \texttt{10001}. Esto garantiza la integridad referencial con el módulo 1.
     \item \textbf{Sucursales:} Se asignaron IDs del 1 al 150 de forma aleatoria, asegurando que coincidan con las sucursales cargadas previamente.
-        % Modificar la linea siguiente una vez que se tenga la lista de CURP reales de los cajeros.
-    \item \textbf{CURP de Cajeros:} Se generaron CURPs sintéticas con el patrón correcto. Al cargar el archivo \texttt{claves.md}, se realizará un reemplazo masivo en el script para asociar cada recarga a un cajero real.
+    \item \textbf{CURP de Cajeros:} Se asignaron las CURPs para asociar cada recarga a un cajero real.
     \item \textbf{Montos, Fechas y Métodos:} Los montos y fechas se generaron con distribuciones aleatorias dentro de rangos lógicos, mientras que el método de abono se eligió de la lista personalizada para simular los distintos tipos de pago.
 \end{itemize}
 
