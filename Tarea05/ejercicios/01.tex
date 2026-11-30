@@ -1,8 +1,58 @@
 \section{Preguntas de repaso}
 \begin{enumerate}
-  \item Join sin pérdida y preservación de dependencias funcionales. \pendiente
-  \item Definición de dependencia funcional. \pendiente
-  \item Dependencias que implica la llave \(A\) en \(R(A,B,C)\). \pendiente
-  \item Forma normal y objetivo de la normalización. \pendiente
-  \item Cuándo conviene 3NF frente a BCNF. \pendiente
+  \item \textbf{Join sin pérdida y preservación de dependencias funcionales.}
+  Una descomposición de \(R\) en \(R_1,\ldots,R_n\) tiene join sin pérdida si,
+  para toda instancia válida \(r\), la reunión natural de sus proyecciones
+  reconstruye exactamente \(r\):
+  \[
+    r = \pi_{R_1}(r) \bowtie \cdots \bowtie \pi_{R_n}(r).
+  \]
+  Así se evita generar tuplas espurias. La descomposición preserva las
+  dependencias si las proyecciones \(F_i\) de \(F^{+}\) sobre cada \(R_i\)
+  implican juntas todas las dependencias originales, es decir,
+  \((F_1 \cup \cdots \cup F_n)^{+} = F^{+}\). Esto permite comprobar las
+  restricciones en las relaciones descompuestas sin reunirlas.
+
+  \item \textbf{Dependencia funcional.}
+  Para conjuntos de atributos \(X,Y \subseteq R\), la dependencia
+  \(X \to Y\) establece que dos tuplas que coinciden en \(X\) también
+  coinciden en \(Y\). Formalmente, en toda instancia válida \(r\) de \(R\),
+  \[
+    \forall t_1,t_2 \in r,\qquad
+    t_1[X]=t_2[X] \;\Longrightarrow\; t_1[Y]=t_2[Y].
+  \]
+
+  \item \textbf{Dependencias que implica la llave \(A\) en \(R(A,B,C)\).}
+  Como \(A\) es llave, \(A^{+}=\{A,B,C\}\). En particular,
+  \(A\to B\), \(A\to C\) y \(A\to BC\). Todo conjunto que contiene
+  \(A\) es superllave. Las dependencias no triviales con lado derecho
+  de un solo atributo que se deducen son
+  \[
+    A\to B,\qquad A\to C,\qquad AB\to C,\qquad AC\to B.
+  \]
+  En general, \(X\to Y\) queda implicada exactamente cuando \(A\in X\)
+  o \(Y\subseteq X\), para \(X,Y\subseteq\{A,B,C\}\). Esto incluye las
+  dependencias triviales y las de lado derecho compuesto. Si \(X\) no contiene
+  \(A\), se pueden construir dos tuplas con distinto \(A\) que coincidan
+  en \(X\) y difieran en cualquier atributo de \(Y\setminus X\).
+
+  \item \textbf{Forma normal y objetivo de la normalización.}
+  Una forma normal es un conjunto de condiciones que debe satisfacer
+  un esquema relacional, según sus llaves y las dependencias entre sus
+  atributos. Normalizar busca reducir la redundancia y evitar anomalías
+  de inserción, eliminación y actualización. Cuando se descompone una
+  relación, se busca conservar el join sin pérdida y, si es posible,
+  preservar las dependencias.
+
+  \item \textbf{Cuándo elegir 3NF.}
+  Conviene usar 3NF cuando se necesita preservar las dependencias
+  funcionales y una descomposición en BCNF obligaría a reunir relaciones
+  para verificar alguna de ellas. La síntesis en 3NF permite obtener
+  una descomposición con join sin pérdida que preserva las dependencias.
+  Por ejemplo, en \(R(A,B,C)\) con \(AB\to C\) y \(C\to B\), las
+  llaves candidatas son \(AB\) y \(AC\). El esquema cumple 3NF porque
+  \(B\) pertenece a una llave candidata, pero \(C\to B\) viola BCNF
+  porque \(C\) no es superllave. La descomposición en \(BC\) y \(AC\)
+  tiene join sin pérdida, pero las dependencias proyectadas no permiten
+  deducir \(AB\to C\).
 \end{enumerate}

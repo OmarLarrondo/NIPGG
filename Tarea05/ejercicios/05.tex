@@ -1,14 +1,49 @@
 \section{Cerraduras, superllaves y llaves candidatas}
-% Marquen V o F y justifiquen todas las sentencias falsas.
-\noindent\begin{tabularx}{\linewidth}{@{}r >{\raggedright\arraybackslash}X c c X@{}}
+Para \(R(A,B,C,D,E,G)\), se tiene el conjunto de dependencias
+\[
+  \begin{aligned}
+    F=\{&AB\to C,\ BC\to D,\ D\to EG,\ CG\to BD,\\
+        &C\to A,\ ACD\to B,\ BE\to C,\ CE\to AG\}.
+  \end{aligned}
+\]
+
+La cerradura de \(BC\) incluye los atributos iniciales \(B\) y \(C\).
+Aplicando \(C\to A\), \(BC\to D\) y \(D\to EG\), se obtiene
+\[
+  \{B,C\}
+  \xrightarrow{C\to A}\{A,B,C\}
+  \xrightarrow{BC\to D}\{A,B,C,D\}
+  \xrightarrow{D\to EG}\{A,B,C,D,E,G\}.
+\]
+
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\linewidth}
+    {@{}r >{\raggedright\arraybackslash}p{0.29\linewidth} c c
+    >{\raggedright\arraybackslash}X@{}}
   \hline
   Núm. & Sentencia & V & F & Justificación \\
   \hline
-  1 & \( (BC)^{+} = \{A,D,E,G\} \) & & & \\
-  2 & \( (BC)^{+} \) contiene todos los atributos de \(R\) & & & \\
-  3 & \( (AC)^{+} = \{A,C\} \) & & & \\
-  4 & \(ABC\) es superllave de \(R\) & & & \\
-  5 & \(ABC\) es llave candidata de \(R\) & & & \\
-  6 & \(BC\) es la única llave candidata de \(R\) & & & \\
+  1 & \((BC)^{+}=\{A,D,E,G\}\) & & \(\times\) &
+      Faltan los atributos iniciales \(B\) y \(C\). \\
+  2 & \((BC)^{+}\) contiene todos los atributos de \(R\) & \(\times\) & &
+      El cálculo de la cerradura da \(\{A,B,C,D,E,G\}\). \\
+  3 & \((AC)^{+}=\{A,C\}\) & \(\times\) & &
+      Solo se puede aplicar \(C\to A\), y \(A\) ya está en el conjunto. \\
+  4 & \(ABC\) es superllave de \(R\) & \(\times\) & &
+      Como \(ABC\) contiene a \(BC\), su cerradura también cubre todo \(R\). \\
+  5 & \(ABC\) es llave candidata de \(R\) & & \(\times\) &
+      No es mínima. Al quitar \(A\) queda \(BC\), que sigue siendo superllave. \\
+  6 & \(BC\) es la única llave candidata de \(R\) & & \(\times\) &
+      \(CG\) también es llave candidata, como se comprueba abajo. \\
   \hline
 \end{tabularx}\par
+\endgroup
+
+\medskip
+\(BC\) es llave candidata, pues \(B^{+}=\{B\}\) y \(C^{+}=\{A,C\}\).
+También lo es \(CG\). A partir de \(CG\), la dependencia \(CG\to BD\)
+agrega \(B\) y \(D\), \(C\to A\) agrega \(A\) y \(D\to EG\)
+agrega \(E\). Así, \((CG)^{+}=\{A,B,C,D,E,G\}\). Como
+\(C^{+}=\{A,C\}\) y \(G^{+}=\{G\}\), ninguno de sus atributos
+se puede quitar.

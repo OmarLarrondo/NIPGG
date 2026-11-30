@@ -1,8 +1,49 @@
 \section{Contraejemplos}
-% Incluyan tablas de datos y señalen qué tuplas refutan cada conclusión.
 \begin{enumerate}
   \renewcommand{\labelenumi}{\alph{enumi})}
-  \item A partir de \(A \to B\). \pendiente
-  \item A partir de \(AB \to C\). \pendiente
-  \item A partir de \(AB \to C\) y \(A \to C\). \pendiente
+
+  \item \textbf{De \(A\to B\) no se sigue \(B\to A\).}
+  El único par de tuplas con el mismo \(A\), \(t_1\) y \(t_2\),
+  también coincide en \(B\). En cambio, \(t_1\) y \(t_3\) tienen
+  \(B=x\) y valores distintos de \(A\).
+  \begin{center}
+    \begin{tabular}{c|ccc}
+      Tupla & \(A\) & \(B\) & \(C\) \\
+      \hline
+      \(t_1\) & 1 & \(x\) & 0 \\
+      \(t_2\) & 1 & \(x\) & 1 \\
+      \(t_3\) & 2 & \(x\) & 0
+    \end{tabular}
+  \end{center}
+
+  \item \textbf{De \(AB\to C\) no se siguen \(A\to C\) ni \(B\to C\).}
+  Cada par \((A,B)\) es distinto, de modo que \(AB\to C\) se cumple.
+  Las tuplas \(t_1\) y \(t_2\) tienen el mismo \(A\) con distinto \(C\),
+  lo que refuta \(A\to C\). Las tuplas \(t_1\) y \(t_3\) tienen
+  el mismo \(B\) con distinto \(C\), lo que refuta \(B\to C\).
+  \begin{center}
+    \begin{tabular}{c|ccc}
+      Tupla & \(A\) & \(B\) & \(C\) \\
+      \hline
+      \(t_1\) & 1 & \(x\) & 0 \\
+      \(t_2\) & 1 & \(y\) & 1 \\
+      \(t_3\) & 2 & \(x\) & 1
+    \end{tabular}
+  \end{center}
+
+  \item \textbf{De \(AB\to C\) y \(A\to C\) no se sigue \(B\to C\).}
+  Las tuplas \(t_1\) y \(t_2\) coinciden en \(A\) y en \(C\).
+  Como cada valor de \(A\) tiene un solo valor de \(C\), se cumple
+  \(A\to C\) y también \(AB\to C\), pues coincidir en \(AB\)
+  implica coincidir en \(A\). Las tuplas \(t_1\) y \(t_3\)
+  tienen \(B=x\) y distinto \(C\), lo que refuta \(B\to C\).
+  \begin{center}
+    \begin{tabular}{c|ccc}
+      Tupla & \(A\) & \(B\) & \(C\) \\
+      \hline
+      \(t_1\) & 1 & \(x\) & 0 \\
+      \(t_2\) & 1 & \(y\) & 0 \\
+      \(t_3\) & 2 & \(x\) & 1
+    \end{tabular}
+  \end{center}
 \end{enumerate}
