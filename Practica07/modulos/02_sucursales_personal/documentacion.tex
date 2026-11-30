@@ -1,6 +1,89 @@
 \subsection{Sucursales y personal}
 
-% Por cada tabla, indica cuántas filas generaste y qué tipos de campo, fórmulas o listas usaste en Mockaroo.
-% Explica cómo generaste IDs de sucursal y CURP y RFC sintéticos únicos para cajeros y encargados.
-% Indica cómo asignaste sucursales y horarios válidos y cómo compartiste las llaves.
-% Indica el formato de exportación y el nombre de los archivos generados.
+
+\subsection{Sucursales}
+
+Para la población de la tabla \texttt{"SUCURSAL"} se generaron un total de 150 filas utilizando la herramienta \textbf{Mockaroo}.
+
+\subsubsection{Configuración de Campos en Mockaroo}
+De acuerdo con los tipos de datos definidos en el DDL, se configuraron los siguientes tipos de campo:
+\begin{itemize}
+    \item \texttt{idSucursal}: Tipo \textit{Row Number}, con valores enteros consecutivos a partir del 1.
+    \item \texttt{nombre}: Tipo \textit{Custom List}, con los valores Sucursal Centro, Sucursal Norte, Sucursal Sur y Sucursal Oriente.
+    \item \texttt{teléfono}: Tipo \textit{Regular Expression}. Se utilizó la expresión \texttt{55[0-9]\{8\}} para generar números de diez dígitos.
+    \item \texttt{calle}: Tipo \textit{Custom List}, con los valores Reforma, Juárez, Hidalgo y Allende.
+    \item \texttt{númeroExterior}: Tipo \textit{Number}, con valores enteros entre 1 y 999.
+    \item \texttt{númeroInterior}: Tipo \textit{Number}, con valores enteros entre 1 y 50.
+    \item \texttt{colonia}: Tipo \textit{Custom List}, con los valores Roma, Condesa, Del Valle, Narvarte y Polanco.
+    \item \texttt{estado}: Tipo \textit{Custom List}, con los valores Ciudad de México, Estado de México, Puebla y Jalisco.
+\end{itemize}
+
+
+\subsubsection{Selección de Llaves y Datos}
+\begin{itemize}
+    \item \textbf{Llave primaria:} Se definió \texttt{idSucursal} como llave primaria, con valores consecutivos para evitar repeticiones.
+    \item \textbf{Orden de carga:} La tabla \texttt{"SUCURSAL"} se debe poblar antes que \texttt{"Cajero"} y \texttt{"Encargado de premios"}, ya que estas hacen referencia a sus identificadores.
+    \item \textbf{Datos sintéticos:} Los nombres, teléfonos y direcciones son datos de prueba generados de manera aleatoria.
+\end{itemize}
+
+\subsubsection{Formato de Exportación}
+Los datos se exportaron desde Mockaroo en formato \textbf{SQL}, sin incluir la creación de la tabla, ya que esta se define por separado en el DDL. Se guardaron las sentencias en el archivo \texttt{\_SUCURSAL\_.sql} y se agregaron comillas dobles al nombre de la tabla para conservar las mayúsculas. Los nombres de las columnas también se escribieron entre comillas dobles para respetar mayúsculas y acentos.
+
+% ------------------------------------------------------------
+\subsection{Cajeros}
+
+Para la población de la tabla \texttt{"Cajero"} se generaron un total de 150 filas utilizando la herramienta \textbf{Mockaroo}.
+
+\subsubsection{Configuración de Campos en Mockaroo}
+De acuerdo con los tipos de datos definidos en el DDL, se configuraron los siguientes tipos de campo:
+\begin{itemize}
+    \item \texttt{CURP}: Tipo \textit{Regular Expression}. La expresión utilizada para generar cadenas de 18 caracteres fue:
+    \par\noindent\texttt{[A-Z]\{4\}[0-9]\{2\}}\allowbreak\texttt{0[1-9]1[0-9]}\allowbreak\texttt{[HM]DF}\allowbreak\texttt{[B-DF-HJ-NP-TV-Z]\{3\}}\allowbreak\texttt{[0-9]\{2\}}.
+    \item \texttt{idSucursal}: Tipo \textit{Number}, con valores enteros entre 1 y 20.
+    \item \texttt{Nombre}: Tipo \textit{First Name}.
+    \item \texttt{ApellidoMaterno} y \texttt{ApellidoPaterno}: Tipo \textit{Last Name}.
+    \item \texttt{RFC}: Tipo \textit{Regular Expression}. La expresión utilizada para generar cadenas de 13 caracteres fue:
+    \par\noindent\texttt{[A-Z]\{4\}[0-9]\{2\}}\allowbreak\texttt{0[1-9]1[0-9]}\allowbreak\texttt{[A-Z0-9]\{3\}}.
+    \item \texttt{fechaContratación}: Tipo \textit{Datetime}, con fechas entre el 1 de enero de 2005 y el 29 de noviembre de 2026, en formato YYYY-MM-DD.
+    \item \texttt{salario}: Tipo \textit{Number}, con valores entre 8000 y 20000, con dos decimales.
+    \item \texttt{fechaNacimiento}: Tipo \textit{Datetime}, con fechas entre el 1 de enero de 1970 y el 31 de diciembre de 1999, en formato YYYY-MM-DD.
+    \item \texttt{horarioTrabajo}: Tipo \textit{Time}, con horas entre las 07:00 y las 15:00, en formato de 24 horas.
+\end{itemize}
+
+En todos los campos se configuró un porcentaje de valores nulos de 0\%.
+
+\subsubsection{Selección de Llaves y Datos}
+\begin{itemize}
+    \item \textbf{Sucursales:} Se utilizaron identificadores del 1 al 20, que pueden repetirse porque una sucursal puede tener varios cajeros. Los registros se insertan después de cargar la tabla \texttt{"SUCURSAL"}.
+    \item \textbf{CURP y RFC:} La CURP es la llave primaria, por lo que no admite valores repetidos. La CURP y el RFC son identificadores sintéticos para pruebas y no corresponden necesariamente con el nombre o la fecha de nacimiento.
+    \item \textbf{Fechas y salario:} Los rangos configurados producen salarios positivos y garantizan que cada persona tuviera al menos 18 años en su fecha de contratación.
+\end{itemize}
+
+\subsubsection{Formato de Exportación}
+Los datos se exportaron desde Mockaroo en formato \textbf{SQL}, sin incluir la creación de la tabla, ya que esta se define por separado en el DDL. Los nombres de la tabla y de las columnas se escribieron entre comillas dobles para conservar exactamente las mayúsculas y los acentos.
+
+% ------------------------------------------------------------
+\subsection{Encargados de premios}
+
+Para la población de la tabla \texttt{"Encargado de premios"} se generaron un total de \textbf{\filasEncargado{} filas} utilizando la herramienta \textbf{Mockaroo}.
+
+\subsubsection{Configuración de Campos en Mockaroo}
+De acuerdo con los tipos de datos definidos en el DDL, se configuraron los siguientes tipos de campo:
+\begin{itemize}
+    \item \texttt{CURP}: Tipo \textit{Regular Expression}. La expresión utilizada para generar cadenas de 18 caracteres fue:
+    \par\noindent\texttt{[A-Z]\{4\}[0-9]\{2\}}\allowbreak\texttt{0[1-9]1[0-9]}\allowbreak\texttt{[HM]DF}\allowbreak\texttt{[B-DF-HJ-NP-TV-Z]\{3\}}\allowbreak\texttt{[0-9]\{2\}}.
+    \item \texttt{idSucursal}: Tipo \textit{Number}, con valores enteros entre 1 y 20.
+    \item \texttt{Nombre}: Tipo \textit{First Name}.
+    \item \texttt{ApellidoMaterno} y \texttt{ApellidoPaterno}: Tipo \textit{Last Name}.
+    \item \texttt{RFC}: Tipo \textit{Regular Expression}. La expresión utilizada para generar cadenas de 13 caracteres fue:
+    \par\noindent\texttt{[A-Z]\{4\}[0-9]\{2\}}\allowbreak\texttt{0[1-9]1[0-9]}\allowbreak\texttt{[A-Z0-9]\{3\}}.
+    \item \texttt{fechaContratación}: Tipo \textit{Datetime}, con fechas entre el 1 de enero de 2018 y el 29 de noviembre de 2026, en formato YYYY-MM-DD.
+    \item \texttt{salario}: Tipo \textit{Number}, con valores entre 8000 y 20000, con dos decimales.
+    \item \texttt{fechaNacimiento}: Tipo \textit{Datetime}, con fechas entre el 1 de enero de 1970 y el 31 de diciembre de 1999, en formato YYYY-MM-DD.
+    \item \texttt{horarioTrabajo}: Tipo \textit{Time}, con horas entre las 07:00 y las 15:00, en formato de 24 horas.
+\end{itemize}
+
+En todos los campos se configuró un porcentaje de valores nulos de 0\%.
+
+\subsubsection{Formato de Exportación}
+Los datos se exportaron desde Mockaroo en formato \textbf{SQL}, sin incluir la creación de la tabla, ya que esta se define por separado en el DDL. Los nombres de la tabla y de las columnas se escribieron entre comillas dobles para conservar exactamente las mayúsculas y los acentos.
