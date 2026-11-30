@@ -148,3 +148,7 @@ insert into "Cajero" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "Apelli
 insert into "Cajero" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "ApellidoPaterno", "RFC", "fechaContratación", "salario", "fechaNacimiento", "horarioTrabajo") values ('UKHW670712HDFQMQ05', 116, 'Juan', 'Garcia, Hernandez, Lopez, Martinez, Perez, Sanchez, Ramirez, Torres', 'Flores, Gomez, Diaz, Cruz, Morales, Reyes, Ortiz, Castillo', 'QMDY990610CX7', '2018-01-06', 12328.12, '1981-11-12', '07:00:00');
 insert into "Cajero" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "ApellidoPaterno", "RFC", "fechaContratación", "salario", "fechaNacimiento", "horarioTrabajo") values ('GAXJ980211MDFSMB80', 66, 'Laura', 'Garcia, Hernandez, Lopez, Martinez, Perez, Sanchez, Ramirez, Torres', 'Flores, Gomez, Diaz, Cruz, Morales, Reyes, Ortiz, Castillo', 'PJAE370415GO0', '2011-01-28', 14318.08, '2005-07-30', '07:00:00');
 insert into "Cajero" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "ApellidoPaterno", "RFC", "fechaContratación", "salario", "fechaNacimiento", "horarioTrabajo") values ('AMLB550810MDFSFB73', 15, 'Diego', 'Garcia, Hernandez, Lopez, Martinez, Perez, Sanchez, Ramirez, Torres', 'Flores, Gomez, Diaz, Cruz, Morales, Reyes, Ortiz, Castillo', 'DHWL9507186Z0', '2018-05-08', 18243.14, '1974-01-11', '07:00:00');
+
+-- Hacer que el RFC coincida con los primeros 10 caracteres de la CURP
+UPDATE "Cajero"
+SET "RFC" = SUBSTRING("CURP" FROM 1 FOR 10) || SUBSTRING("RFC" FROM 11 FOR 3);

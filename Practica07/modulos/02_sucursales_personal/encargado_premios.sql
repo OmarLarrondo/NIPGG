@@ -148,3 +148,7 @@ insert into "Encargado de premios" ("CURP", "idSucursal", "Nombre", "ApellidoMat
 insert into "Encargado de premios" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "ApellidoPaterno", "RFC", "fechaContratación", "salario", "fechaNacimiento", "horarioTrabajo") values ('RAWF670314HDFLBZ67', 39, 'Laura', 'Garcia, Hernandez, Lopez, Martinez, Perez, Sanchez, Ramirez, Torres', 'Flores, Gomez, Diaz, Cruz, Morales, Reyes, Ortiz, Castillo', 'XFRX520617UP0', '2005-09-09', 32746.19, '1978-11-05', '07:00:00');
 insert into "Encargado de premios" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "ApellidoPaterno", "RFC", "fechaContratación", "salario", "fechaNacimiento", "horarioTrabajo") values ('TSBQ680512HDFLKZ63', 18, 'Pedro', 'Garcia, Hernandez, Lopez, Martinez, Perez, Sanchez, Ramirez, Torres', 'Flores, Gomez, Diaz, Cruz, Morales, Reyes, Ortiz, Castillo', 'WPNK28041887T', '2020-07-14', 19267.64, '2002-01-08', '07:00:00');
 insert into "Encargado de premios" ("CURP", "idSucursal", "Nombre", "ApellidoMaterno", "ApellidoPaterno", "RFC", "fechaContratación", "salario", "fechaNacimiento", "horarioTrabajo") values ('XKER810715MDFXHD83', 22, 'Juan', 'Garcia, Hernandez, Lopez, Martinez, Perez, Sanchez, Ramirez, Torres', 'Flores, Gomez, Diaz, Cruz, Morales, Reyes, Ortiz, Castillo', 'QXRQ3003114V5', '2012-07-14', 38602.24, '1988-10-21', '07:00:00');
+
+-- Hacer que el RFC coincida con los primeros 10 caracteres de la CURP
+UPDATE "Encargado de premios"
+SET "RFC" = SUBSTRING("CURP" FROM 1 FOR 10) || SUBSTRING("RFC" FROM 11 FOR 3);
