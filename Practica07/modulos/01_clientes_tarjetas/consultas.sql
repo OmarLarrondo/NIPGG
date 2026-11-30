@@ -1,2 +1,6 @@
 -- i. Clientes cuyo nombre empiece con R.
--- Escribe aquí el SELECT y comprueba que devuelva al menos cinco filas.
+SELECT "idCliente", "fechaNacimiento", "nombre", "apellidoMaterno",
+       "apellidoPaterno", "sexo"
+FROM "Cliente"
+WHERE "nombre" LIKE 'R%'
+ORDER BY "idCliente";

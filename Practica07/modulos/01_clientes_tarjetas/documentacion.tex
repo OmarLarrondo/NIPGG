@@ -1,6 +1,31 @@
 \subsection{Clientes y tarjetas}
 
-% Por cada tabla, indica cuántas filas generaste y qué tipos de campo, fórmulas o listas usaste en Mockaroo.
-% Explica el rango de IDs, cómo generaste una tarjeta por cliente y cómo usaste las CURP de cajeros.
-% Indica cómo reservaste clientes con nombre que empieza con R.
-% Indica el formato de exportación y el nombre de los archivos generados.
+\paragraph{Clientes.}
+En Mockaroo se generaron 150 filas. Se usó \textit{Row Number} para asignar
+los identificadores del 1 al 150, \textit{Datetime} para las fechas de
+nacimiento de 1950 a 2018, \textit{First Name} para el nombre,
+\textit{Last Name} para cada apellido y \textit{Gender} para el campo
+\texttt{sexo}. Una fórmula asignó los nombres Raúl, Rebeca, Renata, Ricardo,
+Rocío y Rubén a las primeras seis filas y conservó el nombre generado en las
+demás. Así se aseguró el mínimo de coincidencias para la consulta del inciso~i.
+
+\paragraph{Tarjetas.}
+Se generaron 150 filas con la misma secuencia de identificadores de cliente.
+Una fórmula sumó 10000 al identificador para obtener el número de tarjeta.
+Se usó \textit{Number} con cero decimales para el costo (20 a 50), el saldo
+(0 a 2000) y los puntos (0 a 5000), \textit{Datetime} para la fecha de
+compra (2023 a 2025) y \textit{Custom List} para los estados Activa,
+Suspendida e Inactiva. Tras la exportación se asignó a cada tarjeta una de
+las CURP sintéticas publicadas en \texttt{cajero.sql}. Los pares de cliente
+y tarjeta coinciden con la numeración utilizada en recargas.
+
+\paragraph{Exportación y carga.}
+Ambos conjuntos se exportaron a CSV con encabezados y fechas en formato
+ISO (AAAA-MM-DD). Se convirtieron a sentencias \texttt{INSERT} con listas
+explícitas de columnas en \texttt{cliente.sql} y \texttt{tarjeta.sql}.
+Las tarjetas se cargan después de los clientes y los cajeros.
+
+\paragraph{Inciso i. Clientes cuyo nombre empieza con R.}
+En \texttt{consultas.sql}, el patrón \verb|LIKE 'R%'| exige una R inicial
+y permite cualquier continuación. La consulta devuelve 15 clientes y ordena
+las filas por identificador.
