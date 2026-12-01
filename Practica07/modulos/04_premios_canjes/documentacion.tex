@@ -196,6 +196,154 @@ Adicionalmente, se verificó que existieran premios juveniles con más de 2000 p
 
 \subsubsection{Generación de canjes}
 
+Para generar los registros de la tabla \texttt{Canje} se utilizó Mockaroo, configurando un total de 150 tuplas. Los registros se generaron mediante campos de tipo \textit{Row Number}, \textit{Number}, \textit{Formula} y \textit{Dataset Column}. También se utilizaron campos auxiliares para relacionar los identificadores de los encargados de premios con sus sucursales, obtener los puntos de los premios seleccionados y calcular las fechas y cantidades de los canjes.
+
+Los campos auxiliares se identificaron mediante el prefijo \texttt{\_\_}, por lo que no forman parte de los registros exportados.
+
+Los campos utilizados fueron los siguientes:
+
+\begin{itemize}
+    \item \textbf{idCanje:} se utilizó un campo de tipo \textit{Formula}, que obtiene el identificador consecutivo generado mediante el campo auxiliar \texttt{\_\_idCanje}.
+
+    \item \textbf{\_\_idCanje:} campo auxiliar de tipo \textit{Row Number}, utilizado para generar identificadores consecutivos desde 1.
+
+    \item \textbf{\_\_CURPEncargado:} campo auxiliar de tipo \textit{Dataset Column}, configurado para seleccionar aleatoriamente una CURP del conjunto de datos \texttt{EncargadosPremios}.
+
+    \item \textbf{CURP:} campo de tipo \textit{Formula}, que obtiene la CURP seleccionada mediante el campo auxiliar \texttt{\_\_CURPEncargado}.
+
+    \item \textbf{idSucursal:} campo de tipo \textit{Formula}, utilizado para obtener la sucursal correspondiente al encargado de premios seleccionado.
+
+    \item \textbf{idCliente:} se utilizó un campo de tipo \textit{Number}, configurado para generar identificadores entre 1 y 150, correspondientes a clientes existentes.
+
+    \item \textbf{\_\_idPremio:} campo auxiliar de tipo \textit{Number}, configurado para generar identificadores de premios entre 1 y 150.
+
+    \item \textbf{idPremio:} campo de tipo \textit{Formula}, que obtiene el identificador del premio seleccionado mediante \texttt{\_\_idPremio}.
+
+    \item \textbf{\_\_puntosPremio:} campo auxiliar de tipo \textit{Formula}, utilizado para consultar los puntos necesarios del premio seleccionado y convertirlos a un valor entero.
+
+    \item \textbf{hora:} campo de tipo \textit{Formula}, utilizado para consultar el horario de trabajo del encargado de premios seleccionado mediant su CURP y generar una hora aleatoria dentro del turno correspondiente.
+
+    \item \textbf{\_\_cantidad:} campo auxiliar de tipo \textit{Formula}, utilizado para generar la cantidad de premios canjeados.
+
+    \item \textbf{cantidadPremios:} campo de tipo \textit{Formula}, que obtiene la cantidad calculada mediante el campo auxiliar \texttt{\_\_cantidad}.
+
+    \item \textbf{puntosUtilizados:} campo de tipo \textit{Formula}, utilizado para calcular los puntos totales utilizados en el canje.
+
+    \item \textbf{fecha:} campo de tipo \textit{Formula}, utilizado para generar las fechas de los canjes.
+\end{itemize}
+
+\paragraph{Asignación de identificadores y llaves foráneas.}
+
+Para relacionar los canjes con los encargados de premios se utilizó el conjunto de datos \texttt{EncargadosPremios}, previamente cargado en Mockaroo a partir de los registros generados en el módulo 02.
+
+Este conjunto de datos contiene los campos correspondientes a los encargados de premios, incluyendo \texttt{CURP} e \texttt{idSucursal}. 
+
+Para seleccionar la CURP se configuró el campo auxiliar \texttt{\_\_CURPEncargado} de tipo \textit{Dataset Column}, utilizando la columna \texttt{CURP} del conjunto de datos \texttt{EncargadosPremios} y una selección aleatoria.
+
+Posteriormente, para obtener la sucursal correspondiente al mismo encargado, se utilizó la siguiente fórmula:
+
+\begin{verbatim}
+from_dataset("EncargadosPremios", "idSucursal",
+             CURP: field("__CURPEncargado")).to_i
+\end{verbatim}
+
+La función \texttt{from\_dataset()} permite buscar dentro del conjunto de datos el registro cuya CURP coincide con la seleccionada y recuperar su identificador de sucursal. Se utilizó el método \texttt{to\_i} para convertir el resultado a un valor entero.
+
+De esta manera, la CURP y el identificador de sucursal corresponden al mismo encargado de premios, evitando asignar una sucursal diferente a aquella en la que trabaja.
+
+Para el identificador del cliente se utilizaron valores comprendidos entre 1 y 150, de acuerdo con los identificadores generados en el módulo 01.
+
+Por otra parte, para seleccionar los premios se utilizaron identificadores entre 1 y 150, correspondientes a los registros de la tabla \texttt{Premio}.
+
+\paragraph{Obtención de los puntos del premio.}
+
+Para obtener los puntos necesarios del premio seleccionado se utilizó un segundo conjunto de datos llamado \texttt{Premios}, que contiene los campos \texttt{idPremio} y \texttt{puntosNecesarios}.
+
+Mediante la siguiente fórmula se consultaron los puntos correspondientes al identificador del premio seleccionado:
+
+\begin{verbatim}
+from_dataset("Premios", "puntosNecesarios",
+             idPremio: field("__idPremio")).to_i
+\end{verbatim}
+
+El resultado se almacenó en el campo auxiliar \texttt{\_\_puntosPremio}. Se utilizó el método \texttt{to\_i} para convertir el resultado a un valor entero.
+
+Esta conversión es necesaria para realizar correctamente las operaciones aritméticas posteriores, evitando que la multiplicación de los puntos por la cantidad de premios produzca una concatenación de cadenas.
+
+\paragraph{Generación de cantidades y puntos utilizados.}
+
+Para generar la cantidad de premios canjeados se utilizó una fórmula que distribuye valores entre 1 y 3, de manera cíclica, tomando como referencia el identificador del canje.
+
+\begin{verbatim}
+1 + ((field("__idCanje") - 1) % 3)
+\end{verbatim}
+
+El resultado se almacenó en el campo auxiliar
+\texttt{\_\_cantidad}.
+
+Posteriormente, los puntos utilizados se calcularon multiplicando los puntos necesarios del premio por la cantidad de premios canjeados:
+
+\begin{verbatim}
+field("__puntosPremio") * field("__cantidad")
+\end{verbatim}
+
+De esta manera, el campo \texttt{puntosUtilizados} representa el total de puntos necesarios para canjear la cantidad seleccionada de un mismo premio.
+
+\paragraph{Generación de horas.}
+
+Para generar la hora de cada canje se utilizó una fórmula condicional que consulta el atributo \texttt{horarioTrabajo} del encargado de premios seleccionado. Para ello, se utiliza el conjunto de datos \texttt{EncargadosPremios}, buscando el registro cuya CURP coincide con el valor almacenado en el campo auxiliar \texttt{\_\_CURPEncargado}.
+
+De esta manera, la hora del canje depende directamente del turno laboral del encargado que lo procesa. Se consideraron los dos horarios establecidos en el caso de uso:
+
+\begin{itemize}
+    \item Si el encargado tiene un horario de \texttt{07:00:00}, se genera una hora aleatoria entre las 07:00:00 y las 14:59:59.
+
+    \item Si el encargado tiene un horario de \texttt{15:00:00}, se genera una hora aleatoria entre las 15:00:00 y las 22:59:59.
+\end{itemize}
+
+La fórmula utilizada fue la siguiente:
+
+\begin{verbatim}
+if from_dataset("EncargadosPremios", "horarioTrabajo",
+                CURP: field("__CURPEncargado")).to_s.strip == "07:00:00" then
+    Time.utc(2026, 1, 1,
+             random(7, 14),
+             random(0, 59),
+             random(0, 59)).strftime("%H:%M:%S")
+else
+    Time.utc(2026, 1, 1,
+             random(15, 22),
+             random(0, 59),
+             random(0, 59)).strftime("%H:%M:%S")
+end
+\end{verbatim}
+
+La función \texttt{from\_dataset()} permite recuperar el horario de trabajo del encargado correspondiente a la CURP seleccionada. Se utiliza \texttt{to\_s.strip} para convertir el resultado a una cadena de texto y eliminar posibles espacios adicionales antes de comparar el horario.
+
+Posteriormente, mediante una condición se determina el turno del encargado y se generan aleatoriamente las horas, minutos y segundos dentro del intervalo correspondiente. La función \texttt{strftime()} permite obtener el resultado en formato \texttt{HH:MM:SS}, correspondiente al tipo de dato definido para la columna \texttt{hora}.
+
+Con esta configuración se garantiza que las horas de los canjes sean compatibles con el horario laboral del encargado que los procesa, evitando asignar canjes fuera de su turno.
+
+\paragraph{Generación de fechas.}
+
+Para generar las fechas de los canjes se utilizó una fórmula condicional directamente en el campo \texttt{fecha}, tomando como referencia el identificador auxiliar \texttt{\_\_idCanje}.
+
+Se reservaron los primeros 30 registros para generar fechas comprendidas entre el 2 de octubre y el 2 de noviembre de 2026, inclusive. Esto permite cumplir con el intervalo solicitado en la consulta correspondiente a los canjes realizados durante dicho periodo.
+
+Los 120 registros restantes se generaron con fechas comprendidas entre el 1 de enero y el 30 de septiembre de 2026.
+
+La fórmula utilizada fue la siguiente:
+
+\begin{verbatim}
+if field("__idCanje") <= 30 then
+    date("2026-10-02") + days(random(0, 31))
+else
+    date("2026-01-01") + days(random(0, 272))
+end
+\end{verbatim}
+
+De esta manera, se generan 30 registros dentro del intervalo requerido por la consulta (ii), mientras que los demás registros corresponden a fechas anteriores a dicho periodo.
+
 \subsubsection{Archivos generados}
 
 Se cuenta con los siguientes archivos:
