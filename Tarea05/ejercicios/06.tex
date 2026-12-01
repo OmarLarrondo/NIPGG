@@ -1,11 +1,95 @@
 \section{Formulario de medicación}
-% Consulten el formulario de Wellmeadows en la página 3 de la consigna.
+El formulario de Wellmeadows reúne datos del paciente y de su cama con una
+lista de tratamientos. Llamemos \(P\) al número de paciente, \(N_P\) a su
+nombre, \(S\) al número de sala, \(N_S\) al nombre de la sala y \(B\) al número
+de cama. Para cada renglón, \(D\) es el número de medicamento, \(N_D\) su
+nombre, \(T_D\) su descripción, \(C\) la concentración indicada en
+\textit{Dosage}, \(A\) el método de administración, \(U\) las unidades por día,
+\(I\) la fecha de inicio y \(F\) la fecha de término.
+
 \subsection*{Anomalías de almacenamiento}
-\pendiente
+Si se guarda todo en una sola tabla, el nombre y la ubicación del paciente se
+repiten por cada tratamiento. También se repiten los datos del medicamento:
+en la figura, la morfina con número 10223 aparece dos veces, aunque con fechas
+y unidades por día diferentes.
+\begin{itemize}
+  \item \textbf{Actualización:} cambiar la descripción o la concentración de la
+  morfina exige modificar sus dos renglones. Si sólo se cambia uno, el mismo
+  número de medicamento queda con dos descripciones o concentraciones.
+  \item \textbf{Inserción:} no se puede registrar un medicamento nuevo sin
+  inventar un paciente y un tratamiento; tampoco registrar a un paciente que
+  aún no recibe medicamentos sin dejar vacías las columnas del renglón.
+  \item \textbf{Eliminación:} al borrar el último tratamiento de un paciente
+  desaparecen también su nombre y su ubicación. Al borrar el último uso de un
+  medicamento desaparecen sus datos descriptivos.
+\end{itemize}
 
 \subsection*{Dependencias, supuestos y tablas propuestas}
-\pendiente
+Consideramos el formulario como una \textbf{instantánea} de la ubicación
+actual. Suponemos que un paciente ocupa una cama y que una cama de una sala
+está ocupada por, a lo sumo, un paciente a la vez; el número de cama sólo es
+único dentro de su sala. Además, el número de medicamento identifica una
+formulación concreta, incluida su concentración. Un paciente puede recibir
+el mismo medicamento en varios periodos, pero no inicia dos tratamientos de
+ese medicamento el mismo día. El método de administración y las unidades por
+día pertenecen al tratamiento, no necesariamente al medicamento.
+
+Con esos supuestos, las dependencias funcionales principales son
+\[
+\begin{aligned}
+  P&\to N_P,S,B, & S&\to N_S, & SB&\to P,\\
+  D&\to N_D,T_D,C, & PDI&\to A,U,F.
+\end{aligned}
+\]
+Por ejemplo, \(D\to U\) \textbf{no} se cumple: los dos tratamientos de
+morfina de la figura tienen distintas unidades por día. Tampoco inferimos
+\(D\to A\) sólo porque los renglones observados usen el mismo método.
+
+Proponemos almacenar la información en las siguientes relaciones:
+\[
+\begin{aligned}
+  \text{Paciente}&(P,N_P), & \text{Sala}&(S,N_S),\\
+  \text{UbicacionActual}&(P,S,B), &
+  \text{Medicamento}&(D,N_D,T_D,C),\\
+  \text{Tratamiento}&(P,D,I,A,U,F).
+\end{aligned}
+\]
+Se llega a ellas desde la tabla plana en este orden:
+\begin{enumerate}
+  \item Separar \(\text{Sala}(S,N_S)\) mediante \(S\to N_S\).
+  \item En la relación restante, separar
+  \(\text{Medicamento}(D,N_D,T_D,C)\) mediante \(D\to N_D,T_D,C\).
+  \item Separar \(\text{Paciente}(P,N_P)\) mediante \(P\to N_P\).
+  \item Finalmente, separar \(\text{UbicacionActual}(P,S,B)\) mediante
+  \(P\to S,B\); queda \(\text{Tratamiento}(P,D,I,A,U,F)\).
+\end{enumerate}
+Cada paso tiene join sin pérdida porque el determinante usado es la
+intersección de las dos relaciones obtenidas y es llave de una de ellas.
+Las dependencias indicadas quedan preservadas en las tablas finales.
+\(P\), \(S\) y \(D\) en las otras tablas son referencias a Paciente, Sala y
+Medicamento, respectivamente. Si se requiriera conservar \textbf{historial}
+de camas, haría falta registrar la estancia o sus fechas: el formulario no
+contiene esos datos y \(P\to S,B\) sólo describe la ubicación actual.
 
 \subsection*{Llaves y comprobación de BCNF}
-% Indiquen las llaves y justifiquen la forma normal de cada tabla.
-\pendiente
+En la tabla plana, \(PDI\) es una llave candidata bajo los supuestos
+anteriores: \(P\) determina los datos del paciente y su ubicación, \(S\)
+determina el nombre de la sala, \(D\) determina los datos del medicamento y
+\(PDI\) determina los demás datos del tratamiento. Ninguno de los tres
+atributos de \(PDI\) se obtiene de los otros dos. Las dependencias
+\(P\to N_P\), \(S\to N_S\) y \(D\to N_D\) violan BCNF en esa tabla, ya que
+sus determinantes no son superllaves.
+
+En las tablas propuestas, las llaves y dependencias no triviales quedan así:
+\begin{itemize}
+  \item \textbf{Paciente:} llave \(P\); se cumple \(P\to N_P\).
+  \item \textbf{Sala:} llave \(S\); se cumple \(S\to N_S\).
+  \item \textbf{UbicacionActual:} llaves \(P\) y \(SB\); se cumplen
+  \(P\to SB\) y, por la ocupación única de la cama, \(SB\to P\).
+  \item \textbf{Medicamento:} llave \(D\); se cumple
+  \(D\to N_D,T_D,C\).
+  \item \textbf{Tratamiento:} llave \(PDI\); se cumple \(PDI\to A,U,F\).
+\end{itemize}
+En cada relación todo determinante de una dependencia funcional no trivial
+es una superllave. Por ello, \textbf{las cinco relaciones cumplen BCNF} con
+los supuestos indicados.

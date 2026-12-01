@@ -1,11 +1,86 @@
 \section{Relación de cirugías}
+Para abreviar el esquema del enunciado, usaremos \(E=\textit{idEnfermo}\),
+\(C=\textit{idCirujano}\), \(F=\textit{fechaCirugía}\),
+\(N_E=\textit{nombreEnfermo}\), \(D_E=\textit{direcciónEnfermo}\),
+\(N_C=\textit{nombreCirujano}\), \(N_O=\textit{nombreCirugía}\),
+\(M=\textit{medicinaSuministrada}\) y
+\(X=\textit{efectosSecundarios}\). Así,
+\[
+  R(E,C,F,N_E,D_E,N_C,N_O,M,X).
+\]
+
 \subsection*{a) Formalización de las restricciones dadas}
-\pendiente
+Suponemos que \((E,C,F)\) identifica una operación: un mismo cirujano no
+realiza dos operaciones al mismo enfermo en la misma fecha. La afirmación de
+que se suministra \textbf{una sola medicina por operación} se expresa como
+\[
+  ECF\to M.
+\]
+La parte \emph{después de la operación} es una \textbf{restricción temporal}:
+una dependencia funcional compara valores entre tuplas y no puede comprobar
+el orden de dos acontecimientos. Harían falta las fechas u horas de la
+operación y de la administración para expresarla y verificarla.
+
+El enunciado establece que, cuando existe un efecto secundario, depende sólo
+de la medicina y hay, a lo sumo, uno por medicamento. Esto da
+\[
+  M\to X.
+\]
+Si una medicina no tiene efecto conocido, no se guarda ninguna fila para
+ella en la relación de efectos propuesta más abajo.
 
 \subsection*{b) Dependencias adicionales}
-% Escriban en español la regla de negocio que corresponde a cada dependencia.
-\pendiente
+Las siguientes reglas de negocio completan el conjunto que utilizaremos:
+\begin{itemize}
+  \item \textbf{Cada identificador de enfermo corresponde a un solo nombre y
+  una sola dirección registrados:} \(E\to N_E,D_E\).
+  \item \textbf{Cada identificador de cirujano corresponde a un solo nombre
+  registrado:} \(C\to N_C\).
+  \item \textbf{La operación identificada por enfermo, cirujano y fecha tiene
+  un solo nombre o tipo de cirugía:} \(ECF\to N_O\).
+\end{itemize}
+No suponemos que el nombre de una cirugía determine al cirujano, ni que las
+medicinas de un enfermo sean independientes de sus operaciones. Por ello no
+añadimos una dependencia multivaluada no trivial distinta de las que ya
+implican las dependencias funcionales.
 
 \subsection*{c) Normalización}
-% Usen las dependencias de los incisos anteriores y muestren los pasos.
-\pendiente
+El conjunto de dependencias considerado es
+\[
+  \mathcal F=\{E\to N_E D_E,\ C\to N_C,\ ECF\to N_O M,\ M\to X\}.
+\]
+La cerradura \((ECF)^{+}\) contiene los nueve atributos de \(R\). Además,
+ninguna dependencia permite obtener \(E\), \(C\) o \(F\) a partir de los
+otros atributos; por tanto, \(\{E,C,F\}\) es la \textbf{llave candidata}
+bajo los supuestos establecidos. En \(R\), las dependencias
+\(E\to N_E D_E\), \(C\to N_C\) y \(M\to X\) violan BCNF porque sus lados
+izquierdos no son superllaves.
+
+Descomponemos en el siguiente orden, usando en cada paso la dependencia
+indicada:
+\begin{enumerate}
+  \item Por \(E\to N_E D_E\):
+  \(R_1(E,N_E,D_E)\) y \(R'(E,C,F,N_C,N_O,M,X)\).
+  \item En \(R'\), por \(C\to N_C\):
+  \(R_2(C,N_C)\) y \(R''(E,C,F,N_O,M,X)\).
+  \item En \(R''\), por \(M\to X\):
+  \(R_3(M,X)\) y \(R_4(E,C,F,N_O,M)\).
+\end{enumerate}
+En cada paso, los atributos comunes son el determinante de la dependencia
+usada; éste es llave de una de las dos relaciones obtenidas. Por tanto, cada
+descomposición tiene \textbf{join sin pérdida}. Las dependencias originales
+también se preservan: cada una puede verificarse dentro de una relación.
+
+Las relaciones finales y sus llaves son
+\[
+\begin{aligned}
+  \text{Enfermo}&(E,N_E,D_E) &&\text{llave }E,\\
+  \text{Cirujano}&(C,N_C) &&\text{llave }C,\\
+  \text{EfectoMedicina}&(M,X) &&\text{llave }M,\\
+  \text{Cirugia}&(E,C,F,N_O,M) &&\text{llave }ECF.
+\end{aligned}
+\]
+Sus dependencias no triviales son, respectivamente,
+\(E\to N_E D_E\), \(C\to N_C\), \(M\to X\) y
+\(ECF\to N_O M\). Todos sus determinantes son llaves, de modo que las
+cuatro relaciones están en \textbf{BCNF} (y, en consecuencia, en 3NF).
