@@ -1,9 +1,227 @@
-\section{Forma normal de Boyce--Codd (BCNF)}
-% Para cada esquema indiquen alguna llave candidata, todas las violaciones
-% y los pasos de descomposición con las dependencias de cada relación final.
-\subsection*{Primer esquema}
-% Es el mismo esquema y conjunto de dependencias del ejercicio 8a.
-\pendiente
 
-\subsection*{Segundo esquema}
-\pendiente
+\section{Forma normal de Boyce--Codd (BCNF)}
+
+\subsection*{Primer esquema: $R(A,B,C,D,E,F,G)$}
+
+\textbf{Dependencias funcionales:}
+
+\[
+F = \{AB \to C,\ AB \to F,\ A \to D,\ A \to E,\ B \to G\}
+\]
+
+Agrupamos las dependencias que tienen el mismo lado izquierdo:
+
+\[
+\begin{aligned}
+F &= \{AB \to C,\ AB \to F,\ A \to D,\ A \to E,\ B \to G\}\\
+  &\Rightarrow F = \{AB \to CF,\ A \to DE,\ B \to G\}
+\end{aligned}
+\]
+
+\textbf{Búsqueda de una llave candidata}
+
+Buscamos una llave candidata, calculando las cerraduras de los lados izquierdos:
+
+\[
+\{AB\}^{+} = \{A,B,C,F,D,E,G\}
+\]
+
+$AB$ es llave candidata ya que obtiene todos los elementos de $R$.
+
+\[
+\{A\}^{+} = \{A,D,E\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+\[
+\{B\}^{+} = \{B,G\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+Así entonces, la única llave candidata es $AB$ y las violaciones a BCNF son:
+
+\[
+\boxed{\{A \to DE,\ B \to G\}}
+\]
+
+\textbf{Descomposición a BCNF}
+
+Tomemos $A \to DE$ para dividir $R$:
+
+\[
+R_1(A,D,E) \quad \text{con } A \to DE
+\]
+
+\[
+\{A\}^{+} = \{A,D,E\}
+\]
+
+Por lo que $A$ es llave para $R_1$.
+
+\[
+R_2(A,B,C,F,G) \quad \text{con } \{AB \to CF,\ B \to G\}
+\]
+
+En $R_1$ ya no hay violaciones a BCNF, por lo que ahora revisamos $R_2$:
+
+\[
+\{AB\}^{+} = \{A,B,C,F,G\}
+\]
+
+Es llave candidata de $R_2$.
+
+\[
+\{B\}^{+} = \{B,G\}
+\]
+
+Como no es llave, entonces es una violación a BCNF.
+
+Así que volvemos a dividir, ahora $R_2$:
+
+\[
+R_3(B,G) \quad \text{con } B \to G
+\]
+
+\[
+\{B\}^{+} = \{B,G\}
+\]
+
+Por lo que $B$ es llave para $R_3$.
+
+\[
+R_4(B,A,C,F) \quad \text{con } AB \to CF
+\]
+
+\[
+\{AB\}^{+} = \{A,B,C,F\}
+\]
+
+Por lo que $AB$ es llave para $R_4$.
+
+Así la normalización queda como:
+
+\begin{itemize}
+    \item $R_1(A,D,E)$ con $A \to DE$.
+    \item $R_3(B,G)$ con $B \to G$.
+    \item $R_4(B,A,C,F)$ con $AB \to CF$.
+\end{itemize}
+
+\subsection*{Segundo esquema: $R(A,B,C,D,E,F)$}
+
+\textbf{Dependencias funcionales:}
+
+\[
+F = \{AB \to C,\ BC \to AD,\ D \to E,\ CF \to B\}
+\]
+
+\textbf{Búsqueda de una llave candidata}
+
+Buscamos una llave candidata, calculando las cerraduras de los lados izquierdos:
+
+\[
+\{AB\}^{+} = \{A,B,C,D,E\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+\[
+\{BC\}^{+} = \{B,C,A,D,E\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+\[
+\{D\}^{+} = \{D,E\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+\[
+\{CF\}^{+} = \{C,F,B,A,D,E\}
+\]
+
+Es la única llave candidata de $R$.
+
+Así entonces, la única llave candidata es $CF$ y las violaciones a BCNF son:
+
+\[
+\boxed{\{AB \to C,\ BC \to AD,\ D \to E\}}
+\]
+
+\textbf{Descomposición a BCNF}
+
+Tomemos $D \to E$ para dividir $R$:
+
+\[
+R_1(D,E) \quad \text{con } D \to E
+\]
+
+\[
+\{D\}^{+} = \{D,E\}
+\]
+
+Por lo que $D$ es llave para $R_1$.
+
+\[
+R_2(D,A,B,C,F) \quad
+\text{con } \{AB \to C,\ BC \to AD,\ CF \to B\}
+\]
+
+En $R_1$ ya no hay violaciones a BCNF, por lo que ahora revisamos $R_2$:
+
+\[
+\{AB\}^{+} = \{A,B,C,D\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+\[
+\{BC\}^{+} = \{B,C,A,D\}
+\]
+
+No es llave, por lo que es una violación a BCNF.
+
+\[
+\{CF\}^{+} = \{C,F,B,A,D\}
+\]
+
+Es la única llave candidata de $R_2$.
+
+Así que volvemos a dividir, ahora $R_2$ mediante $BC \to AD$:
+
+\[
+R_3(B,C,A,D) \quad
+\text{con } BC \to AD \text{ y } AB \to C
+\]
+
+\[
+\{BC\}^{+} = \{B,C,A,D\}
+\]
+
+Por lo que $BC$ es llave para $R_3$.
+
+\[
+\{AB\}^{+} = \{A,B,C,D\}
+\]
+
+Por lo que es llave para $R_3$.
+
+\[
+R_4(B,C,F) \quad \text{con } CF \to B
+\]
+
+\[
+\{CF\}^{+} = \{C,F,B\}
+\]
+
+Por lo que $CF$ es llave para $R_4$.
+
+Así la normalización queda como:
+
+\begin{itemize}
+    \item $R_1(D,E)$ con $D \to E$.
+    \item $R_3(B,C,A,D)$ con $BC \to AD$ y $AB \to C$.
+    \item $R_4(B,C,F)$ con $CF \to B$.
+\end{itemize}
