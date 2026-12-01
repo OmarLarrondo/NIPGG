@@ -1,4 +1,190 @@
+
 \subsection*{a) Primer esquema}
-% Indiquen alguna llave candidata, las violaciones a 3NF y la cubierta mínima.
-% Documenten la síntesis y las dependencias en cada relación resultante.
-\pendiente
+
+Consideramos la relación:
+
+\[
+R(A,B,C,D,E,F,G)
+\]
+
+con el conjunto de dependencias funcionales:
+
+\[
+F = \{AB \to C,\ AB \to F,\ A \to D,\ A \to E,\ B \to G\}
+\]
+
+\subsubsection*{Llave candidata}
+
+Agrupamos las dependencias que tienen el mismo lado izquierdo:
+
+\[
+F = \{AB \to C,\ AB \to F,\ A \to D,\ A \to E,\ B \to G\}
+\]
+
+Por lo tanto:
+
+\[
+F = \{AB \to CF,\ A \to DE,\ B \to G\}
+\]
+
+Ahora determinamos alguna llave candidata de \(R\):
+
+\[
+\{AB\}^{+} = \{A,B,C,F,D,E,G\}
+\]
+
+Como \(AB\) obtiene todos los atributos de \(R\), entonces \(AB\) es llave candidata y la elegimos.
+
+\subsubsection*{Violaciones a 3NF}
+
+Calculamos los cierres de los lados izquierdos de las dependencias:
+
+\[
+\{A\}^{+} = \{A,D,E\}
+\]
+
+\(A\) no es llave y \(D,E\) no son miembros de la llave, por lo que existe una violación a 3NF.
+
+\[
+\{B\}^{+} = \{B,G\}
+\]
+
+\(B\) no es llave y \(G\) no es miembro de la llave, por lo que también existe una violación a 3NF.
+
+\subsubsection*{Conjunto mínimo de dependencias funcionales}
+
+Ahora vamos a revisar los atributos superfluos.
+
+\textbf{Primero, los superfluos por la izquierda:}
+
+Tomamos \(AB \to CF\) y el conjunto:
+
+\[
+F = \{AB \to CF,\ A \to DE,\ B \to G\}
+\]
+
+Probamos si \(A\) es superfluo:
+
+\[
+B \to CF
+\]
+
+Calculamos su cierre:
+
+\[
+\{B\}^{+} = \{B,G\}
+\]
+
+No aparecen \(C,F\), por lo que \(A\) no es superfluo.
+
+Probamos si \(B\) es superfluo:
+
+\[
+A \to CF
+\]
+
+Calculamos su cierre:
+
+\[
+\{A\}^{+} = \{A,D,E\}
+\]
+
+No aparecen \(C,F\), por lo que \(B\) no es superfluo.
+
+Por lo tanto, no existen atributos superfluos por la izquierda.
+
+\medskip
+
+\textbf{Ahora revisamos los superfluos por la derecha:}
+
+Tomamos \(AB \to CF\).
+
+Probamos primero \(AB \to F\):
+
+\[
+F' = \{AB \to F,\ A \to DE,\ B \to G\}
+\]
+
+Calculamos:
+
+\[
+\{AB\}^{+} = \{A,B,F,D,E,G\}
+\]
+
+No aparece \(C\), por lo que \(C\) no es superfluo.
+
+Probamos ahora \(AB \to C\):
+
+\[
+F' = \{AB \to C,\ A \to DE,\ B \to G\}
+\]
+
+Calculamos:
+
+\[
+\{AB\}^{+} = \{A,B,C,D,E,G\}
+\]
+
+No aparece \(F\), por lo que \(F\) no es superfluo.
+
+\medskip
+
+Tomamos ahora \(A \to DE\).
+
+Probamos primero \(A \to E\):
+
+\[
+F' = \{AB \to CF,\ A \to E,\ B \to G\}
+\]
+
+Calculamos:
+
+\[
+\{A\}^{+} = \{A,E\}
+\]
+
+No aparece \(D\), por lo que \(D\) no es superfluo.
+
+Probamos ahora \(A \to D\):
+
+\[
+F' = \{AB \to CF,\ A \to D,\ B \to G\}
+\]
+
+Calculamos:
+
+\[
+\{A\}^{+} = \{A,D\}
+\]
+
+No aparece \(E\), por lo que \(E\) no es superfluo.
+
+Por lo tanto, no existen atributos superfluos por la derecha.
+
+El conjunto mínimo de dependencias funcionales es:
+
+\[
+F_{\min} = \{AB \to CF,\ A \to DE,\ B \to G\}
+\]
+
+\subsubsection*{Normalización a 3NF}
+
+Finalmente, construimos una relación por cada dependencia funcional de
+\(F_{\min}\):
+
+\begin{itemize}
+    \item \(R_1(A,B,C,F)\), con la dependencia funcional:
+    \[
+    AB \to CF
+    \]
+
+    \item \(R_2(A,D,E)\), con la dependencia funcional:
+    \[
+    A \to DE
+    \]
+
+    \item \(R_3(B,G)\), con la dependencia funcional:
+    \[
+    B \to G
+    \]
+\end{itemize}
