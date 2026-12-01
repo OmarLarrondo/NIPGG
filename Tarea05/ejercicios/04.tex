@@ -1,13 +1,161 @@
 \section{Citas dentales}
 \subsection*{a) Anomalías}
-% Incluyan ejemplos de inserción, eliminación y actualización.
-\pendiente
+La tabla presenta redundancia de datos, lo que provoca las siguientes anomalías:
+
+\begin{itemize}
+    \item \textbf{Anomalía de Inserción:} No podemos insertar ciertos datos de forma independiente sin que exista una cita completa.
+    \begin{itemize}
+        \item \textit{Ejemplo:} Si la clínica contrata a un nuevo dentista, no podemos insertarlo en la tabla a menos que le asignemos una cita a un paciente en una fecha y hora específicas, o dejemos esos campos nulos.
+    \end{itemize}
+    
+    \item \textbf{Anomalía de Eliminación:} Al borrar una fila para eliminar una cita, perdemos otra información valiosa de forma accidental.
+    \begin{itemize}
+        \item \textit{Ejemplo:} Si la cita del paciente John Walker (\(patNo = \text{P110}\)) se cancela y eliminamos su fila, perdemos por completo el registro de que el dentista Robin Plevin (\(staffNo = \text{S1032}\)) estaba asignado a la clínica \(\text{S13}\) el \(15\text{-Sep-13}\).
+    \end{itemize}
+    
+    \item \textbf{Anomalía de Actualización:} Si un dato se repite en varias filas, debemos actualizarlo en todas ellas. Si fallamos en alguna, la base de datos queda inconsistente.
+    \begin{itemize}
+        \item \textit{Ejemplo:} Si el dentista Tony Smith (\(staffNo = \text{S1011}\)) cambia su nombre, debemos actualizar las dos primeras filas. Si solo actualizamos una, la tabla mostrará dos nombres diferentes para el mismo \(staffNo\). 
+    \end{itemize}
+\end{itemize}
 
 \subsection*{b) Dependencias funcionales y supuestos}
-% Usen los atributos de la tabla de la página 2 de la consigna.
-\pendiente
+Suposiciones basadas en el enunciado:
+\begin{enumerate}
+    \item Un dentista está identificado de forma única por su número de empleado (\(staffNo\)).
+    \item Un paciente está identificado de forma única por su número de paciente (\(patNo\)).
+    \item Un paciente no puede tener dos citas al mismo tiempo (misma fecha y hora), y un dentista tampoco puede atender dos citas simultáneas.
+    \item Del enunciado: \textit{``Cada día de citas, se asigna un dentista a una clínica específica''}. Esto implica que un dentista solo puede estar en una \(surgeryNo\) (clínica) por día. No puede estar en dos clínicas diferentes el mismo día.
+\end{enumerate}
+
+A partir de lo anterior, las dependencias funcionales presentes en la tabla son:
+
+\begin{itemize}
+    \item \textbf{Identificación del dentista:}
+    \[
+    staffNo \to dentistName
+    \]
+    \item \textbf{Identificación del paciente:}
+    \[
+    patNo \to patName
+    \]
+    \item \textbf{Asignación de clínica por día:}
+    \[
+    staffNo, appointment\_date \to surgeryNo
+    \]
+    \item \textbf{Identificador de la cita:} La combinación de paciente, fecha y hora identifica de forma única una cita.
+    \[
+    patNo, appointment\_date, appointment\_time \to staffNo, surgeryNo
+    \]
+\end{itemize}
+
 
 \subsection*{c) Normalización a 3NF}
-% Identifiquen alguna llave candidata, las violaciones y el conjunto mínimo.
-% Documenten los pasos y las relaciones resultantes.
-\pendiente
+Formalmente se define la relación inicial, su llave candidata y el conjunto de dependencias funcionales que se deducen del enunciado y la tabla mostrada.
+
+\textbf{Relación Inicial:}
+\[
+R(staffNo, dentistName, patNo, patName, appointment\_date, appointment\_time, surgeryNo)
+\]
+
+\textbf{Conjunto de Dependencias Funcionales (F):}
+\begin{enumerate}
+    \item \(staffNo \to dentistName\)
+    \item \(patNo \to patName\)
+    \item \(staffNo, appointment\_date \to surgeryNo\) \textit{(Un dentista está en una sola clínica por día)}
+    \item \(patNo, appointment\_date, appointment\_time \to staffNo\) \textit{(Un paciente tiene una cita con un solo dentista a una hora y fecha específicas)}
+\end{enumerate}
+
+1. Identificación de la Llave Candidata\\
+Buscamos los atributos que no aparecen en el lado derecho de ninguna DF: \\
+\(patNo, appointment\_date, appointment\_time\). \\
+Proponemos como llave candidata a \(K = \{patNo, appointment\_date, appointment\_time\}\) y calculamos su cierre \(K^{+}\):
+
+\begin{align*}
+K &= \{patNo, appointment\_date, appointment\_time\} \\
+K^{+} &= \{patNo, appointment\_date, appointment\_time\} && \text{(Reflexividad)} \\
+&\cup \{patName\} && \text{(por DF 2: } patNo \to patName \text{)} \\
+&\cup \{staffNo\} && \text{(por DF 4)} \\
+&\cup \{dentistName\} && \text{(por DF 1: } staffNo \to dentistName \text{)} \\
+&\cup \{surgeryNo\} && \text{(por DF 3: } staffNo, appointment\_date \to surgeryNo \text{)}
+\end{align*}
+
+Como \(K^{+}\) contiene todos los atributos de \(R\), \textbf{la llave candidata es}:
+\[
+K = \{patNo, appointment\_date, appointment\_time\}
+\]
+
+2. Conjunto Mínimo\\
+Para encontrar el conjunto mínimo \(F_c\), simplificamos las DFs:
+\begin{itemize}
+    \item \textbf{DF 4}: ¿Es necesario \(appointment\_time\) en el lado izquierdo? Sí, un paciente puede tener múltiples citas el mismo día. ¿Es necesario \(patNo\)? Sí, un dentista ve a muchos pacientes. El lado izquierdo es mínimo.
+    \item \textbf{DF 3}: El lado izquierdo \(\{staffNo, appointment\_date\}\) es mínimo.
+    \item No hay atributos redundantes en los lados derechos ni DFs redundantes que puedan ser inferidas por transitividad de las otras (excepto \(K \to surgeryNo\), que no está listada explícitamente).
+\end{itemize}
+
+Por lo tanto, el \textbf{conjunto mínimo} \(F_c\) es el mismo conjunto original \(F\):
+\[
+F_c = \left\{
+\begin{aligned}
+\mathit{staffNo} &\to \mathit{dentistName}, \\
+\mathit{patNo} &\to \mathit{patName}, \\
+\mathit{staffNo},\, \mathit{appointment\_date} &\to \mathit{surgeryNo}, \\
+\mathit{patNo},\, \mathit{appointment\_date},\, \mathit{appointment\_time} &\to \mathit{staffNo}
+\end{aligned}
+\right\}
+\]
+
+3. Violaciones a la 3FN\\
+
+\textbf{Violaciones a la 2FN (Dependencias Parciales):}
+\begin{itemize}
+    \item \(patNo \to patName\): El atributo no primo \(patName\) depende de una \textbf{parte} de la llave candidata (\(patNo\)), no de toda la llave.
+\end{itemize}
+
+\textbf{Violaciones a la 3FN (Dependencias Transitivas):}
+Asumiendo que ya corregimos la 2FN, la llave sigue siendo \(K = \{patNo, appointment\_date, appointment\_time\}\).
+\begin{itemize}
+    \item \(staffNo \to dentistName\): La llave \(K \to staffNo\), y a su vez \(staffNo \to dentistName\). \(dentistName\) depende transitivamente de la llave a través de \(staffNo\).
+    \item \(staffNo, appointment\_date \to surgeryNo\): La llave \(K \to staffNo\) (y contiene \(appointment\_date\)), por lo que \(K \to \{staffNo, appointment\_date\}\). Como \(\{staffNo, appointment\_date\} \to surgeryNo\), \(surgeryNo\) depende transitivamente de la llave.
+\end{itemize}
+
+4. Proceso de Normalización\\
+
+\textbf{Paso 1: Eliminar dependencias parciales }\\
+Tomamos la DF \(patNo \to patName\) y creamos una nueva relación:
+\begin{itemize}
+    \item \(R_1(patNo, patName)\)
+\end{itemize}
+La relación restante queda:
+\begin{itemize}
+    \item \(R_2(patNo, appointment\_date, appointment\_time, staffNo, dentistName, surgeryNo)\)
+\end{itemize}
+
+\textbf{Paso 2: Eliminar dependencias transitivas}\\
+Usando el conjunto mínimo \(F_c\), creamos una relación para cada DF que no sea parte de la llave principal, o aplicamos las reglas de descomposición a \(R_2\):
+
+\begin{itemize}
+    \item Por la DF \(staffNo \to dentistName\), creamos:
+    \[ R_3(staffNo, dentistName) \]
+    
+    \item Por la DF \(staffNo, appointment\_date \to surgeryNo\), creamos:
+    \[ R_4(staffNo, appointment\_date, surgeryNo) \]
+    
+    \item El resto de la relación original (la llave y el atributo que depende directamente de ella) se mantiene:
+    \[ R_5(patNo, appointment\_date, appointment\_time, staffNo) \]
+\end{itemize}
+
+5. Relaciones Resultantes en 3FN\\
+El esquema final de la base de datos normalizada en 3FN está compuesto por las siguientes relaciones:
+
+\begin{enumerate}
+    \item \textbf{Pacientes:} \(R_1(\underline{patNo}, patName)\)
+    \item \textbf{Dentistas:} \(R_3(\underline{staffNo}, dentistName)\)
+    \item \textbf{Asignación de Clínica:} \(R_4(\underline{staffNo}, \underline{appointment\_date}, surgeryNo)\)
+    \item \textbf{Citas:} \(R_5(\underline{patNo}, \underline{appointment\_date}, \underline{appointment\_time}, staffNo)\)
+\end{enumerate}
+
+Verificación: Esta descomposición es sin pérdida de información, ya que las llaves de las nuevas relaciones están presentes en la relación central
+ \(R_5\) (\(patNo\) en \(R_1\), \(staffNo\) en \(R_3\), y \(staffNo, appointment\_date\) en \(R_4\)). 
+Además, preserva todas las dependencias funcionales originales.
+
