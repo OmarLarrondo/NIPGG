@@ -1,4 +1,68 @@
 \subsection*{b) Segundo esquema}
-% Indiquen alguna llave candidata, las violaciones a 3NF y la cubierta mínima.
-% Documenten la síntesis y las dependencias en cada relación resultante.
-\pendiente
+
+Para la relación $R(A,B,C,D,E,F,G)$ con el conjunto de dependencias 
+funcionales $F = \{A \rightarrow B, CD \rightarrow FG, G \rightarrow E, 
+B \rightarrow D, A \rightarrow C, E \rightarrow A\}$.
+
+\subsubsection*{Llave candidata}
+
+Calculamos la cerradura para A:
+
+\[
+\{A\}^{+} = \{A,B,C,D,E,F,G\}
+\]
+
+Tomamos como llave candidata $A$, ya que al calcular la cerradura  de $A$, podemos obtener todos los atributos de la relación.
+
+\begin{itemize}
+    \item \textbf{Violaciones a 3NF:}
+\end{itemize}
+
+Para que una dependencia funcional no sea una violación, se deben cumplir las siguientes condiciones:
+
+\begin{enumerate}
+    \item El lado izquierdo debe ser una superllave de la llave 
+    candidata ($A$).
+    \item \textbf{O} el lado derecho debe ser miembro de la llave candidata ($A$).
+\end{enumerate}
+
+Por lo tanto, $CD \rightarrow FG$, $G \rightarrow E$ y 
+$B \rightarrow D$ son violaciones a la 3NF.
+
+\begin{itemize}
+    \item \textbf{Conjunto mínimo de dependencias funcionales 
+    equivalente a $F$:}
+\end{itemize}
+
+Verificamos si existen atributos superfluos en las dependencias 
+funcionales en $F$ que tengan más de un atributo.
+
+\begin{itemize}
+    \item Superfluos por la izquierda:
+    \begin{itemize}
+        \item $CD \rightarrow FG$:
+        \begin{itemize}
+            \item Supongamos $C$ es superfluo, entonces 
+            $D \rightarrow FG$. Ya que $FG$ no está en 
+            $\{D\}^{+} = \{D\}$, $C$ no es superfluo.
+
+            \item Supongamos $D$ es superfluo, entonces 
+            $C \rightarrow FG$. Ya que $FG$ no está en 
+            $\{C\}^{+} = \{C\}$, $D$ no es superfluo.
+        \end{itemize}
+    \end{itemize}
+
+    \item Superfluos por la derecha:
+    \begin{itemize}
+        \item $CD \rightarrow FG$:
+        \begin{itemize}
+            \item Supongamos $F$ es superfluo, entonces 
+            $CD \rightarrow G$. Como $F$ no está en 
+            $\{CD\}^{+} = \{C,D,G,E,A,B\}$, $F$ no es superfluo.
+
+            \item Supongamos $G$ es superfluo, entonces 
+            $CD \rightarrow F$. Como $G$ no está en 
+            $\{CD\}^{+} = \{C,D,F\}$, $G$ no es superfluo.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}

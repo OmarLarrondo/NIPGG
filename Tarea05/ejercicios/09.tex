@@ -2,7 +2,274 @@
 % Para cada esquema indiquen todas las violaciones a 4NF.
 % Muestren los pasos de descomposición y las relaciones finales.
 \subsection*{a) Primer esquema}
-\pendiente
+
+Sea la relación $R(A,B,C,D)$ con el conjunto de dependencias 
+multivaluadas (DMV):
+
+\[
+F = \{AB \rightarrow C,\ B \rightarrow D\}
+\]
+
+\textbf{Búsqueda de una llave candidata:}
+
+Calculamos la cerradura de $B$ considerando las dependencias 
+funcionales:
+
+\[
+B^{+} = \{B,D\}
+\]
+
+Observamos que con $B$ únicamente podemos obtener los atributos 
+$B$ y $D$. Por lo tanto, necesitamos incorporar otros atributos 
+para obtener una llave de la relación.
+
+Consideremos $AB$:
+
+\[
+(AB)^{+} = \{A,B,C,D\}
+\]
+
+Como la cerradura de $AB$ contiene todos los atributos de la 
+relación, concluimos que $AB$ es una llave candidata.
+
+\textbf{Violaciones a 4NF:}
+
+Para que una dependencia multivaluada no represente una violación 
+a la 4NF, debe cumplirse al menos una de las siguientes condiciones:
+
+\begin{enumerate}
+    \item La dependencia es trivial, es decir, el lado derecho 
+    es un subconjunto del lado izquierdo o, junto con este, 
+    contiene todos los atributos de la relación.
+
+    \item El lado izquierdo es una superllave de la relación.
+\end{enumerate}
+
+Analizamos las dependencias del conjunto $F$:
+
+\begin{itemize}
+    \item $AB \rightarrow C$: Es una dependencia no trivial, 
+    ya que $C$ no pertenece a $AB$ y la unión de ambos lados 
+    no contiene todos los atributos de $R$. Sin embargo, 
+    $AB$ es una superllave de la relación, por lo que no 
+    representa una violación a la 4NF.
+
+    \item $B \rightarrow D$: Es una dependencia no trivial, 
+    puesto que $D$ no pertenece a $B$ y la unión de ambos 
+    lados no contiene todos los atributos de $R$. Además, 
+    $B$ no es una superllave, por lo que esta dependencia 
+    representa una violación a la 4NF.
+\end{itemize}
+
+\textbf{Descomposición de la relación:}
+
+Tomamos la dependencia que viola la 4NF:
+
+\[
+B \rightarrow D
+\]
+
+A partir de ella, dividimos la relación $R$ en dos relaciones:
+
+\[
+R_1 = (B,D) \quad \text{con } B \rightarrow D
+\]
+
+\[
+R_2 = (B,A,C) \quad \text{con } AB \rightarrow C
+\]
+
+En $R_1$, la llave candidata es $B$, ya que mediante esta 
+podemos obtener todos los atributos de la relación.
+
+Por otro lado, en $R_2$, la llave candidata es $AB$, pues:
+
+\[
+(AB)^{+} = \{A,B,C\}
+\]
+
+La dependencia $AB \rightarrow C$ no representa una violación 
+a la 4NF, ya que $AB$ es una superllave de $R_2$. Además, 
+considerando su interpretación como dependencia multivaluada, 
+esta es trivial porque la unión de $AB$ y $C$ contiene todos 
+los atributos de $R_2$.
+
+\textbf{Normalización:}
+
+Por lo tanto, la descomposición de la relación es:
+
+\[
+\boxed{R_1 = (B,D) \quad \text{con } B \rightarrow D}
+\]
+
+\[
+\boxed{R_2 = (B,A,C) \quad \text{con } AB \rightarrow C}
+\]
 
 \subsection*{b) Segundo esquema}
-\pendiente
+
+Sea la relación $R(A,B,C,D,E)$ con el conjunto de dependencias
+multivaluadas (DMV):
+
+\[
+F = \{A \twoheadrightarrow B,\ AB \rightarrow C,\ 
+A \rightarrow D,\ AB \rightarrow E\}
+\]
+
+\textbf{Búsqueda de una llave candidata:}
+
+Buscamos una llave candidata para $R$, considerando únicamente 
+las dependencias funcionales (DF):
+
+\[
+(AB)^{+} = \{A,B,C,D,E\}
+\]
+
+Como la cerradura de $AB$ contiene todos los atributos de la 
+relación, concluimos que $AB$ es una llave candidata.
+
+Además, al calcular la cerradura de $A$ obtenemos:
+
+\[
+A^{+} = \{A,D\}
+\]
+
+Por lo tanto, $A$ no es una superllave de la relación.
+
+\textbf{Violaciones a 4NF:}
+
+Para que una dependencia multivaluada no represente una violación 
+a la 4NF, debe cumplirse al menos una de las siguientes condiciones:
+
+\begin{enumerate}
+    \item La dependencia es trivial, es decir, el lado derecho 
+    es un subconjunto del lado izquierdo o la unión de ambos 
+    lados contiene todos los atributos de la relación.
+
+    \item El lado izquierdo es una superllave de la relación.
+\end{enumerate}
+
+Analizamos las dependencias del conjunto $F$:
+
+\begin{itemize}
+    \item $A \twoheadrightarrow B$: Es una dependencia no trivial, 
+    ya que $B$ no pertenece a $A$ y la unión de ambos lados 
+    no contiene todos los atributos de $R$. Por otro lado, 
+    $A$ no es una superllave, por lo que esta dependencia 
+    representa una violación a la 4NF.
+
+    \item $AB \rightarrow C$: No representa una violación a 
+    la 4NF, ya que $AB$ es una superllave de la relación 
+    y se encuentra del lado izquierdo de la dependencia.
+
+    \item $A \rightarrow D$: Es una dependencia no trivial, 
+    puesto que $D$ no pertenece a $A$ y la unión de ambos lados 
+    no contiene todos los atributos de $R$. Además, $A$ no 
+    es una superllave, por lo que esta dependencia representa 
+    una violación a la 4NF.
+
+    \item $AB \rightarrow E$: No representa una violación a 
+    la 4NF, ya que $AB$ es una superllave de la relación 
+    y se encuentra del lado izquierdo de la dependencia.
+\end{itemize}
+
+\textbf{Primera descomposición de la relación:}
+
+Tomamos la dependencia que viola la 4NF:
+
+\[
+A \rightarrow D
+\]
+
+A partir de ella, dividimos la relación $R$ en dos relaciones:
+
+\[
+R_1 = (A,D) \quad \text{con } A \rightarrow D
+\]
+
+\[
+R_2 = (A,B,C,E) \quad \text{con }
+\{A \twoheadrightarrow B,\ AB \rightarrow C,\ AB \rightarrow E\}
+\]
+
+En $R_1$, la llave candidata es $A$, ya que mediante esta 
+dependencia podemos obtener todos los atributos de la relación.
+
+Para $R_2$, buscamos una llave candidata considerando únicamente 
+las dependencias funcionales:
+
+\[
+(AB)^{+} = \{A,B,C,E\}
+\]
+
+Por lo tanto, $AB$ es una llave candidata de $R_2$.
+
+Analizamos nuevamente las dependencias:
+
+\begin{itemize}
+    \item $A \twoheadrightarrow B$: Es una dependencia no 
+    trivial, puesto que $B$ no pertenece a $A$ y $R_2$ 
+    contiene más atributos. Además, $A$ no es una superllave, 
+    por lo que representa una violación a la 4NF.
+
+    \item $AB \rightarrow C$ y $AB \rightarrow E$: No 
+    representan violaciones a la 4NF, ya que $AB$ es una 
+    superllave de $R_2$ y se encuentra del lado izquierdo 
+    de ambas dependencias.
+\end{itemize}
+
+\textbf{Segunda descomposición de la relación:}
+
+Tomamos la dependencia que viola la 4NF:
+
+\[
+A \twoheadrightarrow B
+\]
+
+Dividimos la relación $R_2$ en dos nuevas relaciones:
+
+\[
+R_3 = (A,B)
+\]
+
+\[
+R_4 = (A,C,E)
+\]
+
+En $R_3$, la llave candidata es $AB$, ya que no contamos 
+con dependencias funcionales que permitan determinar 
+un atributo a partir del otro. Además, la dependencia 
+$A \twoheadrightarrow B$ es trivial en esta relación, 
+pues la unión de ambos lados contiene todos sus atributos.
+
+Por otro lado, en $R_4$ la llave candidata es $ACE$, 
+considerando que no se proporcionan dependencias funcionales 
+adicionales que permitan obtener una llave más pequeña.
+
+Como resultado de esta descomposición, se pierden las 
+dependencias funcionales:
+
+\[
+AB \rightarrow C
+\]
+
+\[
+AB \rightarrow E
+\]
+
+\textbf{Normalización:}
+
+Por lo tanto, las relaciones obtenidas después de la 
+descomposición son:
+
+\[
+\boxed{R_1 = (A,D) \quad \text{con } A \rightarrow D}
+\]
+
+\[
+\boxed{R_3 = (A,B) \quad \text{con } A \twoheadrightarrow B}
+\]
+
+\[
+\boxed{R_4 = (A,C,E)}
+\]
