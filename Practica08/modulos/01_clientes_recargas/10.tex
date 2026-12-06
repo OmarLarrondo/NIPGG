@@ -1,6 +1,13 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{x}{Total de recargas de noviembre de 2026}{modulos/01_clientes_recargas/10}
-% Explica brevemente la consulta y anota el número real de filas.
-% Si hay menos de cinco filas, explica el motivo.
-% Revisión del inciso. Calcula un total para todo noviembre de 2026. El resultado tiene una fila por tratarse de un total mensual. Explica esa excepción al mínimo de cinco filas.
-\textit{Solución y resultado pendientes.}
+El filtro incluye desde el 1 de noviembre de 2026 hasta antes del
+1 de diciembre. \texttt{SUM} agrega los montos de todas las sucursales y
+\texttt{COALESCE} devuelve 0 si el mes carece de recargas.
+
+La carga utilizada para la captura registró 19 recargas en noviembre y
+un total de 7\,664 MXN. El resultado tiene una sola fila porque se pide
+un total para todo el mes, sin agrupar por día ni por sucursal.
 \Captura{modulos/01_clientes_recargas/evidencias/10.png}
+\end{minipage}
+\par\medskip

@@ -1,6 +1,13 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{vi}{Clientes con recarga y canje}{modulos/01_clientes_recargas/06}
-% Explica brevemente la consulta y anota el número real de filas.
-% Si hay menos de cinco filas, explica el motivo.
-% Revisión del inciso. Comprueba que cada cliente tenga al menos una recarga y un canje. Revisa que varias operaciones del mismo cliente no dupliquen su fila.
-\textit{Solución y resultado pendientes.}
+Las dos subconsultas con \texttt{EXISTS} comprueban por separado si el
+cliente tiene al menos una recarga y al menos un canje. Como la consulta
+principal recorre \texttt{Cliente}, cada cliente aparece una sola vez
+aunque tenga varios movimientos.
+
+La carga utilizada para la captura devolvió 57 clientes. La imagen
+muestra las primeras y últimas cinco filas, ordenadas por identificador.
 \Captura{modulos/01_clientes_recargas/evidencias/06.png}
+\end{minipage}
+\par\medskip

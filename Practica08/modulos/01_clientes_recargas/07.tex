@@ -1,6 +1,12 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{vii}{Clientes sin canjes}{modulos/01_clientes_recargas/07}
-% Explica brevemente la consulta y anota el número real de filas.
-% Si hay menos de cinco filas, explica el motivo.
-% Revisión del inciso. Prueba con clientes que nunca hayan canjeado, incluidos clientes sin recargas.
-\textit{Solución y resultado pendientes.}
+La subconsulta con \texttt{NOT EXISTS} conserva al cliente cuando
+\texttt{Canje} carece de filas para su identificador. El resultado incluye
+clientes con recargas, como el 806, y clientes sin recargas, como el 810.
+
+La carga utilizada para la captura devolvió 64 clientes. La imagen
+muestra las primeras y últimas cinco filas, ordenadas por identificador.
 \Captura{modulos/01_clientes_recargas/evidencias/07.png}
+\end{minipage}
+\par\medskip
