@@ -1,0 +1,2 @@
+-- vii. Clientes sin canjes
+-- Pendiente: escribir aquí la consulta del inciso.

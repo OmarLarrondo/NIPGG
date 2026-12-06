@@ -1,0 +1,2 @@
+-- iii. Máquinas en mantenimiento o fuera de servicio
+-- Pendiente: escribir aquí la consulta del inciso.

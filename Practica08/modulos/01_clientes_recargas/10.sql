@@ -1,0 +1,2 @@
+-- x. Total de recargas de noviembre de 2026
+-- Pendiente: escribir aquí la consulta del inciso.

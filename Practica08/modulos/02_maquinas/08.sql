@@ -1,0 +1,2 @@
+-- viii. Máquinas activas por sucursal
+-- Pendiente: escribir aquí la consulta del inciso.

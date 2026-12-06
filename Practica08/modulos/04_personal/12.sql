@@ -1,0 +1,2 @@
+-- xii. Empleados con salario superior al promedio
+-- Pendiente: escribir aquí la consulta del inciso.

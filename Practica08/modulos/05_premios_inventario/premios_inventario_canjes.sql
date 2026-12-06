@@ -1,0 +1,2 @@
+-- Agrega o ajusta premios, inventario y canjes. Usa las sucursales y encargados existentes. Usa las claves acordadas con el bloque de clientes.
+-- Este fragmento se carga después de los datos de la práctica anterior.

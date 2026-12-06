@@ -1,0 +1,2 @@
+-- xi. Premios con al menos diez unidades canjeadas
+-- Pendiente: escribir aquí la consulta del inciso.

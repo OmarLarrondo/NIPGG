@@ -1,0 +1,3 @@
+-- ii. Premios medios para adultos
+-- Pendiente: escribir aquí la consulta del inciso.
+-- En el DML base, los valores son 'Adulto' y 'Premios Medios'.

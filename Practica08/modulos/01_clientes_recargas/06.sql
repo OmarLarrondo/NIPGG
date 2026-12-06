@@ -1,0 +1,2 @@
+-- vi. Clientes con recarga y canje
+-- Pendiente: escribir aquí la consulta del inciso.

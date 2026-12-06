@@ -1,0 +1,26 @@
+\documentclass[11pt,letterpaper]{article}
+\input{reporte/formato.tex}
+\input{reporte/equipo.tex}
+
+\begin{document}
+\Encabezado{Identificación del equipo}{Práctica 08}
+
+\section*{Integrantes}
+\begin{tabular}{@{}ll@{}}
+  \textbf{Nombre} & \textbf{Número de cuenta}\\[2pt]
+  \IntegrantesConCuenta
+\end{tabular}
+
+\section*{Ejecución}
+Desde la carpeta extraída del ZIP, ejecuta las instrucciones en orden.
+Sustituye \texttt{BASE\_VACIA} por el nombre de una base nueva en PostgreSQL.
+
+\begin{verbatim}
+psql -X -v ON_ERROR_STOP=1 -d BASE_VACIA -f SQL/DDL.sql
+psql -X -v ON_ERROR_STOP=1 -d BASE_VACIA -f SQL/DML.sql
+psql -X -v ON_ERROR_STOP=1 -d BASE_VACIA -f SQL/Query.sql
+\end{verbatim}
+
+El reporte con las soluciones y los resultados de las consultas se encuentra
+en \texttt{Docs/Práctica08.pdf}.
+\end{document}

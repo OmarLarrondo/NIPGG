@@ -1,0 +1,2 @@
+-- xiii. Juegos activos sin partidas
+-- Pendiente: escribir aquí la consulta del inciso.

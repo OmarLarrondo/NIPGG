@@ -1,0 +1,2 @@
+-- i. Juegos de ritmo y velocidad hasta 30 pesos
+-- Pendiente: escribir aquí la consulta del inciso.

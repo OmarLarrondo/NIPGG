@@ -1,0 +1,2 @@
+-- Si hace falta, agrega personal de prueba para contrastar el promedio global. La base ya incluye cajeros, encargados y gerentes. Considera incorporar técnicos para probar ese puesto.
+-- Este fragmento se carga después de los datos de la práctica anterior.

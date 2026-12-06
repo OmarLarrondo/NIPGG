@@ -1,0 +1,2 @@
+-- Carga tipoDeJuego y Juego. Publica las claves acordadas para el bloque de máquinas.
+-- Este fragmento se carga después de los datos de la práctica anterior.

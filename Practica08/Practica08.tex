@@ -1,0 +1,43 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\input{reporte/formato.tex}
+\input{reporte/equipo.tex}
+
+\newcommand{\Inciso}[3]{%
+  \section*{#1.\enspace #2}
+  {\small\verbatiminput{#3.sql}}%
+}
+
+\newcommand{\Captura}[1]{%
+  \par\medskip\noindent
+  \IfFileExists{#1}{%
+    {\centering
+      \includegraphics[width=\linewidth,height=.42\textheight,keepaspectratio]{#1}\par}%
+  }{%
+    \textit{Captura pendiente.}\par
+  }%
+}
+
+\begin{document}
+\Encabezado{Práctica 08}{DML. Consultas básicas y avanzadas}
+\begin{center}
+  \Integrantes
+\end{center}
+\medskip
+
+\input{modulos/03_juegos_partidas/01.tex}
+\input{modulos/05_premios_inventario/02.tex}
+\input{modulos/02_maquinas/03.tex}
+\input{modulos/05_premios_inventario/04.tex}
+\input{modulos/04_personal/05.tex}
+\input{modulos/01_clientes_recargas/06.tex}
+\input{modulos/01_clientes_recargas/07.tex}
+\input{modulos/02_maquinas/08.tex}
+\input{modulos/03_juegos_partidas/09.tex}
+\input{modulos/01_clientes_recargas/10.tex}
+\input{modulos/05_premios_inventario/11.tex}
+\input{modulos/04_personal/12.tex}
+\input{modulos/03_juegos_partidas/13.tex}
+
+\end{document}

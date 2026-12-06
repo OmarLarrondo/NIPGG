@@ -1,0 +1,2 @@
+-- Agrega clientes, tarjetas y recargas para los casos acordados con el bloque de premios. Usa las sucursales y los cajeros de la base.
+-- Este fragmento se carga después de los datos de la práctica anterior.

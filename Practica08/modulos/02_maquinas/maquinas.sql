@@ -1,0 +1,2 @@
+-- Carga las máquinas usando los idJuego acordados con el bloque de juegos y sucursales existentes. Revisa los estados convenidos.
+-- Este fragmento se carga después de los datos de la práctica anterior.

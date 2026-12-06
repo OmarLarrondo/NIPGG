@@ -1,0 +1,2 @@
+-- Agrega partidas para las máquinas acordadas con el bloque de máquinas. Usa pares de cliente y tarjeta existentes y pon puntajes distintos para validar las agregaciones.
+-- Este fragmento se carga después de los datos de la práctica anterior.

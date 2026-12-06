@@ -1,0 +1,2 @@
+-- ix. Rendimiento de jugadores por juego
+-- Pendiente: escribir aquí la consulta del inciso.
