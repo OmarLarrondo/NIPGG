@@ -2,5 +2,29 @@
 % Explica brevemente la consulta y anota el número real de filas.
 % Si hay menos de cinco filas, explica el motivo.
 % Revisión del inciso. Usa una subconsulta para el promedio global. Comprueba que el conjunto de empleados incluya los cuatro puestos del esquema y que un salario igual al promedio quede fuera.
-\textit{Solución y resultado pendientes.}
+\textbf{Explicación:}
+
+La consulta permite identificar a los empleados cuyo salario es superior al salario promedio de todo el personal de PuellaGame.
+
+Primero se utiliza una subconsulta en la cláusula \texttt{FROM} para reunir los registros de las cuatro tablas correspondientes al personal: \texttt{"Genrente"}, \texttt{"Cajero"}, \texttt{"Encargado de premios"} y \texttt{"Técnico"}.
+
+Para combinar los registros se utiliza \texttt{UNION ALL}, manteniendo la misma estructura de columnas en cada consulta. También se agrega una columna \texttt{puesto} para identificar el tipo de empleado. El resultado de esta subconsulta recibe el alias \texttt{e}, que permite consultar los datos de todos los empleados como un solo conjunto.
+
+Posteriormente, en la condición \texttt{WHERE} se utiliza otra subconsulta tabular dentro de una subconsulta escalar. La subconsulta tabular reúne los salarios de las cuatro tablas mediante \texttt{UNION ALL}, mientras que la función de agregación \texttt{AVG()} calcula el promedio salarial de todos los empleados.
+
+El resultado de esta subconsulta se utiliza para comparar el salario de cada empleado mediante el operador \texttt{>}. De esta manera, solamente se muestran aquellos cuyo salario supera el promedio general. Al utilizar el operador estrictamente mayor que, los empleados cuyo salario sea igual al promedio también quedan excluidos.
+
+Finalmente, se utiliza \texttt{ORDER BY} con \texttt{DESC} para presentar primero a los empleados con los salarios más altos.
+
+\textbf{Resultado:}
+
+Con los datos incluidos en el DML de la práctica se consideran 450 empleados: 150 gerentes, 150 cajeros y 150 encargados de premios. La tabla de técnicos está incluida en la consulta, pero todavía no contiene registros.
+
+El salario promedio global obtenido es de aproximadamente \$26,684.48 MXN.
+
+La consulta devuelve 229 registros de empleados cuyo salario supera dicho promedio. Estos corresponden a 87 gerentes, 70 cajeros y 72 encargados de premios.
+
+La consulta contempla los cuatro puestos definidos en el esquema y utiliza subconsultas tabulares y escalares para reunir al personal y calcular el promedio global, como solicita el ejercicio.
+
 \Captura{modulos/04_personal/evidencias/12.png}
+
