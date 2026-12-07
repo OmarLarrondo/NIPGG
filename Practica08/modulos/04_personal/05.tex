@@ -2,5 +2,20 @@
 % Explica brevemente la consulta y anota el número real de filas.
 % Si hay menos de cinco filas, explica el motivo.
 % Revisión del inciso. Incluye ambos puestos y verifica RFC, nombre, apellido paterno, apellido materno y horario de trabajo.
-\textit{Solución y resultado pendientes.}
+\textbf{Explicación:}
+
+La consulta obtiene la información de los cajeros y encargados de premios que trabajan en las diferentes sucursales de PuellaGame. Para ello, se realizan dos consultas \texttt{SELECT}: la primera obtiene los datos de los cajeros y la segunda los datos de los encargados de premios.
+
+En ambas consultas se utiliza \texttt{INNER JOIN} para relacionar las tablas correspondientes con \texttt{"SUCURSAL"}, mediante el atributo \texttt{idSucursal}. Esto permite mostrar el nombre de la sucursal a la que pertenece cada empleado.
+
+Se utiliza \texttt{UNION ALL} para combinar los resultados de ambas consultas sin eliminar registros. Además, se agrega una columna \texttt{puesto} para distinguir entre cajeros y encargados de premios.
+
+La función \texttt{TO\_CHAR} permite dar formato al atributo \texttt{horarioTrabajo}, mostrando la hora y los minutos en formato de 24 horas. 
+
+\textbf{Resultado:}
+
+Con los datos incluidos en el DML de la práctica se obtienen 300 registros: 150 cajeros y 150 encargados de premios. Todos cuentan con una sucursal asociada, por lo que el \texttt{INNER JOIN} conserva los registros.
+
+La consulta cumple con los atributos solicitados: RFC, nombre, apellido paterno, apellido materno y horario de trabajo.
+
 \Captura{modulos/04_personal/evidencias/05.png}
