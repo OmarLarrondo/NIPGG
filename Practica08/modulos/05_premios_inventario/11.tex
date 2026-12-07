@@ -1,6 +1,15 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{xi}{Premios con al menos diez unidades canjeadas}{modulos/05_premios_inventario/11}
-% Explica brevemente la consulta y anota el número real de filas.
-% Si hay menos de cinco filas, explica el motivo.
-% Revisión del inciso. Suma las unidades por premio entre todas las sucursales. Prueba los casos de 9 y 10 unidades y ordena por cantidad descendente.
-\textit{Solución y resultado pendientes.}
+La consulta une \texttt{Canje} con \texttt{Premio}, agrupa por
+\texttt{idPremio}, \texttt{nombre} y \texttt{categoría} para sumar las
+unidades canjeadas en todas las sucursales sin mezclar premios
+homónimos, filtra con \texttt{HAVING} los totales mayores o iguales a 10
+y ordena de mayor a menor demanda.
+
+La carga utilizada para la captura devolvió 7 premios con al menos 10
+unidades canjeadas, cumpliendo el mínimo de cinco filas y reflejando la
+suma acumulada en distintas sucursales.
 \Captura{modulos/05_premios_inventario/evidencias/11.png}
+\end{minipage}
+\par\medskip
