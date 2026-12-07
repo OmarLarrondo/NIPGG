@@ -4,12 +4,9 @@
 
 -- Premios, inventario y canjes. Se carga después del bloque de clientes (clientes 801 a 810).
 --
--- Datos de partida: la Práctica 07 no registró "Disponer", así que aquí se crea todo el
--- inventario. Los premios 33, 51, 64 y 94 ya traen 10, 9, 9 y 11 unidades canjeadas
+-- Datos de partida: la Práctica 07 no registró "Disponer", así que aquí se crea todo el inventario.
 -- Los canjes de cada premio se reparten en las sucursales 4, 8, 31 y 105 para probar que la
 -- suma es global. Los canjes son de los clientes 801 a 805; 806 a 810 quedan sin canje.
--- Cada canje usa un encargado de la sucursal donde se registra y una hora dentro de su turno
--- (07:00 o 15:00). puntosUtilizados = puntosNecesarios * cantidadPremios.
 
 INSERT INTO "Canje" (
     "idCanje", "idSucursal", "idCliente", "idPremio", "CURP",
