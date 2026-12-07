@@ -1,6 +1,15 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{ix}{Rendimiento de jugadores por juego}{modulos/03_juegos_partidas/09}
-% Explica brevemente la consulta y anota el número real de filas.
-% Si hay menos de cinco filas, explica el motivo.
-% Revisión del inciso. Verifica nombre, tipo, puntaje mínimo, máximo y promedio por juego con partidas, en orden descendente de promedio.
-\textit{Solución y resultado pendientes.}
+La consulta une juegos, tipos, máquinas y partidas para obtener el
+puntaje mínimo, máximo y promedio de cada juego con partidas. Agrupa
+por \texttt{idJuego} para no mezclar juegos homónimos. El promedio se
+muestra con dos decimales y se ordena de mayor a menor usando su valor
+sin redondear.
+
+Con las máquinas de prueba acordadas en el README, la captura devolvió
+5 juegos, cada uno con tres partidas. Se utiliza
+\texttt{puntajeObtenido}, que registra el rendimiento del jugador.
 \Captura{modulos/03_juegos_partidas/evidencias/09.png}
+\end{minipage}
+\par\medskip

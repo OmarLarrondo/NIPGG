@@ -1,6 +1,14 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{xiii}{Juegos activos sin partidas}{modulos/03_juegos_partidas/13}
-% Explica brevemente la consulta y anota el número real de filas.
-% Si hay menos de cinco filas, explica el motivo.
-% Revisión del inciso. Usa subconsultas. Comprueba que se excluya un juego si alguna de sus máquinas registra una partida, aunque otra máquina activa del mismo juego no tenga partidas.
-\textit{Solución y resultado pendientes.}
+La subconsulta con \texttt{EXISTS} exige al menos una máquina activa
+del juego. La de \texttt{NOT EXISTS} descarta el juego si cualquiera
+de sus máquinas tiene partidas, sin importar el estado de esa máquina.
+
+Con las máquinas de prueba acordadas en el README, la captura devolvió
+5 juegos: los identificadores 806 a 810. El juego 801 queda excluido
+aunque tiene otra máquina activa sin partidas, porque su máquina 801
+sí registra partidas.
 \Captura{modulos/03_juegos_partidas/evidencias/13.png}
+\end{minipage}
+\par\medskip
