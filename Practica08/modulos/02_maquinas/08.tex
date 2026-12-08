@@ -1,3 +1,5 @@
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \Inciso{viii}{Máquinas activas por sucursal}{modulos/02_maquinas/08}
 % Explica brevemente la consulta y anota el número real de filas.
 % Si hay menos de cinco filas, explica el motivo.
@@ -5,11 +7,17 @@
 
 Para esta consulta, primero se seleccionan las sucursales y se cuenta el número de máquinas activas asociadas
 a cada una. Se utiliza un `JOIN` entre la tabla "SUCURSAL" y la tabla "Máquina", filtrando únicamente aquellas
-máquinas cuyo estado sea 'Activa'. Luego, se agrupan los resultados por sucursal para obtener el conteo de
-máquinas activas por cada sucursal.
+máquinas cuyo estado sea 'Activa'. Luego, se agrupan los resultados por el identificador de la sucursal y el 
+nombre de la sucursal con GROUP BY,y finalmente se ordenan los resultados por el identificador de la sucursal 
+con ORDER BY.
 
 
-El número total de filas que se obtuvo para esta consulta fueron 34 ya que solo se cuentan las sucursales
-que tienen al menos una máquina activa.
+El número total de filas que se obtuvo para esta consulta fueron 150 ya que cada sucursal se encuentra representada
+en la tabla "SUCURSAL" y se cuenta el número de máquinas activas asociadas a cada una. Como existen 150 sucursales 
+en la base de datos, se obtuvieron 150 filas en el resultado final. Algunas sucursales pueden tener cero máquinas 
+activas, lo cual se refleja en el conteo como 0.
 
+\Captura{modulos/02_maquinas/evidencias/08.png}
+\end{minipage}
+\par\medskip
 
