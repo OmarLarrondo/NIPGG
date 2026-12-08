@@ -2,5 +2,10 @@
 % Explica brevemente la consulta y anota el número real de filas.
 % Si hay menos de cinco filas, explica el motivo.
 % Revisión del inciso. Incluye ambos estados e identifica la sucursal. Prueba que una máquina activa quede fuera.
-\textit{Solución y resultado pendientes.}
-\Captura{modulos/02_maquinas/evidencias/03.png}
+
+Para realizar esta consulta, se seleccionan las sucursales y las máquinas que se encuentran en estado
+'En mantenimiento' o 'Fuera de servicio'. Se utiliza un `JOIN` entre la tabla "SUCURSAL" y la tabla "Máquina",
+filtrando únicamente aquellas máquinas cuyo estado sea uno de los dos mencionados con WHERE..IN. Luego, se ordenan los 
+resultados por el identificador de la sucursal y el identificador de la máquina con ORDER BY.
+
+Para esta consulta se obtuvieron 61 filas.

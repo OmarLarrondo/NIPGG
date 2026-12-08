@@ -2,5 +2,14 @@
 % Explica brevemente la consulta y anota el número real de filas.
 % Si hay menos de cinco filas, explica el motivo.
 % Revisión del inciso. Cuenta solo las máquinas activas. Verifica una sucursal con varias máquinas activas y otra sin máquinas activas.
-\textit{Solución y resultado pendientes.}
-\Captura{modulos/02_maquinas/evidencias/08.png}
+
+Para esta consulta, primero se seleccionan las sucursales y se cuenta el número de máquinas activas asociadas
+a cada una. Se utiliza un `JOIN` entre la tabla "SUCURSAL" y la tabla "Máquina", filtrando únicamente aquellas
+máquinas cuyo estado sea 'Activa'. Luego, se agrupan los resultados por sucursal para obtener el conteo de
+máquinas activas por cada sucursal.
+
+
+El número total de filas que se obtuvo para esta consulta fueron 34 ya que solo se cuentan las sucursales
+que tienen al menos una máquina activa.
+
+
