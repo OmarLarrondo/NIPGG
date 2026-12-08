@@ -19,4 +19,4 @@ SELECT
     TO_CHAR(e."horarioTrabajo", 'HH24:MI') AS horario_trabajo,
     s."nombre" AS sucursal
 FROM "Encargado de premios" AS e
-INNER JOIN "SUCURSAL" AS s ON e."idSucursal" = s."idSucursal"
+INNER JOIN "SUCURSAL" AS s ON e."idSucursal" = s."idSucursal";

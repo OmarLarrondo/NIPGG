@@ -1,5 +1,5 @@
--- Juegos y partidas. Se carga después del DML base y antes de maquinas.sql.
--- Ana puede usar los idJuego 801 a 810 para las máquinas del mismo número.
+-- Juegos y partidas. Se carga después del DML base y antes de Maquina.sql.
+-- Las máquinas definitivas de Ana usan los idJuego 801 a 810.
 -- Los juegos 801 a 805 tendrán partidas; 806 a 810 quedarán sin partidas.
 
 INSERT INTO "tipoDeJuego" (

@@ -8,7 +8,9 @@ RAIZ = Path(__file__).resolve().parent
 MODULOS = RAIZ / "modulos"
 DATOS_EN_ORDEN = (
     "03_juegos_partidas/catalogo_juegos.sql",
-    "02_maquinas/maquinas.sql",
+    "02_maquinas/Maquina.sql",
+    "02_maquinas/Tecnico.sql",
+    "02_maquinas/Mantenimiento.sql",
     "04_personal/personal.sql",
     "01_clientes_recargas/clientes_recargas.sql",
     "03_juegos_partidas/partidas.sql",
