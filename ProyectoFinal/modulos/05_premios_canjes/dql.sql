@@ -1,0 +1,2 @@
+-- Premios y canjes
+-- Consultas 13 a 15. Verificar al menos 50 filas por consulta.

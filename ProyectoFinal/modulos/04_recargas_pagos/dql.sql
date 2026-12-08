@@ -1,0 +1,2 @@
+-- Recargas y pagos
+-- Consultas 10 a 12. Verificar al menos 50 filas por consulta.

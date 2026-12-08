@@ -1,0 +1,2 @@
+-- Clientes y tarjetas
+-- Consultas 04 a 06. Verificar al menos 50 filas por consulta.

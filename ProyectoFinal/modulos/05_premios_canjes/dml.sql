@@ -1,0 +1,2 @@
+-- Premios y canjes
+-- Preparar los datos de prueba del módulo, incluidas las referencias acordadas.

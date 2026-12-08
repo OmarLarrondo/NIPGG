@@ -1,0 +1,39 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{PuellaGame\\Reporte ejecutivo}
+\author{Equipo de Fundamentos de Bases de Datos}
+\date{}
+
+\begin{document}
+\maketitle
+% Agregar los datos de los cinco integrantes.
+\tableofcontents
+
+\section{Requerimientos y decisiones de diseño}
+% Sintetizar el caso de uso, supuestos y acuerdos entre módulos.
+
+\section{Modelo conceptual y modelo relacional}
+% Insertar las exportaciones de Draw.io y explicar el diseño integrado,
+% las dependencias funcionales y la normalización si se realiza.
+
+\section{Implementación en PostgreSQL}
+% Resumir restricciones, rutinas y estrategia de poblamiento.
+
+\input{modulos/01_sucursales_personal/reporte}
+\input{modulos/02_clientes_tarjetas/reporte}
+\input{modulos/03_juegos_mantenimiento/reporte}
+\input{modulos/04_recargas_pagos/reporte}
+\input{modulos/05_premios_canjes/reporte}
+
+\section{Conclusiones}
+% Sintetizar los hallazgos que surjan de los resultados.
+
+\section{Relación de archivos entregados}
+% Enumerar los archivos finales y su propósito.
+
+\end{document}

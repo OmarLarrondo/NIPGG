@@ -1,0 +1,3 @@
+-- Sucursales y personal
+-- Crear las tablas y restricciones a cargo del módulo.
+-- Registrar las dependencias entre módulos en acuerdos.md.

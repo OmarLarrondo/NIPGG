@@ -1,0 +1,2 @@
+-- Juegos y mantenimiento
+-- Consultas 07 a 09. Verificar al menos 50 filas por consulta.
