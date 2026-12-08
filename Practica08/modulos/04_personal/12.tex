@@ -2,6 +2,7 @@
 % Explica brevemente la consulta y anota el número real de filas.
 % Si hay menos de cinco filas, explica el motivo.
 % Revisión del inciso. Usa una subconsulta para el promedio global. Comprueba que el conjunto de empleados incluya los cuatro puestos del esquema y que un salario igual al promedio quede fuera.
+
 \textbf{Explicación:}
 
 La consulta permite identificar a los empleados cuyo salario es superior al salario promedio de todo el personal de PuellaGame.
@@ -18,13 +19,12 @@ Finalmente, se utiliza \texttt{ORDER BY} con \texttt{DESC} para presentar primer
 
 \textbf{Resultado:}
 
-Con los datos incluidos en el DML de la práctica se consideran 450 empleados: 150 gerentes, 150 cajeros y 150 encargados de premios. La tabla de técnicos está incluida en la consulta, pero todavía no contiene registros.
+Con los datos incluidos en el DML de la práctica se consideran 470 empleados: 150 gerentes, 150 cajeros , 150 encargados de premios y 20 Técnicos.
 
-El salario promedio global obtenido es de aproximadamente \$26,684.48 MXN.
+El salario promedio global obtenido es de aproximadamente \$26,381.24 MXN.
 
-La consulta devuelve 229 registros de empleados cuyo salario supera dicho promedio. Estos corresponden a 87 gerentes, 70 cajeros y 72 encargados de premios.
+La consulta devuelve 236 registros de empleados cuyo salario supera dicho promedio. Estos corresponden a 90 gerentes, 71 cajeros, 75 encargados de premios y 0 Técnicos.
 
 La consulta contempla los cuatro puestos definidos en el esquema y utiliza subconsultas tabulares y escalares para reunir al personal y calcular el promedio global, como solicita el ejercicio.
 
 \Captura{modulos/04_personal/evidencias/12.png}
-
