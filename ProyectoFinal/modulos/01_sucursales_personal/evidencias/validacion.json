@@ -1,0 +1,33 @@
+{
+  "base": "Entrega definitiva de la Práctica 08",
+  "version": "18.7",
+  "tablas": {
+    "SUCURSAL": 150,
+    "HORARIO_SUCURSAL": 300,
+    "Administrar": 150,
+    "Genrente": 150,
+    "Cajero": 150,
+    "Encargado de premios": 150,
+    "Técnico": 20,
+    "Certificaciones": 20
+  },
+  "consultas": [
+    {
+      "id": "Q01",
+      "filas": 150
+    },
+    {
+      "id": "Q02",
+      "filas": 300
+    },
+    {
+      "id": "Q03",
+      "filas": 236
+    }
+  ],
+  "pruebas": [
+    "Una sucursal nueva necesita una asignación de gerencia al confirmar",
+    "Una CURP no puede aparecer en dos puestos",
+    "Adscripción laboral y sede administrada pueden ser distintas"
+  ]
+}

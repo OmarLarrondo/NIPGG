@@ -1,28 +1,39 @@
 # PuellaGame · Propuesta de reparto para votación
 
-La propuesta es repartir PuellaGame en cinco áreas. Cada integrante se encargaría de las reglas de su área, su aportación a ambos modelos, el DDL, los datos de prueba, tres consultas y su sección del reporte. Los temas salen del enunciado. El alcance y las reglas de cada área se confirmarían con el Caso de Uso y la retroalimentación de laboratorio.
+La propuesta es repartir PuellaGame en cinco áreas. Cada integrante se encargaría de las reglas de su área, el DDL, los datos de prueba, tres consultas y su sección del reporte. Los temas salen del enunciado. El alcance y las reglas de cada área se confirmarían con el Caso de Uso y la retroalimentación de laboratorio.
 
 | Puesto | Área y carpeta en `modulos/` | Consultas propuestas por tema | Coordinación transversal |
 | --- | --- | --- | --- |
-| 1 | Sucursales y personal · `01_sucursales_personal` | **01–03**. Distribución geográfica, dotación por sucursal y salarios por puesto. | Consolidar requerimientos, decisiones conceptuales y diagrama E–R. |
-| 2 | Clientes y tarjetas · `02_clientes_tarjetas` | **04–06**. Estado de las tarjetas, permanencia VIP y frecuencia de visitas. | Integrar el modelo relacional y las dependencias funcionales. Coordinar la 3FN si el equipo decide hacerla. |
+| 1 | Sucursales y personal · `01_sucursales_personal` | **01–03**. Distribución geográfica, dotación por sucursal y salarios por puesto. | Registrar requerimientos y decisiones entre módulos. |
+| 2 | Clientes y tarjetas · `02_clientes_tarjetas` | **04–06**. Estado de las tarjetas, permanencia VIP y frecuencia de visitas. | — |
 | 3 | Juegos y mantenimiento · `03_juegos_mantenimiento` | **07–09**. Uso e ingresos por juego, disponibilidad de máquinas y actividad de mantenimiento. | Integrar el DDL y las rutinas PostgreSQL. Preparar un procedimiento y un disparador. |
 | 4 | Recargas y pagos · `04_recargas_pagos` | **10–12**. Recargas por sucursal y método, montos por periodo y recurrencia por tarjeta. | Integrar el poblamiento y acordar datos comunes que produzcan resultados útiles en los cinco bloques. |
 | 5 | Premios y canjes · `05_premios_canjes` | **13–15**. Popularidad de premios, inventario por sucursal y frecuencia de canjes. | Integrar el DQL y compilar el reporte ejecutivo. Preparar el segundo procedimiento y el segundo disparador. |
 
 ## Archivos que editaría cada integrante
 
-Si el equipo aprueba el reparto, cada persona trabajaría en su carpeta dentro de `modulos/`. La estructura incluye los fragmentos SQL y LaTeX para empezar. Los borradores Draw.io y los archivos integrados se crearían durante el proyecto.
+Si el equipo aprueba el reparto, cada persona trabajaría en su carpeta dentro de `modulos/`. La estructura incluye los fragmentos SQL y LaTeX para empezar. Los dos diagramas de la raíz son archivos compartidos del equipo.
 
 | Integrante | En su carpeta de módulo | Archivos integrados a su cargo |
 | --- | --- | --- |
-| 1 · `01_sucursales_personal/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | `mer_centro_entretenimiento.drawio`, `acuerdos.md` |
-| 2 · `02_clientes_tarjetas/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | `mr_centro_entretenimiento.drawio`, `mrnorm_centro_entretenimiento.drawio` si se aprueba hacer 3FN |
-| 3 · `03_juegos_mantenimiento/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `dql.sql`, `progdb.sql`, `reporte.tex` | `ddl_centro_entretenimiento.sql`, `progdb_centro_entretenimiento.sql` |
-| 4 · `04_recargas_pagos/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | `dml_centro_entretenimiento.sql` |
-| 5 · `05_premios_canjes/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `dql.sql`, `progdb.sql`, `reporte.tex` | `dql_centro_entretenimiento.sql`, `reporte_centro_entretenimiento.tex` |
+| 1 · `01_sucursales_personal/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `progdb.sql`, `dql.sql`, `reporte.tex` | `acuerdos.md` |
+| 2 · `02_clientes_tarjetas/` | `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | — |
+| 3 · `03_juegos_mantenimiento/` | `ddl.sql`, `dml.sql`, `dql.sql`, `progdb.sql`, `reporte.tex` | `ddl_centro_entretenimiento.sql`, `progdb_centro_entretenimiento.sql` |
+| 4 · `04_recargas_pagos/` | `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | `dml_centro_entretenimiento.sql` |
+| 5 · `05_premios_canjes/` | `ddl.sql`, `dml.sql`, `dql.sql`, `progdb.sql`, `reporte.tex` | `dql_centro_entretenimiento.sql`, `reporte_centro_entretenimiento.tex` |
 
 El integrante 1 registra en `acuerdos.md` las decisiones entre módulos. Los integrantes 1 a 4 redactan sus aportaciones al cierre en sus propios `reporte.tex`. El integrante 5 incorpora esas aportaciones al documento principal y genera el PDF.
+
+## Diagramas compartidos
+
+- [Modelo E–R](mer_centro_entretenimiento.drawio). Editable de la Práctica 05, idéntico al E–R corregido de las prácticas 03, parte 2, y 04.
+- [Modelo relacional](mr_centro_entretenimiento.drawio). Editable de la Práctica 05.
+
+Ambos se trabajan en equipo. Los cambios acordados se registran en [acuerdos.md](acuerdos.md).
+
+## Prueba del módulo 01
+
+Extraer `SQL/DDL.sql` y `SQL/DML.sql` de la entrega definitiva de la Práctica 08 y ejecutarlos en ese orden en una base PostgreSQL vacía. Luego ejecutar `dml.sql`, `ddl.sql`, `progdb.sql` y `dql.sql` del [módulo 01](modulos/01_sucursales_personal/). La carga del módulo prepara las gerencias antes de aplicar sus restricciones. Las tres consultas, sus [evidencias](modulos/01_sucursales_personal/evidencias/) y la [sección LaTeX del reporte](modulos/01_sucursales_personal/reporte.tex) se organizan en esa carpeta.
 
 ## Convenciones propuestas
 
@@ -35,8 +46,8 @@ El integrante 1 registra en `acuerdos.md` las decisiones entre módulos. Los int
 ## Cómo avanzar en paralelo
 
 1. **Arranque común.** Revisar el Caso de Uso y las prácticas. Mantener en `acuerdos.md` una lista de las referencias entre áreas. Acordar quién crea cada tabla compartida, los nombres y tipos de las claves y las reglas que afectan a más de un módulo. Priorizar sucursal, empleado/técnico, cliente/tarjeta y el origen y consumo de puntos.
-2. **Trabajo por módulo.** Desde el arranque cada integrante puede preparar reglas, borradores de diagramas, preguntas de negocio y escenarios de prueba. Con las referencias acordadas, escribe sus fragmentos SQL y su sección LaTeX. En las consultas agregadas, elegir el nivel de detalle y los datos de prueba de forma que cada consulta devuelva al menos 50 filas útiles.
-3. **Integración.** Consolidar E–R y relacional en Draw.io. En una base PostgreSQL vacía, ejecutar el DDL, instalar rutinas y cargar los datos respetando las claves foráneas. El integrante 3 y el 4 acuerdan el orden si alguna rutina modifica los datos de carga. Ejecutar las 15 consultas, contar filas, comprobar restricciones y registrar resultados e indicadores en LaTeX.
+2. **Trabajo por módulo.** Desde el arranque cada integrante puede preparar reglas, preguntas de negocio y escenarios de prueba. Con las referencias acordadas, escribe sus fragmentos SQL y su sección LaTeX. En las consultas agregadas, elegir el nivel de detalle y los datos de prueba de forma que cada consulta devuelva al menos 50 filas útiles.
+3. **Integración.** Revisar en equipo que los diagramas compartidos coincidan con el SQL final. En una base PostgreSQL vacía, ejecutar el DDL, instalar rutinas y cargar los datos respetando las claves foráneas. El integrante 3 y el 4 acuerdan el orden si alguna rutina modifica los datos de carga. Ejecutar las 15 consultas, contar filas, comprobar restricciones y registrar resultados e indicadores en LaTeX.
 
 ## Estructura LaTeX propuesta
 

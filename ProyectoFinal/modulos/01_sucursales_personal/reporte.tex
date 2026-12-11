@@ -1,7 +1,24 @@
 \section{Sucursales y personal}
-% Sucursales, empleados y puestos. Documentar las referencias a sucursales y personal técnico.
-% Documentar reglas, decisiones, restricciones y evidencia de pruebas del área.
+\label{sec:m01-sucursales-personal}
 
-\subsection{Consultas 01--03}
-% Para cada consulta: pregunta de negocio, número de filas, resultados,
-% indicador o conclusión y referencia al identificador en el script DQL.
+Se conserva el esquema relacional de la Práctica 05 y su DDL entregado con la Práctica 08. \texttt{SUCURSAL} identifica la sede con un entero independiente del domicilio y del nombre. Los intervalos de atención se guardan en \texttt{HORARIO\_SUCURSAL}. El personal se implementa con las tablas \texttt{Genrente}, \texttt{Cajero}, \texttt{Encargado de premios} y \texttt{Técnico}. Los nombres literales de las prácticas se conservan para reutilizar sus claves, contactos y sentencias SQL. La CURP identifica cada registro de personal en su tabla.
+
+En \texttt{Administrar}, el identificador de sucursal determina al gerente y la CURP determina la sucursal. Se reutiliza su unicidad y se agregan referencias diferidas que exigen una fila de administración por sucursal y gerente. La adscripción laboral es independiente de la gerencia. Se incorporaron 150 gerencias, 300 horarios y los contactos sintéticos que faltaban. La carga reúne a 470 empleados, incluidos 20 técnicos.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\hline
+Consulta & Resultado analizado & Filas \\
+\hline
+Q01 & Presencia por entidad federativa y participación en la red & 150 \\
+Q02 & Cajeros y encargados por sede y turno & 300 \\
+Q03 & Personal con salario superior al promedio de la red & 236 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Q01.} La red sintética tiene 150 sucursales en cinco entidades. El Estado de México registra 41, el 27,33\,\% del total. El conteo por estado se muestra junto con cada sede para comparar su distribución.
+
+\textbf{Q02.} Se reutilizó el listado de cajeros y encargados de la Práctica 08 y se agregó el identificador de sucursal para distinguir nombres repetidos. La salida reúne 150 personas por puesto y muestra cuándo inicia su turno.
+
+\textbf{Q03.} Se reutilizó la consulta de salarios de la Práctica 08. La unión de los cuatro puestos calcula una referencia común. 236 de 470 registros, el 50,21\,\%, quedan por encima de esa referencia dentro de la carga sintética.
