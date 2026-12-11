@@ -16,7 +16,7 @@ Si el equipo aprueba el reparto, cada persona trabajaría en su carpeta dentro d
 
 | Integrante | En su carpeta de módulo | Archivos integrados a su cargo |
 | --- | --- | --- |
-| 1 · `01_sucursales_personal/` | `mer.drawio`, `mr.drawio`, `ddl.sql`, `dml.sql`, `progdb.sql`, `dql.sql`, `reporte.tex` | `acuerdos.md` |
+| 1 · `01_sucursales_personal/` | `ddl.sql`, `dml.sql`, `progdb.sql`, `dql.sql`, `reporte.tex` | `acuerdos.md` |
 | 2 · `02_clientes_tarjetas/` | `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | — |
 | 3 · `03_juegos_mantenimiento/` | `ddl.sql`, `dml.sql`, `dql.sql`, `progdb.sql`, `reporte.tex` | `ddl_centro_entretenimiento.sql`, `progdb_centro_entretenimiento.sql` |
 | 4 · `04_recargas_pagos/` | `ddl.sql`, `dml.sql`, `dql.sql`, `reporte.tex` | `dml_centro_entretenimiento.sql` |
@@ -29,7 +29,7 @@ El integrante 1 registra en `acuerdos.md` las decisiones entre módulos. Los int
 - [Modelo E–R](mer_centro_entretenimiento.drawio). Editable de la Práctica 05, idéntico al E–R corregido de las prácticas 03, parte 2, y 04.
 - [Modelo relacional](mr_centro_entretenimiento.drawio). Editable de la Práctica 05.
 
-Ambos se trabajan en equipo. Los cambios acordados se registran en [acuerdos.md](acuerdos.md).
+Ambos se trabajan en equipo. Para revisar sucursales y personal se usan estos mismos archivos. Los cambios acordados se registran en [acuerdos.md](acuerdos.md).
 
 ## Prueba del módulo 01
 

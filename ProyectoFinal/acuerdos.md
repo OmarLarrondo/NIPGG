@@ -6,7 +6,7 @@ La base compartida son el [E–R](mer_centro_entretenimiento.drawio) y el [model
 
 Mi módulo conserva `SUCURSAL`, `HORARIO_SUCURSAL`, `Administrar` y las tablas de personal por puesto del relacional de la Práctica 05. En `Administrar`, la CURP del gerente y el identificador de sucursal determinan la asignación en ambos sentidos. Dos referencias diferidas validan que cada sucursal tenga un gerente y cada gerente administre una sucursal. La adscripción laboral se conserva por separado. Los disparadores del módulo comprueban que la misma CURP corresponda a un solo puesto.
 
-Completé la carga de gerencias, horarios, contactos y certificaciones que faltaba en esa base. Q02 y Q03 retoman las consultas de personal de la Práctica 08, y Q01 completa el análisis de distribución geográfica. Los [modelos del módulo](modulos/01_sucursales_personal/), las salidas CSV y el [registro de pruebas](modulos/01_sucursales_personal/evidencias/validacion.json) se refieren a ese mismo esquema.
+Completé la carga de gerencias, horarios, contactos y certificaciones que faltaba en esa base. Q02 y Q03 retoman las consultas de personal de la Práctica 08, y Q01 completa el análisis de distribución geográfica. Los dos modelos compartidos ya incluyen los horarios, la adscripción, la gerencia uno a uno y los cuatro puestos. Las salidas CSV y el [registro de pruebas](modulos/01_sucursales_personal/evidencias/validacion.json) se refieren a ese mismo esquema.
 
 ## Referencias para el equipo
 
