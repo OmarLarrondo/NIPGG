@@ -1,7 +1,92 @@
 \section{Clientes y tarjetas}
-% Clientes, tarjetas, visitas y categoría VIP. Acordar la referencia a clientes y tarjetas con quienes registren partidas, recargas y canjes.
-% Documentar reglas, decisiones, restricciones y evidencia de pruebas del área.
+Se conserva el esquema relacional de la Práctica 05 y su DDL de la Práctica 08. 
+\texttt{Cliente} se identifica con \texttt{idCliente}; sus correos y teléfonos están en \texttt{correoElectrónico} y \texttt{teléfono}, con PK (\texttt{idCliente}, valor). 
+\texttt{Tarjeta} tiene PK (\texttt{idCliente}, \texttt{numeroTarjeta}) y \texttt{UNIQUE(idCliente)}, de modo que cada cliente tiene una sola tarjeta. 
+\texttt{VISITA} tiene PK (\texttt{idCliente}, \texttt{numeroTarjeta}, \texttt{idSucursal}, \texttt{idVisita}). 
+La categoría VIP no se almacena: se deriva en la consulta Q05 a partir de las visitas.
 
-\subsection{Consultas 04--06}
-% Para cada consulta: pregunta de negocio, número de filas, resultados,
-% indicador o conclusión y referencia al identificador en el script DQL.
+Para respetar la regla de que varias partidas en una misma sucursal y fecha cuentan como una sola visita, se agregó \texttt{uq\_visita\_dia}, una restricción \texttt{UNIQUE} sobre (\texttt{idCliente}, \texttt{numeroTarjeta}, \texttt{idSucursal}, \texttt{fecha}), y el índice \texttt{idx\_visita\_fecha}. 
+
+La carga incorpora 225 correos y 200 teléfonos de clientes, y 7\,432 visitas entre enero y noviembre de 2026 para los 150 clientes. Las visitas se generan de forma independiente de \texttt{Partida}. 
+Las tarjetas inactivas y suspendidas dejan de registrar visitas a mitad de año. 
+
+\begin{center}
+\begin{tabular}{@{}lp{0.62\textwidth}r@{}}
+\hline
+Consulta & Resultado analizado & Filas \\
+\hline
+Q04 & Estado de las tarjetas por sucursal de venta & 98 \\
+Q05 & Obtención y conservación de la categoría VIP por cliente & 71 \\
+Q06 & Frecuencia de visitas por cliente, junio a noviembre de 2026 & 150 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Q04. Estado de las tarjetas por sucursal}
+
+\textbf{Pregunta de negocio.} ¿Cuántas tarjetas están activas, inactivas o suspendidas en cada sucursal de venta? La tarjeta no guarda sucursal, así que se obtiene por el cajero que la vendió. 
+La consulta devuelve 98 filas, una por sucursal con tarjetas vendidas.
+
+\begin{table}[h]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\hline
+Sucursal & Entidad & Tarjetas & Activas & Inactivas & Suspendidas & \% activas \\
+\hline
+74 & Nuevo León & 4 & 3 & 1 & 0 & 75,00 \\
+53 & Estado de México & 4 & 2 & 1 & 1 & 50,00 \\
+94 & Nuevo León & 3 & 2 & 1 & 0 & 66,67 \\
+121 & Jalisco & 3 & 2 & 1 & 0 & 66,67 \\
+62 & Puebla & 2 & 2 & 0 & 0 & 100,00 \\
+\hline
+\end{tabular}
+\caption{Q04: cinco primeras sucursales por tarjetas activas.}
+\label{tab:m02-q04}
+\end{table}
+
+\subsection*{Q05. Categoría VIP: obtención y conservación}
+
+\textbf{Pregunta de negocio.} ¿Qué clientes obtienen la categoría VIP, cuántas veces la conservan y por cuánto tiempo seguido? Se aplica la regla : 10 o más visitas en un mes dan VIP el mes siguiente, y se conserva si se repite. 
+Se evalúa de enero a diciembre de 2026. La consulta devuelve 71 filas, los clientes que fueron VIP al menos un mes.
+
+\begin{table}[h]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\hline
+Cliente & Tarjeta & Meses VIP & Obtuvo & Conservó & Racha máx. & Mejor mes \\
+\hline
+47 & Activa & 11 & 1 & 10 & 11 & 17 \\
+32 & Activa & 10 & 2 & 8 & 8 & 17 \\
+65 & Activa & 9 & 3 & 6 & 5 & 17 \\
+84 & Activa & 9 & 3 & 6 & 4 & 17 \\
+22 & Activa & 9 & 2 & 7 & 6 & 16 \\
+\hline
+\end{tabular}
+\caption{Q05: cinco clientes con más meses VIP.}
+\label{tab:m02-q05}
+\end{table}
+
+
+\subsection*{Q06. Frecuencia de visitas por cliente}
+
+\textbf{Pregunta de negocio.} ¿Con qué frecuencia visita cada cliente en el periodo de junio a noviembre de 2026? La consulta devuelve 150 filas, una por cliente, incluidos los que no registraron visitas, con su cuartil y una clasificación de frecuencia.
+
+\begin{table}[h]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrll@{}}
+\hline
+Cliente & Tarjeta & Visitas & Por mes & Sucursales & Última visita & Frecuencia \\
+\hline
+47 & Activa & 84 & 14,0 & 27 & 2026-11-28 & Muy frecuente \\
+84 & Activa & 83 & 13,8 & 25 & 2026-11-29 & Muy frecuente \\
+22 & Activa & 81 & 13,5 & 17 & 2026-11-28 & Muy frecuente \\
+72 & Activa & 77 & 12,8 & 14 & 2026-11-30 & Muy frecuente \\
+32 & Activa & 74 & 12,3 & 19 & 2026-11-30 & Muy frecuente \\
+\hline
+\end{tabular}
+\caption{Q06: cinco clientes con más visitas en el periodo.}
+\label{tab:m02-q06}
+\end{table}
