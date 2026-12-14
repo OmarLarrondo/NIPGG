@@ -1,0 +1,27 @@
+{
+  "base": "Entrega definitiva de la Práctica 08 y complementos de los módulos 01, 02 y 05",
+  "version": "18.0",
+  "tablas": {
+    "Premio": 1000,
+    "Disponer": 3812,
+    "Canje": 1135
+  },
+  "consultas": [
+    {
+      "id": "Q13",
+      "filas": 162
+    },
+    {
+      "id": "Q14",
+      "filas": 3813
+    },
+    {
+      "id": "Q15",
+      "filas": 160
+    }
+  ],
+  "pruebas": [
+    "26 casos de reglas e integridad ejecutados con ROLLBACK",
+    "Dos pruebas de concurrencia: puntos e inventario"
+  ]
+}

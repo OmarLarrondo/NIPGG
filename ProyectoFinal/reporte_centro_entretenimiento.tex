@@ -1,39 +1,144 @@
 \documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[spanish]{babel}
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx}
+\usepackage{amsmath,amssymb,booktabs,longtable,fancyhdr}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{PuellaGame}
+\fancyhead[R]{Fundamentos de Bases de Datos}
+\fancyfoot[L]{Equipo ÑIPGG}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
 
-\title{PuellaGame\\Reporte ejecutivo}
-\author{Equipo de Fundamentos de Bases de Datos}
-\date{}
+\title{PuellaGame\\Reporte del proyecto}
+\author{Equipo ÑIPGG\\Facultad de Ciencias, UNAM\\Semestre 2027-1}
+\date{14 de diciembre de 2026}
 
 \begin{document}
 \maketitle
-% Agregar los datos de los cinco integrantes.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Integrante & Número de cuenta\\
+\midrule
+Omar Alejandro Juárez Larrondo & 322245244\\
+Yahir León Bautista & 322176542\\
+Diego Hernández Gómez & 321069942\\
+Miguel Ángel Jiménez Ramírez & 119000887\\
+Ana Lilia Carballido Camacateco & 315314601\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
 \tableofcontents
+\newpage
 
 \section{Requerimientos y decisiones de diseño}
-% Sintetizar el caso de uso, supuestos y acuerdos entre módulos.
+PuellaGame necesita reunir información de sucursales, personal, clientes,
+tarjetas, juegos, partidas, recargas, premios e inventarios, el Caso de Uso
+describe los puntos digitales, la categoría VIP por visitas y los datos que se
+guardan en cada canje: cliente, premio, sucursal, encargado, fecha, hora,
+unidades y puntos consumidos, el trabajo se centra en la base PostgreSQL.
+
+El enunciado pide quince consultas no triviales con al menos cincuenta filas
+cada una, dos procedimientos y dos disparadores como mínimo, restricciones de
+integridad, modelos Draw.io y un reporte con resultados e indicadores, también
+propone la normalización a 3FN como actividad opcional con diez puntos
+porcentuales extra.
+
+Partimos del DDL y el DML entregados en la Práctica 08, cada módulo agrega sus
+reglas sin cambiar los nombres de tablas e identificadores que usan los demás,
+las diferencias entre esa base y el Caso de Uso se anotan en
+\path{acuerdos.md}.
 
 \section{Modelo conceptual y modelo relacional}
-% Insertar las exportaciones de Draw.io y explicar el diseño integrado,
-% las dependencias funcionales y la normalización si se realiza.
+Los modelos del equipo están en \path{mer_centro_entretenimiento.drawio} y
+\path{mr_centro_entretenimiento.drawio}, todavía hay que exportar sus versiones
+actuales a imagen para agregarlas a la entrega.
+
+En nuestro módulo, \texttt{idPremio} identifica cada artículo y
+\texttt{idCanje} cada canje, mientras que el par
+(\texttt{idSucursal}, \texttt{idPremio}) identifica el inventario de un premio
+en una sede, así distinguimos artículos con el mismo nombre y eventos que
+coinciden en sus demás datos.
+
+\input{normalizacion_3fn}
+\subsection{Alcance de la propuesta normalizada}
+El texto anterior y \path{mrnorm_centro_entretenimiento.drawio} corresponden al
+trabajo de normalización de Omar, la implementación que probamos sigue usando
+el esquema de las prácticas, incluida la categoría en \texttt{Premio}, para
+aplicar el modelo normalizado en la base habría que coordinar cambios con todos.
 
 \section{Implementación en PostgreSQL}
-% Resumir restricciones, rutinas y estrategia de poblamiento.
+La base usa PK, FK, \texttt{UNIQUE}, \texttt{NOT NULL} y \texttt{CHECK}, mantenemos
+entre comillas los nombres de tablas y columnas heredados, incluso cuando tienen
+acentos o grafías de las prácticas, y usamos \texttt{snake\_case} en los
+objetos nuevos, cada integrante trabaja en sus archivos SQL y LaTeX.
+
+El módulo 01 completa la gerencia y evita que una persona ocupe dos puestos
+incompatibles, el 02 refuerza el registro de visitas y el 05 agrega premios,
+inventario y canjes de prueba, además de las reglas que descuentan puntos y
+existencias, los canjes anteriores se cargan antes de instalar estas reglas
+para no descontarlos de nuevo, la carga del módulo 05 se prueba en una sola
+transacción.
+
+Las reglas de recargas del módulo 04 necesitan datos compatibles y el módulo 03
+aún tiene pendientes sus consultas y rutinas, los encargados de integrar DDL,
+DML y programación cerrarán esos archivos cuando estén las aportaciones.
 
 \input{modulos/01_sucursales_personal/reporte}
 \input{modulos/02_clientes_tarjetas/reporte}
+Q04--Q06 ya están escritas en SQL, falta que su responsable añada la
+interpretación y las evidencias finales con la carga del equipo.
 \input{modulos/03_juegos_mantenimiento/reporte}
+Q07--Q09 y las rutinas de este bloque están pendientes en las fuentes disponibles.
 \input{modulos/04_recargas_pagos/reporte}
+Q10--Q12 ya están escritas en SQL, falta una carga compatible con las nuevas
+reglas y redactar los resultados obtenidos con ella.
 \input{modulos/05_premios_canjes/reporte}
 
 \section{Conclusiones}
-% Sintetizar los hallazgos que surjan de los resultados.
+Con las consultas disponibles podemos observar la distribución de sucursales,
+los premios más canjeados, la demanda por sede y la frecuencia de cada cliente,
+el identificador del premio evita juntar artículos distintos con el mismo
+nombre y la consulta de inventario separa artículos agotados de los que ni
+siquiera tienen un registro en esa sede.
+
+Al registrar un canje se actualizan juntos el comprobante, los puntos y el
+inventario, estos indicadores provienen de datos sintéticos y habrá que revisar
+las conclusiones cuando el equipo tenga las quince consultas y la carga final.
 
 \section{Relación de archivos entregados}
-% Enumerar los archivos finales y su propósito.
+\begin{description}
+\item[Modelos.] \path{mer_centro_entretenimiento.drawio},
+\path{mr_centro_entretenimiento.drawio} y la propuesta opcional
+\path{mrnorm_centro_entretenimiento.drawio}.
+\item[Creación y carga.] Los archivos finales
+\path{ddl_centro_entretenimiento.sql}, \path{dml_centro_entretenimiento.sql} y
+\path{progdb_centro_entretenimiento.sql} están pendientes de sus integradores.
+\item[Consultas.] \path{dql_centro_entretenimiento.sql} reúne las consultas
+disponibles, falta incorporar Q07--Q09 antes de entregar.
+\item[Reporte.] Este documento, su fuente principal y los fragmentos
+\path{modulos/*/reporte.tex}, los CSV de Q13--Q15 y su resumen de validación
+están en \path{modulos/05_premios_canjes/evidencias/}.
+\end{description}
+Los lineamientos piden un ZIP con \texttt{Diagramas/}, \texttt{SQL/},
+\texttt{Docs/} y \texttt{README\_ÑIPGG.pdf}, los diagramas también deben ir
+como imagen, el equipo podrá armarlo cuando cierre los pendientes.
+
+\section{Fuentes del proyecto}
+\begin{itemize}
+\item \href{https://classroom.google.com/c/ODc0NzYxNzc3NTQz/a/OTAxNjg4NjgyMDAx/details}{Actividad del proyecto final en Classroom}, publicada el 1 de diciembre de 2026.
+\item \href{https://drive.google.com/file/d/1HaOTH4m_WO0JKm861epZ8lbxBmIc8_S-/view}{Proyecto final: Centro de Entretenimiento Familiar}, enunciado del curso.
+\item \href{https://drive.google.com/file/d/1fCHy9p1c1arwclab1441Wv6MgNgXeJ_T/view}{Caso de Uso: Centro de Entretenimiento Familiar}, pp.~3--4 para premios y canjes.
+\item \href{https://drive.google.com/file/d/10Nojtsj52X7Wug9dZlTu3OpSpiJlZesV/view}{Lineamientos de entrega de tareas y prácticas} del curso.
+\item Prácticas 05--08 del repositorio del equipo y \path{acuerdos.md}.
+\end{itemize}
 
 \end{document}

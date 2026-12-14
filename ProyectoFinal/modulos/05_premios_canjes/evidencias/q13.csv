@@ -1,0 +1,163 @@
+id_premio,premio,categoria,rango_edad,canjes,unidades_canjeadas,puntos_utilizados,sucursales_con_canjes,porcentaje_unidades,posicion
+10,Pelota pequeña,Premios Bajos,Infantil,103,155,4650,38,8.60,1
+56,Golosinas,Premios Bajos,Juvenil,57,82,2788,28,4.55,2
+506,Golosinas,Premios Bajos,Juvenil,34,57,2850,23,3.16,3
+514,Cuaderno de dibujo,Premios Bajos,Juvenil,36,56,3696,25,3.11,4
+61,Golosinas,Premios Bajos,Juvenil,30,49,3724,23,2.72,5
+505,Accesorio deportivo,Premios Bajos,Juvenil,32,49,2352,23,2.72,5
+515,Accesorio deportivo,Premios Bajos,Juvenil,29,47,3196,22,2.61,6
+511,Golosinas,Premios Bajos,Juvenil,31,46,2760,20,2.55,7
+508,Juego de cartas,Premios Bajos,Juvenil,32,45,2430,22,2.50,8
+507,Balón sencillo,Premios Bajos,Juvenil,28,44,2288,23,2.44,9
+510,Accesorio deportivo,Premios Bajos,Juvenil,31,44,2552,19,2.44,9
+503,Juego de cartas,Premios Bajos,Juvenil,31,43,1892,23,2.39,10
+59,Cuaderno de dibujo,Premios Bajos,Juvenil,29,41,2378,18,2.28,11
+504,Cuaderno de dibujo,Premios Bajos,Juvenil,31,41,1886,23,2.28,11
+520,Accesorio deportivo,Premios Bajos,Juvenil,26,41,3198,18,2.28,11
+509,Cuaderno de dibujo,Premios Bajos,Juvenil,28,39,2184,20,2.16,12
+502,Balón sencillo,Premios Bajos,Juvenil,25,37,1554,18,2.05,13
+501,Golosinas,Premios Bajos,Juvenil,26,36,1440,18,2.00,14
+103,Llavero,Premios Bajos,Adulto,24,35,1540,20,1.94,15
+516,Golosinas,Premios Bajos,Juvenil,25,35,2450,20,1.94,15
+1,Golosinas,Premios Bajos,Infantil,18,31,2604,16,1.72,16
+513,Juego de cartas,Premios Bajos,Juvenil,22,30,1920,15,1.66,17
+519,Cuaderno de dibujo,Premios Bajos,Juvenil,20,30,2280,16,1.66,17
+518,Juego de cartas,Premios Bajos,Juvenil,18,29,2146,15,1.61,18
+57,Balón sencillo,Premios Bajos,Juvenil,16,27,2106,16,1.50,19
+512,Balón sencillo,Premios Bajos,Juvenil,16,24,1488,13,1.33,20
+517,Balón sencillo,Premios Bajos,Juvenil,16,24,1728,15,1.33,20
+557,Libreta,Premios Bajos,Adulto,10,15,2280,8,0.83,21
+52,Balón sencillo,Premios Bajos,Juvenil,8,13,1482,7,0.72,22
+567,Libreta,Premios Bajos,Adulto,8,13,2236,7,0.72,22
+110,Accesorio de escritorio,Premios Bajos,Adulto,4,12,4032,4,0.67,23
+556,Taza,Premios Bajos,Adulto,9,12,1800,7,0.67,23
+94,Tableta,Premios Grandes,Juvenil,4,11,46596,3,0.61,24
+112,Libreta,Premios Bajos,Adulto,4,11,7414,4,0.61,24
+560,Accesorio de escritorio,Premios Bajos,Adulto,6,11,1738,5,0.61,24
+33,Set de construcción,Premios Medios,Infantil,4,10,25320,4,0.55,25
+104,Termo sencillo,Premios Bajos,Adulto,5,10,8460,4,0.55,25
+124,Bocina Bluetooth,Premios Medios,Adulto,4,10,12780,4,0.55,25
+127,Artículo deportivo,Premios Medios,Adulto,5,10,18560,4,0.55,25
+554,Termo sencillo,Premios Bajos,Adulto,7,10,1460,6,0.55,25
+566,Taza,Premios Bajos,Adulto,8,10,1700,6,0.55,25
+51,Golosinas,Premios Bajos,Juvenil,5,9,7848,5,0.50,26
+64,Cuaderno de dibujo,Premios Bajos,Juvenil,4,9,5832,4,0.50,26
+106,Taza,Premios Bajos,Adulto,6,9,1602,6,0.50,26
+117,Libreta,Premios Bajos,Adulto,3,9,5634,3,0.50,26
+551,Taza,Premios Bajos,Adulto,6,9,1260,6,0.50,26
+553,Llavero,Premios Bajos,Adulto,5,9,1296,4,0.50,26
+555,Accesorio de escritorio,Premios Bajos,Adulto,7,9,1332,7,0.50,26
+558,Llavero,Premios Bajos,Adulto,5,9,1386,4,0.50,26
+563,Llavero,Premios Bajos,Adulto,6,9,1476,4,0.50,26
+24,Patines infantiles,Premios Medios,Infantil,3,8,20624,3,0.44,27
+147,Reloj inteligente,Premios Grandes,Adulto,4,8,85056,4,0.44,27
+561,Taza,Premios Bajos,Adulto,6,8,1280,6,0.44,27
+565,Accesorio de escritorio,Premios Bajos,Adulto,5,8,1344,5,0.44,27
+4,Lápices de colores,Premios Bajos,Infantil,3,7,1330,3,0.39,28
+7,Carrito pequeño,Premios Bajos,Infantil,4,7,5586,4,0.39,28
+54,Cuaderno de dibujo,Premios Bajos,Juvenil,3,7,5838,3,0.39,28
+75,Mochila deportiva,Premios Medios,Juvenil,3,7,15036,3,0.39,28
+552,Libreta,Premios Bajos,Adulto,4,7,994,4,0.39,28
+568,Llavero,Premios Bajos,Adulto,4,7,1218,4,0.39,28
+27,Bicicleta infantil,Premios Medios,Infantil,3,6,23880,3,0.33,29
+47,Consola portátil,Premios Grandes,Infantil,2,6,33360,2,0.33,29
+146,Tableta,Premios Grandes,Adulto,2,6,44736,2,0.33,29
+562,Libreta,Premios Bajos,Adulto,4,6,972,4,0.33,29
+564,Termo sencillo,Premios Bajos,Adulto,4,6,996,4,0.33,29
+17,Carrito pequeño,Premios Bajos,Infantil,3,5,630,3,0.28,30
+22,Bicicleta infantil,Premios Medios,Infantil,2,5,7710,2,0.28,30
+65,Accesorio deportivo,Premios Bajos,Juvenil,2,5,2750,2,0.28,30
+111,Taza,Premios Bajos,Adulto,3,5,970,3,0.28,30
+118,Llavero,Premios Bajos,Adulto,3,5,4150,2,0.28,30
+123,Audífonos,Premios Medios,Adulto,3,5,6770,3,0.28,30
+133,Audífonos,Premios Medios,Adulto,2,5,16280,2,0.28,30
+559,Termo sencillo,Premios Bajos,Adulto,3,5,780,3,0.28,30
+570,Accesorio de escritorio,Premios Bajos,Adulto,3,5,890,3,0.28,30
+20,Pelota pequeña,Premios Bajos,Infantil,2,4,3880,2,0.22,31
+46,Tableta infantil,Premios Grandes,Infantil,2,4,29080,2,0.22,31
+55,Accesorio deportivo,Premios Bajos,Juvenil,2,4,2232,2,0.22,31
+98,Bocina Bluetooth,Premios Grandes,Juvenil,2,4,39712,2,0.22,31
+102,Libreta,Premios Bajos,Adulto,2,4,2680,2,0.22,31
+109,Termo sencillo,Premios Bajos,Adulto,2,4,2992,2,0.22,31
+144,Audífonos de marca,Premios Grandes,Adulto,3,4,30608,3,0.22,31
+150,Dispositivo electrónico,Premios Grandes,Adulto,2,4,35880,2,0.22,31
+569,Termo sencillo,Premios Bajos,Adulto,4,4,704,2,0.22,31
+18,Rompecabezas infantil,Premios Bajos,Infantil,2,3,2436,1,0.17,32
+23,Set de construcción,Premios Medios,Infantil,1,3,8862,1,0.17,32
+30,Juego de mesa infantil,Premios Medios,Infantil,2,3,11382,2,0.17,32
+36,Peluche gigante,Premios Medios,Infantil,1,3,4428,1,0.17,32
+37,Bicicleta infantil,Premios Medios,Infantil,1,3,8802,1,0.17,32
+38,Set de construcción,Premios Medios,Infantil,1,3,9708,1,0.17,32
+39,Patines infantiles,Premios Medios,Infantil,1,3,9246,1,0.17,32
+41,Tableta infantil,Premios Grandes,Infantil,1,3,23004,1,0.17,32
+44,Casa de juegos,Premios Grandes,Infantil,1,3,34992,1,0.17,32
+45,Kit electrónico educativo,Premios Grandes,Infantil,2,3,20892,2,0.17,32
+48,Bicicleta de marca,Premios Grandes,Infantil,1,3,20508,1,0.17,32
+49,Casa de juegos,Premios Grandes,Infantil,1,3,30252,1,0.17,32
+58,Juego de cartas,Premios Bajos,Juvenil,1,3,2088,1,0.17,32
+66,Golosinas,Premios Bajos,Juvenil,2,3,576,1,0.17,32
+67,Balón sencillo,Premios Bajos,Juvenil,2,3,1818,2,0.17,32
+72,Artículo deportivo,Premios Medios,Juvenil,1,3,10908,1,0.17,32
+76,Peluche gigante,Premios Medios,Juvenil,2,3,8154,2,0.17,32
+80,Mochila deportiva,Premios Medios,Juvenil,1,3,9660,1,0.17,32
+87,Artículo deportivo,Premios Medios,Juvenil,1,3,10278,1,0.17,32
+89,Audífonos,Premios Medios,Juvenil,1,3,6912,1,0.17,32
+97,Audífonos de marca,Premios Grandes,Juvenil,1,3,25470,1,0.17,32
+113,Llavero,Premios Bajos,Adulto,2,3,1764,2,0.17,32
+119,Termo sencillo,Premios Bajos,Adulto,1,3,2778,1,0.17,32
+125,Juego de mesa,Premios Medios,Adulto,1,3,11304,1,0.17,32
+134,Bocina Bluetooth,Premios Medios,Adulto,1,3,9876,1,0.17,32
+135,Juego de mesa,Premios Medios,Adulto,1,3,9408,1,0.17,32
+137,Artículo deportivo,Premios Medios,Adulto,2,3,4692,2,0.17,32
+142,Reloj inteligente,Premios Grandes,Adulto,2,3,25638,2,0.17,32
+145,Dispositivo electrónico,Premios Grandes,Adulto,1,3,33408,1,0.17,32
+9,Lápices de colores,Premios Bajos,Infantil,1,2,1696,1,0.11,33
+13,Rompecabezas infantil,Premios Bajos,Infantil,1,2,1976,1,0.11,33
+29,Patines infantiles,Premios Medios,Infantil,1,2,4792,1,0.11,33
+63,Juego de cartas,Premios Bajos,Juvenil,1,2,1544,1,0.11,33
+69,Cuaderno de dibujo,Premios Bajos,Juvenil,1,2,948,1,0.11,33
+70,Accesorio deportivo,Premios Bajos,Juvenil,1,2,1040,1,0.11,33
+79,Audífonos,Premios Medios,Juvenil,1,2,5744,1,0.11,33
+84,Audífonos,Premios Medios,Juvenil,1,2,5980,1,0.11,33
+91,Consola portátil,Premios Grandes,Juvenil,1,2,12284,1,0.11,33
+121,Mochila,Premios Medios,Adulto,1,2,4736,1,0.11,33
+122,Artículo deportivo,Premios Medios,Adulto,1,2,3172,1,0.11,33
+128,Audífonos,Premios Medios,Adulto,2,2,3920,2,0.11,33
+129,Bocina Bluetooth,Premios Medios,Adulto,1,2,6272,1,0.11,33
+130,Juego de mesa,Premios Medios,Adulto,1,2,5192,1,0.11,33
+136,Mochila,Premios Medios,Adulto,1,2,6684,1,0.11,33
+215,Accesorio deportivo,Premios Bajos,Juvenil,1,2,900,1,0.11,33
+257,Libreta,Premios Bajos,Adulto,1,2,1068,1,0.11,33
+268,Llavero,Premios Bajos,Adulto,1,2,1112,1,0.11,33
+317,Carrito pequeño,Premios Bajos,Infantil,1,2,1308,1,0.11,33
+405,Accesorio de escritorio,Premios Bajos,Adulto,1,2,1660,1,0.11,33
+766,Golosinas,Premios Bajos,Infantil,1,2,1140,1,0.11,33
+803,Juego de cartas,Premios Bajos,Juvenil,1,2,1288,1,0.11,33
+817,Balón sencillo,Premios Bajos,Juvenil,1,2,1344,1,0.11,33
+965,Accesorio deportivo,Premios Bajos,Juvenil,1,2,1936,1,0.11,33
+14,Lápices de colores,Premios Bajos,Infantil,1,1,200,1,0.06,34
+19,Lápices de colores,Premios Bajos,Infantil,1,1,430,1,0.06,34
+25,Juego de mesa infantil,Premios Medios,Infantil,1,1,2030,1,0.06,34
+32,Bicicleta infantil,Premios Medios,Infantil,1,1,3242,1,0.06,34
+60,Accesorio deportivo,Premios Bajos,Juvenil,1,1,416,1,0.06,34
+77,Artículo deportivo,Premios Medios,Juvenil,1,1,2522,1,0.06,34
+81,Peluche gigante,Premios Medios,Juvenil,1,1,2770,1,0.06,34
+86,Peluche gigante,Premios Medios,Juvenil,1,1,3322,1,0.06,34
+100,Reloj inteligente,Premios Grandes,Juvenil,1,1,7484,1,0.06,34
+101,Taza,Premios Bajos,Adulto,1,1,574,1,0.06,34
+105,Accesorio de escritorio,Premios Bajos,Adulto,1,1,312,1,0.06,34
+107,Libreta,Premios Bajos,Adulto,1,1,704,1,0.06,34
+108,Llavero,Premios Bajos,Adulto,1,1,640,1,0.06,34
+115,Accesorio de escritorio,Premios Bajos,Adulto,1,1,654,1,0.06,34
+116,Taza,Premios Bajos,Adulto,1,1,398,1,0.06,34
+126,Mochila,Premios Medios,Adulto,1,1,3642,1,0.06,34
+140,Juego de mesa,Premios Medios,Adulto,1,1,2728,1,0.06,34
+149,Audífonos de marca,Premios Grandes,Adulto,1,1,11466,1,0.06,34
+167,Carrito pequeño,Premios Bajos,Infantil,1,1,354,1,0.06,34
+252,Libreta,Premios Bajos,Adulto,1,1,524,1,0.06,34
+616,Golosinas,Premios Bajos,Infantil,1,1,270,1,0.06,34
+753,Rompecabezas infantil,Premios Bajos,Infantil,1,1,544,1,0.06,34
+754,Lápices de colores,Premios Bajos,Infantil,1,1,546,1,0.06,34
+860,Accesorio de escritorio,Premios Bajos,Adulto,1,1,758,1,0.06,34
+902,Carrito pequeño,Premios Bajos,Infantil,1,1,842,1,0.06,34
+917,Carrito pequeño,Premios Bajos,Infantil,1,1,872,1,0.06,34

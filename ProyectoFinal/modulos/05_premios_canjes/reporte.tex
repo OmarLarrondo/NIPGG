@@ -1,7 +1,150 @@
 \section{Premios y canjes}
-% Premios, inventario por sucursal y canjes. Acordar la referencia al titular o a la tarjeta y cómo se registran los puntos consumidos.
-% Documentar reglas, decisiones, restricciones y evidencia de pruebas del área.
+\label{sec:m05-premios-canjes}
+Seguimos usando \texttt{Premio}, \texttt{Disponer} y \texttt{Canje} de las
+prácticas, la disponibilidad depende de la pareja sucursal--premio, cada
+artículo necesita por lo menos 20 puntos y su categoría debe corresponder al
+costo, también debe tener uno de los rangos Infantil, Juvenil o Adulto, el
+valor comercial sigue siendo aproximado y la categoría grande comienza en
+4000 puntos sin un límite superior.
 
-\subsection{Consultas 13--15}
-% Para cada consulta: pregunta de negocio, número de filas, resultados,
-% indicador o conclusión y referencia al identificador en el script DQL.
+\texttt{registrar\_canje} recibe los identificadores, cantidad, fecha y hora
+para calcular los puntos del canje, al insertar el comprobante, el disparador
+revisa el saldo y las existencias y descuenta ambos, esto también ocurre si
+se usa \texttt{INSERT} directamente, el bloqueo de la tarjeta y la
+actualización del inventario evitan que dos canjes gasten los mismos puntos
+o la misma unidad, si algo falla se revierte toda la operación.
+
+Otro disparador impide editar o borrar directamente un comprobante, pero
+permite que se corrijan identificadores desde las tablas referenciadas, no
+agregamos cancelaciones porque el Caso de Uso no las describe, la sede guardada
+en el canje representa el lugar del evento y no se calcula a partir del
+trabajo actual del encargado.
+
+Con el DML llegamos a 1000 premios, 3812 registros de inventario y 1135
+canjes, conservamos los 150 premios y 175 canjes de la práctica y agregamos
+960 eventos que consumen 118438 puntos del saldo inicial de las tarjetas,
+los canjes anteriores no se descuentan otra vez, los artículos nuevos toman
+los nombres y rangos usados en las prácticas y cambian su costo dentro de
+la misma categoría, también dejamos ejemplos con existencias en cero,
+una sede sin inventario y clientes sin canjes.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\hline
+Consulta & Resultado analizado & Filas\\
+\hline
+Q13 & Popularidad por premio y participación en las unidades & 162\\
+Q14 & Inventario y demanda local por sede y premio & 3813\\
+Q15 & Frecuencia de canjes por cliente durante 2026 & 160\\
+\hline
+\end{tabular}
+\end{center}
+Las tres consultas superan cincuenta filas sin repetir resultados para alcanzar
+el mínimo, las salidas completas están en
+\path{modulos/05_premios_canjes/evidencias/}.
+
+\subsection{Q13. Popularidad de los premios}
+\label{sec:m05-q13}
+\textbf{Pregunta.} ¿Qué premios concentran las unidades entregadas y qué
+participación tienen en la demanda de toda la red?
+
+Agrupamos por \texttt{idPremio} para sumar unidades y puntos, contar eventos y
+sucursales, y calcular el porcentaje y la posición de cada premio, tomamos como
+base el inciso xi de la Práctica 08, no agrupamos por nombre porque se repite.
+
+\begin{center}
+\begin{tabular}{@{}rlrr@{}}
+\hline
+Premio & Nombre & Unidades & Participación\\
+\hline
+10 & Pelota pequeña & 155 & 8,60\,\%\\
+56 & Golosinas & 82 & 4,55\,\%\\
+506 & Golosinas & 57 & 3,16\,\%\\
+514 & Cuaderno de dibujo & 56 & 3,11\,\%\\
+61 & Golosinas & 49 & 2,72\,\%\\
+\hline
+\end{tabular}
+\end{center}
+Se entregaron 1802 unidades de 162 premios distintos, que representan el
+16,2\,\% del catálogo, el premio 10 reúne el 8,60\,\% de las unidades y aparece
+en 38 sucursales, las distintas filas de golosinas son artículos diferentes,
+la preferencia por premios baratos se explica por los puntos disponibles en
+estos datos de prueba y no debe tomarse como una predicción de ventas.
+
+\subsection{Q14. Inventario y demanda por sucursal}
+\label{sec:m05-q14}
+\textbf{Pregunta.} ¿Qué premios están disponibles o agotados en cada sede y
+cuántas unidades de esos artículos se han canjeado allí?
+
+Primero sumamos los canjes por sucursal y premio, después los unimos al
+inventario con \texttt{LEFT JOIN} para que también aparezcan sedes sin registros
+de disponibilidad, como en el inciso iv de la Práctica 08, no restamos otra
+vez los canjes porque el inventario ya guarda la cantidad actual.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+Estado de la fila & Filas\\
+\hline
+Disponible & 3514\\
+Agotado & 298\\
+Sin inventario registrado & 1\\
+\hline
+\end{tabular}
+\end{center}
+De los 3812 pares de inventario, 298 tienen cero unidades, es decir, el
+7,82\,\%, la sede 5 aparece sin inventario registrado y por eso sus datos de
+premio y cantidad son nulos, no es lo mismo que un artículo registrado con
+cantidad cero, comparar la cantidad actual con los canjes anteriores ayuda a
+detectar qué sedes podrían necesitar reposición.
+
+\subsection{Q15. Frecuencia de canjes por cliente}
+\label{sec:m05-q15}
+\textbf{Pregunta.} ¿Qué clientes realizaron más canjes durante 2026 y quiénes no
+registraron ninguno?
+
+Primero agrupamos los movimientos de 2026 por cliente y después unimos la
+tarjeta para no duplicar canjes, contamos eventos, unidades, meses con
+actividad y puntos, además de las fechas del primer y último canje y un
+promedio mensual, usamos los puntos guardados en cada canje y no el precio
+actual del premio.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\hline
+Cliente & Canjes & Unidades & Meses con canjes\\
+\hline
+801 & 17 & 31 & 2\\
+804 & 17 & 30 & 2\\
+23 & 15 & 25 & 6\\
+\hline
+\end{tabular}
+\end{center}
+De 160 clientes, 134 tienen canjes, el 83,75\,\%, y 26 no registran ninguno,
+los clientes 801 y 804 empatan con diecisiete eventos en dos meses, mientras
+que el cliente 23 registra menos eventos pero aparece en seis meses, por eso
+conviene mirar tanto el número de canjes como la continuidad durante el año.
+
+\subsection{Verificación y alcance de la integración}
+En PostgreSQL 18.0 pasaron 26 casos de prueba sobre categorías, saldo,
+inventario, duplicados, errores y conservación de comprobantes, también
+revisamos que un \texttt{ROLLBACK} dejara las tablas como estaban y probamos
+dos canjes simultáneos que intentaban usar los mismos puntos o la última
+unidad de un premio.
+
+La carga dejó intactas las otras 26 tablas, en \texttt{Tarjeta} sólo cambió el
+saldo de puntos por los canjes nuevos, las doce consultas disponibles del
+proyecto devolvieron más de cincuenta filas y no quedaron restricciones sin
+validar, guardamos los conteos en
+\path{modulos/05_premios_canjes/evidencias/validacion.json}.
+
+Este módulo usa la regla actual de una tarjeta por cliente, el origen de todos
+los puntos y el bono VIP deberán cuadrarse con los datos de partidas, al probar
+por separado el DDL 04 vimos que algunos montos de recarga anteriores no cumplen
+su nueva regla, dejamos ese ajuste al responsable de recargas, tanto el DQL
+integrado como este reporte señalan lo que todavía falta del equipo.
+
+Al comparar las consultas anteriores, Q04 sólo cambió en el promedio de puntos
+por los canjes nuevos, en Q06 cambiaron ocho posiciones de cuartil entre clientes
+empatados en visitas porque \texttt{NTILE} no establece cómo ordenar esos
+empates, el resto de los datos coincide y dejamos la observación para Yahir.
