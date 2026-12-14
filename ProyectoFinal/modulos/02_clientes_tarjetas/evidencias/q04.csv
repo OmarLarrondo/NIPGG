@@ -1,0 +1,99 @@
+id_sucursal,sucursal,estado_republica,tarjetas,activas,inactivas,suspendidas,porcentaje_activas,saldo_total,puntos_promedio,posicion_activas
+74,Sucursal Oriente,Nuevo León,4,3,1,0,75.00,3133,741,1
+53,Sucursal Centro,Estado de México,4,2,1,1,50.00,4547,2304,2
+94,Sucursal Sur,Nuevo León,3,2,1,0,66.67,4531,1896,2
+121,Sucursal Sur,Jalisco,3,2,1,0,66.67,2239,1953,2
+62,Sucursal Norte,Puebla,2,2,0,0,100.00,2397,2136,2
+133,Sucursal Centro,Puebla,2,2,0,0,100.00,1947,2801,2
+23,Sucursal Oriente,Estado de México,3,1,0,2,33.33,3390,2226,3
+38,Sucursal Norte,Estado de México,3,1,0,2,33.33,3932,2020,3
+89,Sucursal Sur,Estado de México,3,1,1,1,33.33,3919,2257,3
+101,Sucursal Norte,Ciudad de México,3,1,1,1,33.33,1542,2487,3
+102,Sucursal Norte,Estado de México,3,1,2,0,33.33,2197,3236,3
+112,Sucursal Sur,Ciudad de México,3,1,1,1,33.33,1294,1810,3
+14,Sucursal Oriente,Estado de México,2,1,0,1,50.00,3229,3401,3
+39,Sucursal Oriente,Ciudad de México,2,1,1,0,50.00,1551,1788,3
+51,Sucursal Norte,Ciudad de México,2,1,0,1,50.00,1123,2174,3
+60,Sucursal Norte,Estado de México,2,1,0,1,50.00,1178,1505,3
+76,Sucursal Sur,Nuevo León,2,1,0,1,50.00,1781,2123,3
+81,Sucursal Oriente,Nuevo León,2,1,0,1,50.00,3226,2713,3
+83,Sucursal Centro,Puebla,2,1,0,1,50.00,3654,2944,3
+95,Sucursal Centro,Nuevo León,2,1,0,1,50.00,1758,1846,3
+120,Sucursal Norte,Jalisco,2,1,0,1,50.00,3031,3222,3
+129,Sucursal Oriente,Nuevo León,2,1,1,0,50.00,2787,2072,3
+131,Sucursal Centro,Estado de México,2,1,1,0,50.00,2808,2451,3
+146,Sucursal Oriente,Puebla,2,1,1,0,50.00,1152,1444,3
+1,Sucursal Oriente,Estado de México,1,1,0,0,100.00,943,2057,3
+2,Sucursal Oriente,Puebla,1,1,0,0,100.00,29,1835,3
+3,Sucursal Sur,Jalisco,1,1,0,0,100.00,1037,838,3
+10,Sucursal Centro,Puebla,1,1,0,0,100.00,1277,2603,3
+16,Sucursal Oriente,Puebla,1,1,0,0,100.00,1623,3051,3
+19,Sucursal Oriente,Ciudad de México,1,1,0,0,100.00,1140,4244,3
+33,Sucursal Sur,Estado de México,1,1,0,0,100.00,8,4628,3
+72,Sucursal Norte,Estado de México,1,1,0,0,100.00,64,4192,3
+86,Sucursal Centro,Estado de México,1,1,0,0,100.00,617,2207,3
+88,Sucursal Centro,Ciudad de México,1,1,0,0,100.00,319,4005,3
+90,Sucursal Norte,Puebla,1,1,0,0,100.00,248,4476,3
+91,Sucursal Centro,Puebla,1,1,0,0,100.00,1932,3486,3
+104,Sucursal Norte,Estado de México,1,1,0,0,100.00,1086,1988,3
+107,Sucursal Norte,Puebla,1,1,0,0,100.00,96,4323,3
+130,Sucursal Norte,Ciudad de México,1,1,0,0,100.00,495,492,3
+139,Sucursal Sur,Estado de México,1,1,0,0,100.00,487,3004,3
+140,Sucursal Centro,Estado de México,1,1,0,0,100.00,400,2546,3
+142,Sucursal Centro,Estado de México,1,1,0,0,100.00,237,1240,3
+145,Sucursal Sur,Estado de México,1,1,0,0,100.00,538,2403,3
+37,Sucursal Norte,Jalisco,3,0,2,1,0.00,1920,2268,4
+13,Sucursal Centro,Puebla,2,0,2,0,0.00,1636,2166,4
+15,Sucursal Norte,Estado de México,2,0,2,0,0.00,1496,2781,4
+26,Sucursal Oriente,Nuevo León,2,0,2,0,0.00,3480,2608,4
+27,Sucursal Sur,Nuevo León,2,0,2,0,0.00,2085,1264,4
+32,Sucursal Norte,Nuevo León,2,0,1,1,0.00,717,3561,4
+36,Sucursal Oriente,Jalisco,2,0,1,1,0.00,2128,2886,4
+52,Sucursal Sur,Estado de México,2,0,1,1,0.00,2439,3553,4
+57,Sucursal Norte,Ciudad de México,2,0,2,0,0.00,813,1352,4
+96,Sucursal Sur,Jalisco,2,0,2,0,0.00,1147,2019,4
+113,Sucursal Oriente,Puebla,2,0,1,1,0.00,2139,4013,4
+116,Sucursal Sur,Ciudad de México,2,0,0,2,0.00,2252,2357,4
+117,Sucursal Centro,Jalisco,2,0,1,1,0.00,1299,2953,4
+125,Sucursal Oriente,Ciudad de México,2,0,2,0,0.00,2539,402,4
+126,Sucursal Centro,Estado de México,2,0,1,1,0.00,1793,1291,4
+4,Sucursal Oriente,Estado de México,1,0,1,0,0.00,1477,4937,4
+6,Sucursal Norte,Estado de México,1,0,0,1,0.00,1052,3936,4
+7,Sucursal Oriente,Nuevo León,1,0,0,1,0.00,1636,2918,4
+9,Sucursal Centro,Estado de México,1,0,0,1,0.00,1210,4301,4
+12,Sucursal Sur,Jalisco,1,0,1,0,0.00,439,3570,4
+17,Sucursal Centro,Ciudad de México,1,0,1,0,0.00,105,292,4
+20,Sucursal Norte,Puebla,1,0,1,0,0.00,503,3607,4
+24,Sucursal Norte,Jalisco,1,0,0,1,0.00,469,1008,4
+25,Sucursal Norte,Estado de México,1,0,1,0,0.00,891,2057,4
+29,Sucursal Norte,Puebla,1,0,0,1,0.00,746,2989,4
+30,Sucursal Centro,Ciudad de México,1,0,0,1,0.00,562,496,4
+34,Sucursal Sur,Nuevo León,1,0,0,1,0.00,683,1154,4
+40,Sucursal Sur,Ciudad de México,1,0,1,0,0.00,1628,3394,4
+41,Sucursal Oriente,Estado de México,1,0,0,1,0.00,762,1214,4
+43,Sucursal Sur,Jalisco,1,0,0,1,0.00,1462,879,4
+45,Sucursal Centro,Jalisco,1,0,0,1,0.00,1963,2956,4
+54,Sucursal Centro,Puebla,1,0,1,0,0.00,1945,2355,4
+58,Sucursal Norte,Nuevo León,1,0,0,1,0.00,1340,2141,4
+59,Sucursal Norte,Jalisco,1,0,0,1,0.00,670,481,4
+65,Sucursal Norte,Estado de México,1,0,1,0,0.00,316,2103,4
+66,Sucursal Centro,Nuevo León,1,0,0,1,0.00,643,4728,4
+67,Sucursal Centro,Estado de México,1,0,0,1,0.00,896,3403,4
+69,Sucursal Oriente,Estado de México,1,0,0,1,0.00,1317,2402,4
+70,Sucursal Centro,Ciudad de México,1,0,1,0,0.00,1981,4254,4
+73,Sucursal Sur,Jalisco,1,0,0,1,0.00,1357,875,4
+77,Sucursal Centro,Ciudad de México,1,0,0,1,0.00,1229,1650,4
+79,Sucursal Oriente,Ciudad de México,1,0,0,1,0.00,58,4927,4
+93,Sucursal Sur,Estado de México,1,0,1,0,0.00,655,4033,4
+99,Sucursal Sur,Ciudad de México,1,0,0,1,0.00,140,1562,4
+103,Sucursal Centro,Estado de México,1,0,1,0,0.00,1326,4853,4
+105,Sucursal Oriente,Ciudad de México,1,0,0,1,0.00,584,2519,4
+106,Sucursal Centro,Estado de México,1,0,1,0,0.00,962,683,4
+108,Sucursal Oriente,Estado de México,1,0,0,1,0.00,1064,729,4
+115,Sucursal Sur,Nuevo León,1,0,0,1,0.00,77,4653,4
+134,Sucursal Oriente,Puebla,1,0,1,0,0.00,454,944,4
+143,Sucursal Centro,Estado de México,1,0,0,1,0.00,882,1383,4
+147,Sucursal Centro,Puebla,1,0,0,1,0.00,89,2097,4
+148,Sucursal Centro,Ciudad de México,1,0,1,0,0.00,1644,684,4
+149,Sucursal Sur,Ciudad de México,1,0,0,1,0.00,1398,4989,4
+150,Sucursal Centro,Puebla,1,0,0,1,0.00,219,1145,4

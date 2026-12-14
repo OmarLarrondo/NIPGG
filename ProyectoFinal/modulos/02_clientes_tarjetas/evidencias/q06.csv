@@ -1,0 +1,151 @@
+id_cliente,cliente,estado_tarjeta,visitas,visitas_por_mes,sucursales_distintas,ultima_visita,dias_desde_ultima,cuartil,frecuencia
+47,Glyn Tappor Derry,Activa,84,14.0,27,2026-11-28,2,1,Muy frecuente
+84,Marie-jeanne Lanahan MacWhirter,Activa,83,13.8,25,2026-11-29,1,1,Muy frecuente
+22,Elie Barrington Paddick,Activa,81,13.5,17,2026-11-28,2,1,Muy frecuente
+72,Lauralee Leate Spohr,Activa,77,12.8,14,2026-11-30,0,1,Muy frecuente
+32,Alvie Stapylton Spottiswood,Activa,74,12.3,19,2026-11-30,0,1,Muy frecuente
+89,Idalina Berrey Test,Activa,74,12.3,17,2026-11-28,2,1,Muy frecuente
+123,La verne Allewell Skarman,Activa,74,12.3,20,2026-11-27,3,1,Muy frecuente
+65,Gavin Hedley Lynam,Activa,71,11.8,19,2026-11-30,0,1,Muy frecuente
+146,Selma Dibnah Addeycott,Activa,71,11.8,15,2026-11-30,0,1,Muy frecuente
+8,Holly Sotheby Tie,Activa,69,11.5,20,2026-11-30,0,1,Muy frecuente
+83,Jory Clissett Mayhou,Activa,68,11.3,19,2026-11-23,7,1,Muy frecuente
+48,Gertruda Caret Saull,Activa,67,11.2,14,2026-11-25,5,1,Muy frecuente
+87,Freddie Larsen Hinckesman,Activa,64,10.7,18,2026-11-30,0,1,Muy frecuente
+135,Marta Gynn Cicccitti,Activa,61,10.2,16,2026-11-29,1,1,Muy frecuente
+75,Theresita Ipplett Bettenay,Activa,60,10.0,17,2026-11-29,1,1,Muy frecuente
+138,Germain McTrustrie Ramsell,Activa,49,8.2,9,2026-11-28,2,1,Frecuente
+92,Dominga Gollin Georges,Suspendida,48,8.0,12,2026-09-25,66,1,Frecuente
+14,Jade Fairn Marcroft,Activa,47,7.8,17,2026-11-27,3,1,Frecuente
+50,Owen O'Sherrin De Roeck,Suspendida,47,7.8,8,2026-09-27,64,1,Frecuente
+73,Blaire Flather Pye,Activa,46,7.7,12,2026-11-26,4,1,Frecuente
+77,Chevalier Wadhams Marrion,Suspendida,46,7.7,10,2026-09-28,63,1,Frecuente
+101,Ernestine Manuele Touson,Activa,45,7.5,15,2026-11-30,0,1,Frecuente
+118,Celestyna Bert Laslett,Activa,45,7.5,15,2026-11-24,6,1,Frecuente
+21,Blakeley Dunnet Gadney,Suspendida,44,7.3,11,2026-08-27,95,1,Frecuente
+104,Cindy Sedgman Napoli,Activa,44,7.3,14,2026-11-30,0,1,Frecuente
+71,Mozes Mozzini Purches,Activa,42,7.0,16,2026-11-28,2,1,Frecuente
+19,Dalia Grimmer O'Fielly,Activa,41,6.8,9,2026-11-29,1,1,Frecuente
+69,Patton Etridge Laxson,Activa,41,6.8,18,2026-11-27,3,1,Frecuente
+131,Finlay Coupland Salleir,Activa,41,6.8,11,2026-11-28,2,1,Frecuente
+24,Emerson Kepling Powter,Activa,40,6.7,9,2026-11-18,12,1,Frecuente
+60,Danit Decent Sprankling,Activa,40,6.7,10,2026-11-22,8,1,Frecuente
+141,Berti FitzGeorge De Filippo,Suspendida,40,6.7,6,2026-09-30,61,1,Frecuente
+4,Ricardo Waadenburg Bryde,Suspendida,38,6.3,12,2026-08-31,91,1,Frecuente
+144,Kori Brickwood Drohun,Activa,38,6.3,14,2026-11-24,6,1,Frecuente
+91,Dewey Coffey Waight,Activa,35,5.8,11,2026-11-27,3,1,Frecuente
+95,Martelle MacMurray Broadbere,Suspendida,34,5.7,11,2026-08-25,97,1,Frecuente
+51,Adel Collinette Danilowicz,Suspendida,33,5.5,10,2026-07-28,125,1,Frecuente
+100,Orren Gouge Stoyles,Activa,33,5.5,11,2026-11-19,11,1,Frecuente
+134,Brock Arniz Samweyes,Suspendida,31,5.2,10,2026-08-29,93,2,Frecuente
+2,Rebeca Cowderoy Conduit,Suspendida,30,5.0,8,2026-08-28,94,2,Frecuente
+27,Blair Rustan Hundey,Suspendida,30,5.0,7,2026-09-30,61,2,Frecuente
+54,Marget Curee Ogborn,Suspendida,29,4.8,9,2026-09-30,61,2,Ocasional
+80,Vassily Witterick Youthed,Suspendida,29,4.8,10,2026-07-30,123,2,Ocasional
+52,Mohandas Rasp Burborough,Suspendida,28,4.7,6,2026-08-31,91,2,Ocasional
+31,Karoly Berger Adao,Suspendida,25,4.2,2,2026-07-30,123,2,Ocasional
+55,Georgetta Rowlinson Bedberry,Suspendida,22,3.7,5,2026-08-31,91,2,Ocasional
+57,Rita Torresi Allard,Suspendida,22,3.7,9,2026-07-31,122,2,Ocasional
+137,Tybie Kneebone Ponte,Activa,20,3.3,5,2026-11-22,8,2,Ocasional
+12,Roddie Waywell Aykroyd,Activa,19,3.2,4,2026-11-26,4,2,Ocasional
+16,Vaclav Polhill Toseland,Suspendida,19,3.2,2,2026-08-31,91,2,Ocasional
+28,Clarita Hauger Parley,Activa,19,3.2,4,2026-11-27,3,2,Ocasional
+44,Bryn Klimke Sapir,Activa,19,3.2,4,2026-11-30,0,2,Ocasional
+117,Babita Handover Bridat,Activa,19,3.2,7,2026-11-17,13,2,Ocasional
+10,Francine Mungin Yurchenko,Activa,17,2.8,7,2026-11-15,15,2,Ocasional
+23,Aveline O'Shavlan Muncey,Suspendida,17,2.8,6,2026-08-25,97,2,Ocasional
+78,Marchelle Dmiterko Biesty,Inactiva,17,2.8,5,2026-06-29,154,2,Ocasional
+129,Gilbert Gero Dunbabin,Activa,17,2.8,8,2026-11-14,16,2,Ocasional
+15,Alessandra Ackroyd Strowthers,Activa,16,2.7,5,2026-11-24,6,2,Ocasional
+79,Farley Everist McGriffin,Activa,16,2.7,7,2026-11-23,7,2,Ocasional
+94,Caresa Lujan Dobrovolny,Inactiva,16,2.7,3,2026-06-30,153,2,Ocasional
+114,Othilie Rawstron Meharry,Activa,15,2.5,3,2026-11-24,6,2,Ocasional
+97,Davidson Macquire Cassely,Activa,14,2.3,5,2026-11-30,0,2,Ocasional
+112,Natty Lavallie Whisby,Suspendida,14,2.3,5,2026-09-29,62,2,Ocasional
+132,Phyllis Abrahart Cohen,Suspendida,14,2.3,4,2026-07-29,124,2,Ocasional
+149,Maitilde Manoelli Milkeham,Suspendida,12,2.0,5,2026-07-22,131,2,Ocasional
+3,Renata Hillburn Pullar,Suspendida,11,1.8,5,2026-07-25,128,2,Ocasional
+106,Paula Rennison Case,Suspendida,11,1.8,2,2026-09-18,73,2,Ocasional
+42,Kiley Lipyeat Luckings,Suspendida,10,1.7,4,2026-06-29,154,2,Ocasional
+82,Ines Wabe Edgeon,Suspendida,10,1.7,6,2026-06-30,153,2,Ocasional
+120,Mohammed Caras Shurrocks,Inactiva,10,1.7,3,2026-06-30,153,2,Ocasional
+68,Teresita Shane Gietz,Suspendida,9,1.5,4,2026-08-30,92,2,Ocasional
+85,Cam Dommett Lyle,Suspendida,9,1.5,4,2026-06-21,162,2,Ocasional
+110,Fredek Dawidsohn Benedito,Suspendida,9,1.5,2,2026-09-08,83,2,Ocasional
+111,Granville Routh McQuorkel,Suspendida,9,1.5,3,2026-06-30,153,2,Ocasional
+125,Delmore Hubbart Winchester,Inactiva,9,1.5,3,2026-06-28,155,2,Ocasional
+148,Marybeth Pittham Vassman,Suspendida,9,1.5,2,2026-08-23,99,2,Ocasional
+39,Rowney MacAllister Catley,Suspendida,8,1.3,4,2026-08-22,100,3,Ocasional
+56,Nike Thomton MacAskill,Suspendida,8,1.3,3,2026-06-26,157,3,Ocasional
+88,Free Barlas Breckin,Inactiva,8,1.3,2,2026-06-29,154,3,Ocasional
+102,Valeria Commusso Batteson,Suspendida,8,1.3,4,2026-06-30,153,3,Ocasional
+107,Edna Daniau Bettenson,Suspendida,8,1.3,3,2026-06-28,155,3,Ocasional
+11,Randi Baulcombe Coulsen,Suspendida,6,1.0,3,2026-06-26,157,3,Ocasional
+17,Tamma Gorton Hiland,Activa,6,1.0,3,2026-11-14,16,3,Ocasional
+26,Nellie Banton Brede,Suspendida,6,1.0,3,2026-06-30,153,3,Ocasional
+40,Ilene Abrahmson Missington,Suspendida,6,1.0,2,2026-07-13,140,3,Ocasional
+53,Lanie Setterfield Feaster,Activa,6,1.0,2,2026-11-04,26,3,Ocasional
+59,Ami Scranney Whitter,Activa,6,1.0,2,2026-11-07,23,3,Ocasional
+67,Corbin Winsper Thacker,Activa,6,1.0,2,2026-11-09,21,3,Ocasional
+76,Karney Beaten Loomis,Activa,6,1.0,1,2026-11-12,18,3,Ocasional
+98,Lowe Brame Clausius,Activa,6,1.0,4,2026-11-29,1,3,Ocasional
+105,Buck Van der Hoeven McCaster,Suspendida,6,1.0,3,2026-08-21,101,3,Ocasional
+113,Paxon Andre Leyfield,Activa,6,1.0,1,2026-11-18,12,3,Ocasional
+122,Dona Hickin Mabbutt,Activa,6,1.0,3,2026-11-03,27,3,Ocasional
+139,Celie Veck Drohane,Activa,6,1.0,2,2026-11-12,18,3,Ocasional
+6,Rubén Strete Cregeen,Suspendida,5,0.8,3,2026-07-18,135,3,Ocasional
+70,Nikita Scritch Cornwall,Suspendida,5,0.8,4,2026-07-19,134,3,Ocasional
+86,Elfie Menendez Lynn,Suspendida,5,0.8,3,2026-07-28,125,3,Ocasional
+5,Rocío O' Clovan Brient,Suspendida,4,0.7,1,2026-09-24,67,3,Ocasional
+96,Germana McCrone Gronaver,Suspendida,4,0.7,4,2026-06-14,169,3,Ocasional
+20,Ravi Baleine Kinch,Suspendida,3,0.5,1,2026-08-14,108,3,Ocasional
+109,Domenic Lansley Batho,Suspendida,3,0.5,2,2026-08-24,98,3,Ocasional
+13,Prudence Cradey Fellgatt,Suspendida,2,0.3,1,2026-07-15,138,3,Ocasional
+41,Cathe MacCumiskey Coules,Suspendida,2,0.3,1,2026-07-25,128,3,Ocasional
+145,Vasilis Wastell Pittson,Suspendida,2,0.3,1,2026-06-27,156,3,Ocasional
+25,Eugenie De la Yglesias Lewendon,Suspendida,1,0.2,1,2026-06-22,161,3,Ocasional
+93,Oneida Penhalurick Hadden,Suspendida,1,0.2,1,2026-06-28,155,3,Ocasional
+1,Raúl Conrart Sedgebeer,Inactiva,0,0.0,0,,,4,Sin visitas
+7,Spense Bartolomeo Adan,Inactiva,0,0.0,0,,,4,Sin visitas
+9,Sharl Bambra Di Biaggi,Inactiva,0,0.0,0,,,4,Sin visitas
+18,Maude Mereweather Gabotti,Inactiva,0,0.0,0,,,4,Sin visitas
+29,Leelah Thairs Sterzaker,Inactiva,0,0.0,0,,,4,Sin visitas
+30,Inesita Welburn Aspinall,Inactiva,0,0.0,0,,,4,Sin visitas
+33,Jannelle Ewdale Downie,Inactiva,0,0.0,0,,,4,Sin visitas
+34,Hurley Heckney Woodberry,Inactiva,0,0.0,0,,,4,Sin visitas
+35,Carolynn Alejandro Hooks,Inactiva,0,0.0,0,,,4,Sin visitas
+36,Yanaton Keyho Montfort,Inactiva,0,0.0,0,,,4,Sin visitas
+37,Gawen Wallhead Becker,Inactiva,0,0.0,0,,,4,Sin visitas
+38,Rogers Colvie Whitters,Inactiva,0,0.0,0,,,3,Sin visitas
+43,Christa Brayshay Gethen,Inactiva,0,0.0,0,,,3,Sin visitas
+45,Winny Lambie Goose,Inactiva,0,0.0,0,,,3,Sin visitas
+46,Ruthe Ewebank Simpole,Inactiva,0,0.0,0,,,3,Sin visitas
+49,Darryl Lukock Gargett,Inactiva,0,0.0,0,,,3,Sin visitas
+58,Abigael Grimmett Peegrem,Inactiva,0,0.0,0,,,4,Sin visitas
+61,Lacy Shovelin Brinson,Inactiva,0,0.0,0,,,4,Sin visitas
+62,Aldrich Vogeller Ree,Inactiva,0,0.0,0,,,4,Sin visitas
+63,Charmaine Gregorace Cuerdale,Inactiva,0,0.0,0,,,4,Sin visitas
+64,Yul Maine Wimpress,Inactiva,0,0.0,0,,,4,Sin visitas
+66,Lenora Whitehorne Sherlaw,Inactiva,0,0.0,0,,,4,Sin visitas
+74,Marrilee Hoffman Sircombe,Inactiva,0,0.0,0,,,4,Sin visitas
+81,Moises Rigts Cowpland,Inactiva,0,0.0,0,,,4,Sin visitas
+90,Zora Stanners De Mitris,Inactiva,0,0.0,0,,,4,Sin visitas
+99,Irwin Roelofsen Casin,Inactiva,0,0.0,0,,,4,Sin visitas
+103,Carlin Furbank Sudran,Inactiva,0,0.0,0,,,4,Sin visitas
+108,Davidde Hatter Lightwood,Inactiva,0,0.0,0,,,4,Sin visitas
+115,Paul Giottoi Drever,Inactiva,0,0.0,0,,,3,Sin visitas
+116,Kaia Mattiazzi Rapin,Inactiva,0,0.0,0,,,3,Sin visitas
+119,Feliks Lyford Ding,Inactiva,0,0.0,0,,,4,Sin visitas
+121,Bil Ralfe O'Nions,Inactiva,0,0.0,0,,,4,Sin visitas
+124,Munmro Sewter Godlonton,Inactiva,0,0.0,0,,,4,Sin visitas
+126,Mortimer Bollard Eilhertsen,Inactiva,0,0.0,0,,,4,Sin visitas
+127,Archaimbaud Olenov Braganza,Inactiva,0,0.0,0,,,4,Sin visitas
+128,Ashlin Pyburn Rawstorn,Inactiva,0,0.0,0,,,4,Sin visitas
+130,Annette Bloxland Lints,Inactiva,0,0.0,0,,,4,Sin visitas
+133,Yvor Dallaway Bartolomeoni,Inactiva,0,0.0,0,,,4,Sin visitas
+136,Esra Morcom Clemett,Inactiva,0,0.0,0,,,4,Sin visitas
+140,Raffarty Doggett Rapelli,Inactiva,0,0.0,0,,,4,Sin visitas
+142,Louisette Kearsley Ring,Inactiva,0,0.0,0,,,4,Sin visitas
+143,Dirk O'Mara Halhead,Inactiva,0,0.0,0,,,4,Sin visitas
+147,Jaime Moriarty Bushby,Inactiva,0,0.0,0,,,4,Sin visitas
+150,Rafi Symondson Crinkley,Inactiva,0,0.0,0,,,4,Sin visitas
