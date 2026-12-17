@@ -10354,27 +10354,28 @@ JOIN juegos j ON j.numero = m.numeroJuego;
 WITH maquinas AS MATERIALIZED (
     SELECT
         "idMaquina",
+        "idSucursal",
         ROW_NUMBER() OVER (ORDER BY RANDOM()) AS orden,
         COUNT(*) OVER () AS total
     FROM "Máquina"
 ),
-tecnicos AS MATERIALIZED (
-    SELECT
-        "CURP",
-        ROW_NUMBER() OVER (ORDER BY RANDOM()) AS orden,
-        COUNT(*) OVER () AS total
-    FROM "Técnico"
-),
 ultimo AS (
     SELECT COALESCE(MAX("idMantenimiento"), 0) AS id
     FROM "Mantenimiento"
+),
+-- Se decide una sola vez por fila si el técnico será de la misma sucursal (90 %) o no (10 %)
+asignaciones AS MATERIALIZED (
+    SELECT g.n, m."idMaquina", m."idSucursal",
+           (RANDOM() < 0.90) AS misma_sucursal
+    FROM generate_series(1, 1000) AS g(n)
+    JOIN maquinas m ON m.orden = ((g.n - 1) % m.total) + 1
 )
 INSERT INTO "Mantenimiento"
     ("idMaquina", "idMantenimiento", "fecha",
      "descripcionProblema", "tipoMantenimiento", "CURP")
 SELECT
-    m."idMaquina",
-    u.id + n,
+    a."idMaquina",
+    u.id + a.n,
     DATE '2000-01-01' +
         FLOOR(
             RANDOM() * (DATE '2026-11-30' - DATE '2000-01-01' + 1)
@@ -10391,13 +10392,16 @@ SELECT
     ])[FLOOR(RANDOM() * 8 + 1)::integer],
     (ARRAY['Preventivo', 'Correctivo'])
         [FLOOR(RANDOM() * 2 + 1)::integer],
-    t."CURP"
-FROM generate_series(1, 1000) AS g(n)
-JOIN maquinas m
-    ON m.orden = ((g.n - 1) % m.total) + 1
-JOIN tecnicos t
-    ON t.orden = ((g.n - 1) % t.total) + 1
-CROSS JOIN ultimo u;
+    tec."CURP"
+FROM asignaciones a
+CROSS JOIN ultimo u
+CROSS JOIN LATERAL (
+    SELECT t."CURP"
+    FROM "Técnico" t
+    WHERE (t."idSucursal" = a."idSucursal") = a.misma_sucursal
+    ORDER BY RANDOM()
+    LIMIT 1
+) AS tec;
 
 -- ==========================================
 -- 30. Inserts de Partida

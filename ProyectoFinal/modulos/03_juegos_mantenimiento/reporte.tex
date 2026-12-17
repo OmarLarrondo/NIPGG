@@ -1,7 +1,25 @@
 \section{Juegos y mantenimiento}
 % Juegos, máquinas, partidas y mantenimiento. Coordinar la referencia al personal técnico con el bloque de sucursales y personal.
 % Documentar reglas, decisiones, restricciones y evidencia de pruebas del área.
+Se conserva el esquema relacional de la Práctica 05 y su DDL entregado con la Práctica 08. \texttt{JUEGO} identifica cada tipo de juego con un entero independiente del nombre y del costo. \texttt{MÁQUINA} identifica cada máquina con un entero independiente del juego que ejecuta y de la sucursal donde se encuentra. \texttt{PARTIDA} registra cada partida jugada en una máquina, incluyendo el puntaje obtenido y el ingreso generado. \texttt{MANTENIMIENTO} registra cada mantenimiento realizado a una máquina, incluyendo el tipo de mantenimiento, la fecha y el técnico responsable.
+
+En el caso de tipo de juego, se agregaron restricciones de dominio para el costo, que debe ser múltiplo de 10. En el caso de estado de máquina y tipo de mantenimiento, se agregaron restricciones de dominio para limitar los valores posibles a los definidos en el negocio.
 
 \subsection{Consultas 07--09}
 % Para cada consulta: pregunta de negocio, número de filas, resultados,
 % indicador o conclusión y referencia al identificador en el script DQL.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\hline
+Consulta & Resultado analizado & Filas \\
+\hline
+Q07 & Máquinas en mantenimiento o fuera de servicio & 2000 \\
+Q08 & Juegos más utilizados y sus ingresos por sucursal & 656 \\
+Q09 & Rendimiento de jugadores por juego & 100 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Q07.} La consulta de máquinas en mantenimiento o fuera de servicio muestra 2000 registros, el 50,21\,\% del total de máquinas. La salida incluye el identificador de máquina, su estado y la sucursal donde se encuentra.
+\textbf{Q08.} La consulta de juegos más utilizados y sus ingresos por sucursal muestra 656 registros, el 16,49\,\% del total de partidas. La salida incluye el identificador de juego, su nombre, la sucursal donde se jugó y el ingreso generado.
+\textbf{Q09.} La consulta de rendimiento de jugadores por juego devuelve 100 registros, uno por cada tipo de juego. La salida incluye el identificador de juego, su nombre la puntuación mínima, máxima y el puntaje promedio.
