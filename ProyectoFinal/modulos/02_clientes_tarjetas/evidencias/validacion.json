@@ -1,0 +1,21 @@
+{
+  "base": "Práctica 08 + módulo 1 + módulo 2",
+  "version": "18.6",
+  "tablas": {
+    "Cliente": 150,
+    "Tarjeta": 150,
+    "correoElectrónico": 225,
+    "teléfono": 200,
+    "VISITA": 7432
+  },
+  "consultas": [
+    { "id": "Q04", "filas": 98 },
+    { "id": "Q05", "filas": 71 },
+    { "id": "Q06", "filas": 150 }
+  ],
+  "pruebas": [
+    "Una segunda visita de la misma tarjeta en la misma sucursal y día es rechazada por uq_visita_dia",
+    "Una visita de otra sucursal el mismo día sí se admite",
+    "Cada cliente tiene una sola tarjeta (UNIQUE sobre idCliente en Tarjeta)"
+  ]
+}
