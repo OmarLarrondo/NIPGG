@@ -1,0 +1,2001 @@
+"idSucursal","sucursal","idMaquina","estado"
+1,Sucursal Oriente,2,En mantenimiento
+1,Sucursal Oriente,3,Fuera de servicio
+2,Sucursal Oriente,5,En mantenimiento
+2,Sucursal Oriente,6,Fuera de servicio
+3,Sucursal Sur,8,En mantenimiento
+3,Sucursal Sur,9,Fuera de servicio
+4,Sucursal Oriente,11,En mantenimiento
+4,Sucursal Oriente,12,Fuera de servicio
+5,Sucursal Centro,14,En mantenimiento
+5,Sucursal Centro,15,Fuera de servicio
+6,Sucursal Norte,17,En mantenimiento
+6,Sucursal Norte,18,Fuera de servicio
+7,Sucursal Oriente,20,En mantenimiento
+7,Sucursal Oriente,21,Fuera de servicio
+8,Sucursal Norte,23,En mantenimiento
+8,Sucursal Norte,24,Fuera de servicio
+9,Sucursal Centro,26,En mantenimiento
+9,Sucursal Centro,27,Fuera de servicio
+10,Sucursal Centro,29,En mantenimiento
+10,Sucursal Centro,30,Fuera de servicio
+11,Sucursal Sur,32,En mantenimiento
+11,Sucursal Sur,33,Fuera de servicio
+12,Sucursal Sur,35,En mantenimiento
+12,Sucursal Sur,36,Fuera de servicio
+13,Sucursal Centro,38,En mantenimiento
+13,Sucursal Centro,39,Fuera de servicio
+14,Sucursal Oriente,41,En mantenimiento
+14,Sucursal Oriente,42,Fuera de servicio
+15,Sucursal Norte,44,En mantenimiento
+15,Sucursal Norte,45,Fuera de servicio
+16,Sucursal Oriente,47,En mantenimiento
+16,Sucursal Oriente,48,Fuera de servicio
+17,Sucursal Centro,50,En mantenimiento
+17,Sucursal Centro,51,Fuera de servicio
+18,Sucursal Norte,53,En mantenimiento
+18,Sucursal Norte,54,Fuera de servicio
+19,Sucursal Oriente,56,En mantenimiento
+19,Sucursal Oriente,57,Fuera de servicio
+20,Sucursal Norte,59,En mantenimiento
+20,Sucursal Norte,60,Fuera de servicio
+21,Sucursal Oriente,62,En mantenimiento
+21,Sucursal Oriente,63,Fuera de servicio
+22,Sucursal Sur,65,En mantenimiento
+22,Sucursal Sur,66,Fuera de servicio
+23,Sucursal Oriente,68,En mantenimiento
+23,Sucursal Oriente,69,Fuera de servicio
+24,Sucursal Norte,71,En mantenimiento
+24,Sucursal Norte,72,Fuera de servicio
+25,Sucursal Norte,74,En mantenimiento
+25,Sucursal Norte,75,Fuera de servicio
+26,Sucursal Oriente,77,En mantenimiento
+26,Sucursal Oriente,78,Fuera de servicio
+27,Sucursal Sur,80,En mantenimiento
+27,Sucursal Sur,81,Fuera de servicio
+28,Sucursal Centro,83,En mantenimiento
+28,Sucursal Centro,84,Fuera de servicio
+29,Sucursal Norte,86,En mantenimiento
+29,Sucursal Norte,87,Fuera de servicio
+30,Sucursal Centro,89,En mantenimiento
+30,Sucursal Centro,90,Fuera de servicio
+31,Sucursal Oriente,92,En mantenimiento
+31,Sucursal Oriente,93,Fuera de servicio
+32,Sucursal Norte,95,En mantenimiento
+32,Sucursal Norte,96,Fuera de servicio
+33,Sucursal Sur,98,En mantenimiento
+33,Sucursal Sur,99,Fuera de servicio
+34,Sucursal Sur,101,En mantenimiento
+34,Sucursal Sur,102,Fuera de servicio
+35,Sucursal Norte,104,En mantenimiento
+35,Sucursal Norte,105,Fuera de servicio
+36,Sucursal Oriente,107,En mantenimiento
+36,Sucursal Oriente,108,Fuera de servicio
+37,Sucursal Norte,110,En mantenimiento
+37,Sucursal Norte,111,Fuera de servicio
+38,Sucursal Norte,113,En mantenimiento
+38,Sucursal Norte,114,Fuera de servicio
+39,Sucursal Oriente,116,En mantenimiento
+39,Sucursal Oriente,117,Fuera de servicio
+40,Sucursal Sur,119,En mantenimiento
+40,Sucursal Sur,120,Fuera de servicio
+41,Sucursal Oriente,122,En mantenimiento
+41,Sucursal Oriente,123,Fuera de servicio
+42,Sucursal Sur,125,En mantenimiento
+42,Sucursal Sur,126,Fuera de servicio
+43,Sucursal Sur,128,En mantenimiento
+43,Sucursal Sur,129,Fuera de servicio
+44,Sucursal Norte,131,En mantenimiento
+44,Sucursal Norte,132,Fuera de servicio
+45,Sucursal Centro,134,En mantenimiento
+45,Sucursal Centro,135,Fuera de servicio
+46,Sucursal Norte,137,En mantenimiento
+46,Sucursal Norte,138,Fuera de servicio
+47,Sucursal Norte,140,En mantenimiento
+47,Sucursal Norte,141,Fuera de servicio
+48,Sucursal Centro,143,En mantenimiento
+48,Sucursal Centro,144,Fuera de servicio
+49,Sucursal Oriente,146,En mantenimiento
+49,Sucursal Oriente,147,Fuera de servicio
+50,Sucursal Norte,149,En mantenimiento
+50,Sucursal Norte,150,Fuera de servicio
+51,Sucursal Norte,152,En mantenimiento
+51,Sucursal Norte,153,Fuera de servicio
+52,Sucursal Sur,155,En mantenimiento
+52,Sucursal Sur,156,Fuera de servicio
+53,Sucursal Centro,158,En mantenimiento
+53,Sucursal Centro,159,Fuera de servicio
+54,Sucursal Centro,161,En mantenimiento
+54,Sucursal Centro,162,Fuera de servicio
+55,Sucursal Norte,164,En mantenimiento
+55,Sucursal Norte,165,Fuera de servicio
+56,Sucursal Centro,167,En mantenimiento
+56,Sucursal Centro,168,Fuera de servicio
+57,Sucursal Norte,170,En mantenimiento
+57,Sucursal Norte,171,Fuera de servicio
+58,Sucursal Norte,173,En mantenimiento
+58,Sucursal Norte,174,Fuera de servicio
+59,Sucursal Norte,176,En mantenimiento
+59,Sucursal Norte,177,Fuera de servicio
+60,Sucursal Norte,179,En mantenimiento
+60,Sucursal Norte,180,Fuera de servicio
+61,Sucursal Oriente,182,En mantenimiento
+61,Sucursal Oriente,183,Fuera de servicio
+62,Sucursal Norte,185,En mantenimiento
+62,Sucursal Norte,186,Fuera de servicio
+63,Sucursal Norte,188,En mantenimiento
+63,Sucursal Norte,189,Fuera de servicio
+64,Sucursal Norte,191,En mantenimiento
+64,Sucursal Norte,192,Fuera de servicio
+65,Sucursal Norte,194,En mantenimiento
+65,Sucursal Norte,195,Fuera de servicio
+66,Sucursal Centro,197,En mantenimiento
+66,Sucursal Centro,198,Fuera de servicio
+67,Sucursal Centro,200,En mantenimiento
+67,Sucursal Centro,201,Fuera de servicio
+68,Sucursal Sur,203,En mantenimiento
+68,Sucursal Sur,204,Fuera de servicio
+69,Sucursal Oriente,206,En mantenimiento
+69,Sucursal Oriente,207,Fuera de servicio
+70,Sucursal Centro,209,En mantenimiento
+70,Sucursal Centro,210,Fuera de servicio
+71,Sucursal Oriente,212,En mantenimiento
+71,Sucursal Oriente,213,Fuera de servicio
+72,Sucursal Norte,215,En mantenimiento
+72,Sucursal Norte,216,Fuera de servicio
+73,Sucursal Sur,218,En mantenimiento
+73,Sucursal Sur,219,Fuera de servicio
+74,Sucursal Oriente,221,En mantenimiento
+74,Sucursal Oriente,222,Fuera de servicio
+75,Sucursal Sur,224,En mantenimiento
+75,Sucursal Sur,225,Fuera de servicio
+76,Sucursal Sur,227,En mantenimiento
+76,Sucursal Sur,228,Fuera de servicio
+77,Sucursal Centro,230,En mantenimiento
+77,Sucursal Centro,231,Fuera de servicio
+78,Sucursal Sur,233,En mantenimiento
+78,Sucursal Sur,234,Fuera de servicio
+79,Sucursal Oriente,236,En mantenimiento
+79,Sucursal Oriente,237,Fuera de servicio
+80,Sucursal Oriente,239,En mantenimiento
+80,Sucursal Oriente,240,Fuera de servicio
+81,Sucursal Oriente,242,En mantenimiento
+81,Sucursal Oriente,243,Fuera de servicio
+82,Sucursal Oriente,245,En mantenimiento
+82,Sucursal Oriente,246,Fuera de servicio
+83,Sucursal Centro,248,En mantenimiento
+83,Sucursal Centro,249,Fuera de servicio
+84,Sucursal Norte,251,En mantenimiento
+84,Sucursal Norte,252,Fuera de servicio
+85,Sucursal Norte,254,En mantenimiento
+85,Sucursal Norte,255,Fuera de servicio
+86,Sucursal Centro,257,En mantenimiento
+86,Sucursal Centro,258,Fuera de servicio
+87,Sucursal Norte,260,En mantenimiento
+87,Sucursal Norte,261,Fuera de servicio
+88,Sucursal Centro,263,En mantenimiento
+88,Sucursal Centro,264,Fuera de servicio
+89,Sucursal Sur,266,En mantenimiento
+89,Sucursal Sur,267,Fuera de servicio
+90,Sucursal Norte,269,En mantenimiento
+90,Sucursal Norte,270,Fuera de servicio
+91,Sucursal Centro,272,En mantenimiento
+91,Sucursal Centro,273,Fuera de servicio
+92,Sucursal Norte,275,En mantenimiento
+92,Sucursal Norte,276,Fuera de servicio
+93,Sucursal Sur,278,En mantenimiento
+93,Sucursal Sur,279,Fuera de servicio
+94,Sucursal Sur,281,En mantenimiento
+94,Sucursal Sur,282,Fuera de servicio
+95,Sucursal Centro,284,En mantenimiento
+95,Sucursal Centro,285,Fuera de servicio
+96,Sucursal Sur,287,En mantenimiento
+96,Sucursal Sur,288,Fuera de servicio
+97,Sucursal Norte,290,En mantenimiento
+97,Sucursal Norte,291,Fuera de servicio
+98,Sucursal Norte,293,En mantenimiento
+98,Sucursal Norte,294,Fuera de servicio
+99,Sucursal Sur,296,En mantenimiento
+99,Sucursal Sur,297,Fuera de servicio
+100,Sucursal Oriente,299,En mantenimiento
+100,Sucursal Oriente,300,Fuera de servicio
+101,Sucursal Norte,302,En mantenimiento
+101,Sucursal Norte,303,Fuera de servicio
+102,Sucursal Norte,305,En mantenimiento
+102,Sucursal Norte,306,Fuera de servicio
+103,Sucursal Centro,308,En mantenimiento
+103,Sucursal Centro,309,Fuera de servicio
+104,Sucursal Norte,311,En mantenimiento
+104,Sucursal Norte,312,Fuera de servicio
+105,Sucursal Oriente,314,En mantenimiento
+105,Sucursal Oriente,315,Fuera de servicio
+106,Sucursal Centro,317,En mantenimiento
+106,Sucursal Centro,318,Fuera de servicio
+107,Sucursal Norte,320,En mantenimiento
+107,Sucursal Norte,321,Fuera de servicio
+108,Sucursal Oriente,323,En mantenimiento
+108,Sucursal Oriente,324,Fuera de servicio
+109,Sucursal Sur,326,En mantenimiento
+109,Sucursal Sur,327,Fuera de servicio
+110,Sucursal Centro,329,En mantenimiento
+110,Sucursal Centro,330,Fuera de servicio
+111,Sucursal Norte,332,En mantenimiento
+111,Sucursal Norte,333,Fuera de servicio
+112,Sucursal Sur,335,En mantenimiento
+112,Sucursal Sur,336,Fuera de servicio
+113,Sucursal Oriente,338,En mantenimiento
+113,Sucursal Oriente,339,Fuera de servicio
+114,Sucursal Oriente,341,En mantenimiento
+114,Sucursal Oriente,342,Fuera de servicio
+115,Sucursal Sur,344,En mantenimiento
+115,Sucursal Sur,345,Fuera de servicio
+116,Sucursal Sur,347,En mantenimiento
+116,Sucursal Sur,348,Fuera de servicio
+117,Sucursal Centro,350,En mantenimiento
+117,Sucursal Centro,351,Fuera de servicio
+118,Sucursal Centro,353,En mantenimiento
+118,Sucursal Centro,354,Fuera de servicio
+119,Sucursal Oriente,356,En mantenimiento
+119,Sucursal Oriente,357,Fuera de servicio
+120,Sucursal Norte,359,En mantenimiento
+120,Sucursal Norte,360,Fuera de servicio
+121,Sucursal Sur,362,En mantenimiento
+121,Sucursal Sur,363,Fuera de servicio
+122,Sucursal Sur,365,En mantenimiento
+122,Sucursal Sur,366,Fuera de servicio
+123,Sucursal Centro,368,En mantenimiento
+123,Sucursal Centro,369,Fuera de servicio
+124,Sucursal Norte,371,En mantenimiento
+124,Sucursal Norte,372,Fuera de servicio
+125,Sucursal Oriente,374,En mantenimiento
+125,Sucursal Oriente,375,Fuera de servicio
+126,Sucursal Centro,377,En mantenimiento
+126,Sucursal Centro,378,Fuera de servicio
+127,Sucursal Oriente,380,En mantenimiento
+127,Sucursal Oriente,381,Fuera de servicio
+128,Sucursal Oriente,383,En mantenimiento
+128,Sucursal Oriente,384,Fuera de servicio
+129,Sucursal Oriente,386,En mantenimiento
+129,Sucursal Oriente,387,Fuera de servicio
+130,Sucursal Norte,389,En mantenimiento
+130,Sucursal Norte,390,Fuera de servicio
+131,Sucursal Centro,392,En mantenimiento
+131,Sucursal Centro,393,Fuera de servicio
+132,Sucursal Norte,395,En mantenimiento
+132,Sucursal Norte,396,Fuera de servicio
+133,Sucursal Centro,398,En mantenimiento
+133,Sucursal Centro,399,Fuera de servicio
+134,Sucursal Oriente,401,En mantenimiento
+134,Sucursal Oriente,402,Fuera de servicio
+135,Sucursal Norte,404,En mantenimiento
+135,Sucursal Norte,405,Fuera de servicio
+136,Sucursal Centro,407,En mantenimiento
+136,Sucursal Centro,408,Fuera de servicio
+137,Sucursal Norte,410,En mantenimiento
+137,Sucursal Norte,411,Fuera de servicio
+138,Sucursal Oriente,413,En mantenimiento
+138,Sucursal Oriente,414,Fuera de servicio
+139,Sucursal Sur,416,En mantenimiento
+139,Sucursal Sur,417,Fuera de servicio
+140,Sucursal Centro,419,En mantenimiento
+140,Sucursal Centro,420,Fuera de servicio
+141,Sucursal Oriente,422,En mantenimiento
+141,Sucursal Oriente,423,Fuera de servicio
+142,Sucursal Centro,425,En mantenimiento
+142,Sucursal Centro,426,Fuera de servicio
+143,Sucursal Centro,428,En mantenimiento
+143,Sucursal Centro,429,Fuera de servicio
+144,Sucursal Sur,431,En mantenimiento
+144,Sucursal Sur,432,Fuera de servicio
+145,Sucursal Sur,434,En mantenimiento
+145,Sucursal Sur,435,Fuera de servicio
+146,Sucursal Oriente,437,En mantenimiento
+146,Sucursal Oriente,438,Fuera de servicio
+147,Sucursal Centro,440,En mantenimiento
+147,Sucursal Centro,441,Fuera de servicio
+148,Sucursal Centro,443,En mantenimiento
+148,Sucursal Centro,444,Fuera de servicio
+149,Sucursal Sur,446,En mantenimiento
+149,Sucursal Sur,447,Fuera de servicio
+150,Sucursal Centro,449,En mantenimiento
+150,Sucursal Centro,450,Fuera de servicio
+151,Sucursal Constitución,452,En mantenimiento
+151,Sucursal Constitución,453,Fuera de servicio
+152,Sucursal Zaragoza,455,En mantenimiento
+152,Sucursal Zaragoza,456,Fuera de servicio
+153,Sucursal Noreste,458,En mantenimiento
+153,Sucursal Noreste,459,Fuera de servicio
+154,Sucursal Jardines,461,En mantenimiento
+154,Sucursal Jardines,462,Fuera de servicio
+155,Sucursal Poniente,464,En mantenimiento
+155,Sucursal Poniente,465,Fuera de servicio
+156,Sucursal Madero,467,En mantenimiento
+156,Sucursal Madero,468,Fuera de servicio
+157,Sucursal Universidad,470,En mantenimiento
+157,Sucursal Universidad,471,Fuera de servicio
+158,Sucursal Poniente,473,En mantenimiento
+158,Sucursal Poniente,474,Fuera de servicio
+159,Sucursal Del Valle,476,En mantenimiento
+159,Sucursal Del Valle,477,Fuera de servicio
+160,Sucursal Anáhuac,479,En mantenimiento
+160,Sucursal Anáhuac,480,Fuera de servicio
+161,Sucursal Industrial,482,En mantenimiento
+161,Sucursal Industrial,483,Fuera de servicio
+162,Sucursal Coyoacán,485,En mantenimiento
+162,Sucursal Coyoacán,486,Fuera de servicio
+163,Sucursal Matriz,488,En mantenimiento
+163,Sucursal Matriz,489,Fuera de servicio
+164,Sucursal Terminal,491,En mantenimiento
+164,Sucursal Terminal,492,Fuera de servicio
+165,Sucursal Hidalgo,494,En mantenimiento
+165,Sucursal Hidalgo,495,Fuera de servicio
+166,Sucursal Del Valle,497,En mantenimiento
+166,Sucursal Del Valle,498,Fuera de servicio
+167,Sucursal Juárez,500,En mantenimiento
+167,Sucursal Juárez,501,Fuera de servicio
+168,Sucursal Esmeralda,503,En mantenimiento
+168,Sucursal Esmeralda,504,Fuera de servicio
+169,Sucursal Roma,506,En mantenimiento
+169,Sucursal Roma,507,Fuera de servicio
+170,Sucursal Madero,509,En mantenimiento
+170,Sucursal Madero,510,Fuera de servicio
+171,Sucursal Coapa,512,En mantenimiento
+171,Sucursal Coapa,513,Fuera de servicio
+172,Sucursal Coapa,515,En mantenimiento
+172,Sucursal Coapa,516,Fuera de servicio
+173,Sucursal Esmeralda,518,En mantenimiento
+173,Sucursal Esmeralda,519,Fuera de servicio
+174,Sucursal Mirador,521,En mantenimiento
+174,Sucursal Mirador,522,Fuera de servicio
+175,Sucursal Satélite,524,En mantenimiento
+175,Sucursal Satélite,525,Fuera de servicio
+176,Sucursal Hidalgo,527,En mantenimiento
+176,Sucursal Hidalgo,528,Fuera de servicio
+177,Sucursal Hidalgo,530,En mantenimiento
+177,Sucursal Hidalgo,531,Fuera de servicio
+178,Sucursal Roma,533,En mantenimiento
+178,Sucursal Roma,534,Fuera de servicio
+179,Sucursal Universidad,536,En mantenimiento
+179,Sucursal Universidad,537,Fuera de servicio
+180,Sucursal Industrial,539,En mantenimiento
+180,Sucursal Industrial,540,Fuera de servicio
+181,Sucursal Coapa,542,En mantenimiento
+181,Sucursal Coapa,543,Fuera de servicio
+182,Sucursal Suroeste,545,En mantenimiento
+182,Sucursal Suroeste,546,Fuera de servicio
+183,Sucursal Perinorte,548,En mantenimiento
+183,Sucursal Perinorte,549,Fuera de servicio
+184,Sucursal Noroeste,551,En mantenimiento
+184,Sucursal Noroeste,552,Fuera de servicio
+185,Sucursal Zaragoza,554,En mantenimiento
+185,Sucursal Zaragoza,555,Fuera de servicio
+186,Sucursal Tecnológico,557,En mantenimiento
+186,Sucursal Tecnológico,558,Fuera de servicio
+187,Sucursal Tlalnepantla,560,En mantenimiento
+187,Sucursal Tlalnepantla,561,Fuera de servicio
+188,Sucursal Alameda,563,En mantenimiento
+188,Sucursal Alameda,564,Fuera de servicio
+189,Sucursal Metepec,566,En mantenimiento
+189,Sucursal Metepec,567,Fuera de servicio
+190,Sucursal Satélite,569,En mantenimiento
+190,Sucursal Satélite,570,Fuera de servicio
+191,Sucursal Insurgentes,572,En mantenimiento
+191,Sucursal Insurgentes,573,Fuera de servicio
+192,Sucursal Coyoacán,575,En mantenimiento
+192,Sucursal Coyoacán,576,Fuera de servicio
+193,Sucursal Juárez,578,En mantenimiento
+193,Sucursal Juárez,579,Fuera de servicio
+194,Sucursal Roma,581,En mantenimiento
+194,Sucursal Roma,582,Fuera de servicio
+195,Sucursal Lindavista,584,En mantenimiento
+195,Sucursal Lindavista,585,Fuera de servicio
+196,Sucursal Esmeralda,587,En mantenimiento
+196,Sucursal Esmeralda,588,Fuera de servicio
+197,Sucursal Aeropuerto,590,En mantenimiento
+197,Sucursal Aeropuerto,591,Fuera de servicio
+198,Sucursal Constitución,593,En mantenimiento
+198,Sucursal Constitución,594,Fuera de servicio
+199,Sucursal Constitución,596,En mantenimiento
+199,Sucursal Constitución,597,Fuera de servicio
+200,Sucursal Metepec,599,En mantenimiento
+200,Sucursal Metepec,600,Fuera de servicio
+201,Sucursal Arboledas,602,En mantenimiento
+201,Sucursal Arboledas,603,Fuera de servicio
+202,Sucursal Naucalpan,605,En mantenimiento
+202,Sucursal Naucalpan,606,Fuera de servicio
+203,Sucursal Pedregal,608,En mantenimiento
+203,Sucursal Pedregal,609,Fuera de servicio
+204,Sucursal Industrial,611,En mantenimiento
+204,Sucursal Industrial,612,Fuera de servicio
+205,Sucursal Lindavista,614,En mantenimiento
+205,Sucursal Lindavista,615,Fuera de servicio
+206,Sucursal Insurgentes,617,En mantenimiento
+206,Sucursal Insurgentes,618,Fuera de servicio
+207,Sucursal Matriz,620,En mantenimiento
+207,Sucursal Matriz,621,Fuera de servicio
+208,Sucursal Arboledas,623,En mantenimiento
+208,Sucursal Arboledas,624,Fuera de servicio
+209,Sucursal Independencia,626,En mantenimiento
+209,Sucursal Independencia,627,Fuera de servicio
+210,Sucursal Metepec,629,En mantenimiento
+210,Sucursal Metepec,630,Fuera de servicio
+211,Sucursal Mirador,632,En mantenimiento
+211,Sucursal Mirador,633,Fuera de servicio
+212,Sucursal Reforma,635,En mantenimiento
+212,Sucursal Reforma,636,Fuera de servicio
+213,Sucursal Alameda,638,En mantenimiento
+213,Sucursal Alameda,639,Fuera de servicio
+214,Sucursal Ecatepec,641,En mantenimiento
+214,Sucursal Ecatepec,642,Fuera de servicio
+215,Sucursal Santa Fe,644,En mantenimiento
+215,Sucursal Santa Fe,645,Fuera de servicio
+216,Sucursal Bellas Artes,647,En mantenimiento
+216,Sucursal Bellas Artes,648,Fuera de servicio
+217,Sucursal Lindavista,650,En mantenimiento
+217,Sucursal Lindavista,651,Fuera de servicio
+218,Sucursal Hidalgo,653,En mantenimiento
+218,Sucursal Hidalgo,654,Fuera de servicio
+219,Sucursal Coyoacán,656,En mantenimiento
+219,Sucursal Coyoacán,657,Fuera de servicio
+220,Sucursal Esmeralda,659,En mantenimiento
+220,Sucursal Esmeralda,660,Fuera de servicio
+221,Sucursal Morelos,662,En mantenimiento
+221,Sucursal Morelos,663,Fuera de servicio
+222,Sucursal Jardines,665,En mantenimiento
+222,Sucursal Jardines,666,Fuera de servicio
+223,Sucursal Satélite,668,En mantenimiento
+223,Sucursal Satélite,669,Fuera de servicio
+224,Sucursal Zaragoza,671,En mantenimiento
+224,Sucursal Zaragoza,672,Fuera de servicio
+225,Sucursal Noreste,674,En mantenimiento
+225,Sucursal Noreste,675,Fuera de servicio
+226,Sucursal Independencia,677,En mantenimiento
+226,Sucursal Independencia,678,Fuera de servicio
+227,Sucursal Madero,680,En mantenimiento
+227,Sucursal Madero,681,Fuera de servicio
+228,Sucursal Revolución,683,En mantenimiento
+228,Sucursal Revolución,684,Fuera de servicio
+229,Sucursal Chapultepec,686,En mantenimiento
+229,Sucursal Chapultepec,687,Fuera de servicio
+230,Sucursal Toluca,689,En mantenimiento
+230,Sucursal Toluca,690,Fuera de servicio
+231,Sucursal Lomas,692,En mantenimiento
+231,Sucursal Lomas,693,Fuera de servicio
+232,Sucursal Lindavista,695,En mantenimiento
+232,Sucursal Lindavista,696,Fuera de servicio
+233,Sucursal Independencia,698,En mantenimiento
+233,Sucursal Independencia,699,Fuera de servicio
+234,Sucursal Interlomas,701,En mantenimiento
+234,Sucursal Interlomas,702,Fuera de servicio
+235,Sucursal Toluca,704,En mantenimiento
+235,Sucursal Toluca,705,Fuera de servicio
+236,Sucursal Poniente,707,En mantenimiento
+236,Sucursal Poniente,708,Fuera de servicio
+237,Sucursal Lindavista,710,En mantenimiento
+237,Sucursal Lindavista,711,Fuera de servicio
+238,Sucursal Madero,713,En mantenimiento
+238,Sucursal Madero,714,Fuera de servicio
+239,Sucursal Constitución,716,En mantenimiento
+239,Sucursal Constitución,717,Fuera de servicio
+240,Sucursal Noroeste,719,En mantenimiento
+240,Sucursal Noroeste,720,Fuera de servicio
+241,Sucursal Independencia,722,En mantenimiento
+241,Sucursal Independencia,723,Fuera de servicio
+242,Sucursal Mirador,725,En mantenimiento
+242,Sucursal Mirador,726,Fuera de servicio
+243,Sucursal Naucalpan,728,En mantenimiento
+243,Sucursal Naucalpan,729,Fuera de servicio
+244,Sucursal Suroeste,731,En mantenimiento
+244,Sucursal Suroeste,732,Fuera de servicio
+245,Sucursal Juárez,734,En mantenimiento
+245,Sucursal Juárez,735,Fuera de servicio
+246,Sucursal Mirador,737,En mantenimiento
+246,Sucursal Mirador,738,Fuera de servicio
+247,Sucursal Matriz,740,En mantenimiento
+247,Sucursal Matriz,741,Fuera de servicio
+248,Sucursal Jardines,743,En mantenimiento
+248,Sucursal Jardines,744,Fuera de servicio
+249,Sucursal Insurgentes,746,En mantenimiento
+249,Sucursal Insurgentes,747,Fuera de servicio
+250,Sucursal Morelos,749,En mantenimiento
+250,Sucursal Morelos,750,Fuera de servicio
+251,Sucursal Noreste,752,En mantenimiento
+251,Sucursal Noreste,753,Fuera de servicio
+252,Sucursal Insurgentes,755,En mantenimiento
+252,Sucursal Insurgentes,756,Fuera de servicio
+253,Sucursal Terminal,758,En mantenimiento
+253,Sucursal Terminal,759,Fuera de servicio
+254,Sucursal Del Valle,761,En mantenimiento
+254,Sucursal Del Valle,762,Fuera de servicio
+255,Sucursal Juárez,764,En mantenimiento
+255,Sucursal Juárez,765,Fuera de servicio
+256,Sucursal Toluca,767,En mantenimiento
+256,Sucursal Toluca,768,Fuera de servicio
+257,Sucursal Interlomas,770,En mantenimiento
+257,Sucursal Interlomas,771,Fuera de servicio
+258,Sucursal Industrial,773,En mantenimiento
+258,Sucursal Industrial,774,Fuera de servicio
+259,Sucursal Condesa,776,En mantenimiento
+259,Sucursal Condesa,777,Fuera de servicio
+260,Sucursal Arboledas,779,En mantenimiento
+260,Sucursal Arboledas,780,Fuera de servicio
+261,Sucursal Constitución,782,En mantenimiento
+261,Sucursal Constitución,783,Fuera de servicio
+262,Sucursal Morelos,785,En mantenimiento
+262,Sucursal Morelos,786,Fuera de servicio
+263,Sucursal Bosques,788,En mantenimiento
+263,Sucursal Bosques,789,Fuera de servicio
+264,Sucursal Universidad,791,En mantenimiento
+264,Sucursal Universidad,792,Fuera de servicio
+265,Sucursal Insurgentes,794,En mantenimiento
+265,Sucursal Insurgentes,795,Fuera de servicio
+266,Sucursal Perinorte,797,En mantenimiento
+266,Sucursal Perinorte,798,Fuera de servicio
+267,Sucursal Chapultepec,800,En mantenimiento
+267,Sucursal Chapultepec,801,Fuera de servicio
+268,Sucursal Anáhuac,803,En mantenimiento
+268,Sucursal Anáhuac,804,Fuera de servicio
+269,Sucursal Bellas Artes,806,En mantenimiento
+269,Sucursal Bellas Artes,807,Fuera de servicio
+270,Sucursal Revolución,809,En mantenimiento
+270,Sucursal Revolución,810,Fuera de servicio
+271,Sucursal Zócalo,812,En mantenimiento
+271,Sucursal Zócalo,813,Fuera de servicio
+272,Sucursal Morelos,815,En mantenimiento
+272,Sucursal Morelos,816,Fuera de servicio
+273,Sucursal Bosques,818,En mantenimiento
+273,Sucursal Bosques,819,Fuera de servicio
+274,Sucursal Reforma,821,En mantenimiento
+274,Sucursal Reforma,822,Fuera de servicio
+275,Sucursal Condesa,824,En mantenimiento
+275,Sucursal Condesa,825,Fuera de servicio
+276,Sucursal Pedregal,827,En mantenimiento
+276,Sucursal Pedregal,828,Fuera de servicio
+277,Sucursal Juárez,830,En mantenimiento
+277,Sucursal Juárez,831,Fuera de servicio
+278,Sucursal Industrial,833,En mantenimiento
+278,Sucursal Industrial,834,Fuera de servicio
+279,Sucursal Polanco,836,En mantenimiento
+279,Sucursal Polanco,837,Fuera de servicio
+280,Sucursal Reforma,839,En mantenimiento
+280,Sucursal Reforma,840,Fuera de servicio
+281,Sucursal Toluca,842,En mantenimiento
+281,Sucursal Toluca,843,Fuera de servicio
+282,Sucursal Independencia,845,En mantenimiento
+282,Sucursal Independencia,846,Fuera de servicio
+283,Sucursal Satélite,848,En mantenimiento
+283,Sucursal Satélite,849,Fuera de servicio
+284,Sucursal Metepec,851,En mantenimiento
+284,Sucursal Metepec,852,Fuera de servicio
+285,Sucursal Naucalpan,854,En mantenimiento
+285,Sucursal Naucalpan,855,Fuera de servicio
+286,Sucursal Metepec,857,En mantenimiento
+286,Sucursal Metepec,858,Fuera de servicio
+287,Sucursal Revolución,860,En mantenimiento
+287,Sucursal Revolución,861,Fuera de servicio
+288,Sucursal Ecatepec,863,En mantenimiento
+288,Sucursal Ecatepec,864,Fuera de servicio
+289,Sucursal Mirador,866,En mantenimiento
+289,Sucursal Mirador,867,Fuera de servicio
+290,Sucursal Lomas,869,En mantenimiento
+290,Sucursal Lomas,870,Fuera de servicio
+291,Sucursal Poniente,872,En mantenimiento
+291,Sucursal Poniente,873,Fuera de servicio
+292,Sucursal Coapa,875,En mantenimiento
+292,Sucursal Coapa,876,Fuera de servicio
+293,Sucursal Pedregal,878,En mantenimiento
+293,Sucursal Pedregal,879,Fuera de servicio
+294,Sucursal Morelos,881,En mantenimiento
+294,Sucursal Morelos,882,Fuera de servicio
+295,Sucursal Independencia,884,En mantenimiento
+295,Sucursal Independencia,885,Fuera de servicio
+296,Sucursal Sureste,887,En mantenimiento
+296,Sucursal Sureste,888,Fuera de servicio
+297,Sucursal Zaragoza,890,En mantenimiento
+297,Sucursal Zaragoza,891,Fuera de servicio
+298,Sucursal Terminal,893,En mantenimiento
+298,Sucursal Terminal,894,Fuera de servicio
+299,Sucursal Industrial,896,En mantenimiento
+299,Sucursal Industrial,897,Fuera de servicio
+300,Sucursal Cuautitlán,899,En mantenimiento
+300,Sucursal Cuautitlán,900,Fuera de servicio
+301,Sucursal Zaragoza,902,En mantenimiento
+301,Sucursal Zaragoza,903,Fuera de servicio
+302,Sucursal Anáhuac,905,En mantenimiento
+302,Sucursal Anáhuac,906,Fuera de servicio
+303,Sucursal Matriz,908,En mantenimiento
+303,Sucursal Matriz,909,Fuera de servicio
+304,Sucursal Lindavista,911,En mantenimiento
+304,Sucursal Lindavista,912,Fuera de servicio
+305,Sucursal Terminal,914,En mantenimiento
+305,Sucursal Terminal,915,Fuera de servicio
+306,Sucursal Polanco,917,En mantenimiento
+306,Sucursal Polanco,918,Fuera de servicio
+307,Sucursal Coapa,920,En mantenimiento
+307,Sucursal Coapa,921,Fuera de servicio
+308,Sucursal Santa Fe,923,En mantenimiento
+308,Sucursal Santa Fe,924,Fuera de servicio
+309,Sucursal Anáhuac,926,En mantenimiento
+309,Sucursal Anáhuac,927,Fuera de servicio
+310,Sucursal Naucalpan,929,En mantenimiento
+310,Sucursal Naucalpan,930,Fuera de servicio
+311,Sucursal Constitución,932,En mantenimiento
+311,Sucursal Constitución,933,Fuera de servicio
+312,Sucursal Matriz,935,En mantenimiento
+312,Sucursal Matriz,936,Fuera de servicio
+313,Sucursal Poniente,938,En mantenimiento
+313,Sucursal Poniente,939,Fuera de servicio
+314,Sucursal Perinorte,941,En mantenimiento
+314,Sucursal Perinorte,942,Fuera de servicio
+315,Sucursal Esmeralda,944,En mantenimiento
+315,Sucursal Esmeralda,945,Fuera de servicio
+316,Sucursal Arboledas,947,En mantenimiento
+316,Sucursal Arboledas,948,Fuera de servicio
+317,Sucursal Coapa,950,En mantenimiento
+317,Sucursal Coapa,951,Fuera de servicio
+318,Sucursal Bosques,953,En mantenimiento
+318,Sucursal Bosques,954,Fuera de servicio
+319,Sucursal Polanco,956,En mantenimiento
+319,Sucursal Polanco,957,Fuera de servicio
+320,Sucursal Independencia,959,En mantenimiento
+320,Sucursal Independencia,960,Fuera de servicio
+321,Sucursal Reforma,962,En mantenimiento
+321,Sucursal Reforma,963,Fuera de servicio
+322,Sucursal Industrial,965,En mantenimiento
+322,Sucursal Industrial,966,Fuera de servicio
+323,Sucursal Hidalgo,968,En mantenimiento
+323,Sucursal Hidalgo,969,Fuera de servicio
+324,Sucursal Interlomas,971,En mantenimiento
+324,Sucursal Interlomas,972,Fuera de servicio
+325,Sucursal Lindavista,974,En mantenimiento
+325,Sucursal Lindavista,975,Fuera de servicio
+326,Sucursal Arboledas,977,En mantenimiento
+326,Sucursal Arboledas,978,Fuera de servicio
+327,Sucursal Bellas Artes,980,En mantenimiento
+327,Sucursal Bellas Artes,981,Fuera de servicio
+328,Sucursal Madero,983,En mantenimiento
+328,Sucursal Madero,984,Fuera de servicio
+329,Sucursal Suroeste,986,En mantenimiento
+329,Sucursal Suroeste,987,Fuera de servicio
+330,Sucursal Universidad,989,En mantenimiento
+330,Sucursal Universidad,990,Fuera de servicio
+331,Sucursal Madero,992,En mantenimiento
+331,Sucursal Madero,993,Fuera de servicio
+332,Sucursal Naucalpan,995,En mantenimiento
+332,Sucursal Naucalpan,996,Fuera de servicio
+333,Sucursal Universidad,998,En mantenimiento
+333,Sucursal Universidad,999,Fuera de servicio
+334,Sucursal Sureste,1001,En mantenimiento
+334,Sucursal Sureste,1002,Fuera de servicio
+335,Sucursal Metepec,1004,En mantenimiento
+335,Sucursal Metepec,1005,Fuera de servicio
+336,Sucursal Coyoacán,1007,En mantenimiento
+336,Sucursal Coyoacán,1008,Fuera de servicio
+337,Sucursal Noroeste,1010,En mantenimiento
+337,Sucursal Noroeste,1011,Fuera de servicio
+338,Sucursal Suroeste,1013,En mantenimiento
+338,Sucursal Suroeste,1014,Fuera de servicio
+339,Sucursal Juárez,1016,En mantenimiento
+339,Sucursal Juárez,1017,Fuera de servicio
+340,Sucursal Arboledas,1019,En mantenimiento
+340,Sucursal Arboledas,1020,Fuera de servicio
+341,Sucursal Hidalgo,1022,En mantenimiento
+341,Sucursal Hidalgo,1023,Fuera de servicio
+342,Sucursal Industrial,1025,En mantenimiento
+342,Sucursal Industrial,1026,Fuera de servicio
+343,Sucursal Industrial,1028,En mantenimiento
+343,Sucursal Industrial,1029,Fuera de servicio
+344,Sucursal Perinorte,1031,En mantenimiento
+344,Sucursal Perinorte,1032,Fuera de servicio
+345,Sucursal Chapultepec,1034,En mantenimiento
+345,Sucursal Chapultepec,1035,Fuera de servicio
+346,Sucursal Morelos,1037,En mantenimiento
+346,Sucursal Morelos,1038,Fuera de servicio
+347,Sucursal Tlalnepantla,1040,En mantenimiento
+347,Sucursal Tlalnepantla,1041,Fuera de servicio
+348,Sucursal Condesa,1043,En mantenimiento
+348,Sucursal Condesa,1044,Fuera de servicio
+349,Sucursal Condesa,1046,En mantenimiento
+349,Sucursal Condesa,1047,Fuera de servicio
+350,Sucursal Noreste,1049,En mantenimiento
+350,Sucursal Noreste,1050,Fuera de servicio
+351,Sucursal Mirador,1052,En mantenimiento
+351,Sucursal Mirador,1053,Fuera de servicio
+352,Sucursal Lindavista,1055,En mantenimiento
+352,Sucursal Lindavista,1056,Fuera de servicio
+353,Sucursal Tlalnepantla,1058,En mantenimiento
+353,Sucursal Tlalnepantla,1059,Fuera de servicio
+354,Sucursal Interlomas,1061,En mantenimiento
+354,Sucursal Interlomas,1062,Fuera de servicio
+355,Sucursal Zaragoza,1064,En mantenimiento
+355,Sucursal Zaragoza,1065,Fuera de servicio
+356,Sucursal Madero,1067,En mantenimiento
+356,Sucursal Madero,1068,Fuera de servicio
+357,Sucursal Pedregal,1070,En mantenimiento
+357,Sucursal Pedregal,1071,Fuera de servicio
+358,Sucursal Tecnológico,1073,En mantenimiento
+358,Sucursal Tecnológico,1074,Fuera de servicio
+359,Sucursal Jardines,1076,En mantenimiento
+359,Sucursal Jardines,1077,Fuera de servicio
+360,Sucursal Mirador,1079,En mantenimiento
+360,Sucursal Mirador,1080,Fuera de servicio
+361,Sucursal Naucalpan,1082,En mantenimiento
+361,Sucursal Naucalpan,1083,Fuera de servicio
+362,Sucursal Constitución,1085,En mantenimiento
+362,Sucursal Constitución,1086,Fuera de servicio
+363,Sucursal Jardines,1088,En mantenimiento
+363,Sucursal Jardines,1089,Fuera de servicio
+364,Sucursal Zaragoza,1091,En mantenimiento
+364,Sucursal Zaragoza,1092,Fuera de servicio
+365,Sucursal Suroeste,1094,En mantenimiento
+365,Sucursal Suroeste,1095,Fuera de servicio
+366,Sucursal Pedregal,1097,En mantenimiento
+366,Sucursal Pedregal,1098,Fuera de servicio
+367,Sucursal Toluca,1100,En mantenimiento
+367,Sucursal Toluca,1101,Fuera de servicio
+368,Sucursal Santa Fe,1103,En mantenimiento
+368,Sucursal Santa Fe,1104,Fuera de servicio
+369,Sucursal Hidalgo,1106,En mantenimiento
+369,Sucursal Hidalgo,1107,Fuera de servicio
+370,Sucursal Bosques,1109,En mantenimiento
+370,Sucursal Bosques,1110,Fuera de servicio
+371,Sucursal Industrial,1112,En mantenimiento
+371,Sucursal Industrial,1113,Fuera de servicio
+372,Sucursal Reforma,1115,En mantenimiento
+372,Sucursal Reforma,1116,Fuera de servicio
+373,Sucursal Santa Fe,1118,En mantenimiento
+373,Sucursal Santa Fe,1119,Fuera de servicio
+374,Sucursal Anáhuac,1121,En mantenimiento
+374,Sucursal Anáhuac,1122,Fuera de servicio
+375,Sucursal Tlalnepantla,1124,En mantenimiento
+375,Sucursal Tlalnepantla,1125,Fuera de servicio
+376,Sucursal Bosques,1127,En mantenimiento
+376,Sucursal Bosques,1128,Fuera de servicio
+377,Sucursal Bellas Artes,1130,En mantenimiento
+377,Sucursal Bellas Artes,1131,Fuera de servicio
+378,Sucursal Revolución,1133,En mantenimiento
+378,Sucursal Revolución,1134,Fuera de servicio
+379,Sucursal Esmeralda,1136,En mantenimiento
+379,Sucursal Esmeralda,1137,Fuera de servicio
+380,Sucursal Naucalpan,1139,En mantenimiento
+380,Sucursal Naucalpan,1140,Fuera de servicio
+381,Sucursal Bosques,1142,En mantenimiento
+381,Sucursal Bosques,1143,Fuera de servicio
+382,Sucursal Roma,1145,En mantenimiento
+382,Sucursal Roma,1146,Fuera de servicio
+383,Sucursal Reforma,1148,En mantenimiento
+383,Sucursal Reforma,1149,Fuera de servicio
+384,Sucursal Arboledas,1151,En mantenimiento
+384,Sucursal Arboledas,1152,Fuera de servicio
+385,Sucursal Zócalo,1154,En mantenimiento
+385,Sucursal Zócalo,1155,Fuera de servicio
+386,Sucursal Esmeralda,1157,En mantenimiento
+386,Sucursal Esmeralda,1158,Fuera de servicio
+387,Sucursal Pedregal,1160,En mantenimiento
+387,Sucursal Pedregal,1161,Fuera de servicio
+388,Sucursal Pedregal,1163,En mantenimiento
+388,Sucursal Pedregal,1164,Fuera de servicio
+389,Sucursal Arboledas,1166,En mantenimiento
+389,Sucursal Arboledas,1167,Fuera de servicio
+390,Sucursal Del Valle,1169,En mantenimiento
+390,Sucursal Del Valle,1170,Fuera de servicio
+391,Sucursal Esmeralda,1172,En mantenimiento
+391,Sucursal Esmeralda,1173,Fuera de servicio
+392,Sucursal Universidad,1175,En mantenimiento
+392,Sucursal Universidad,1176,Fuera de servicio
+393,Sucursal Matriz,1178,En mantenimiento
+393,Sucursal Matriz,1179,Fuera de servicio
+394,Sucursal Esmeralda,1181,En mantenimiento
+394,Sucursal Esmeralda,1182,Fuera de servicio
+395,Sucursal Insurgentes,1184,En mantenimiento
+395,Sucursal Insurgentes,1185,Fuera de servicio
+396,Sucursal Esmeralda,1187,En mantenimiento
+396,Sucursal Esmeralda,1188,Fuera de servicio
+397,Sucursal Insurgentes,1190,En mantenimiento
+397,Sucursal Insurgentes,1191,Fuera de servicio
+398,Sucursal Suroeste,1193,En mantenimiento
+398,Sucursal Suroeste,1194,Fuera de servicio
+399,Sucursal Santa Fe,1196,En mantenimiento
+399,Sucursal Santa Fe,1197,Fuera de servicio
+400,Sucursal Jardines,1199,En mantenimiento
+400,Sucursal Jardines,1200,Fuera de servicio
+401,Sucursal Chapultepec,1202,En mantenimiento
+401,Sucursal Chapultepec,1203,Fuera de servicio
+402,Sucursal Alameda,1205,En mantenimiento
+402,Sucursal Alameda,1206,Fuera de servicio
+403,Sucursal Zaragoza,1208,En mantenimiento
+403,Sucursal Zaragoza,1209,Fuera de servicio
+404,Sucursal Perinorte,1211,En mantenimiento
+404,Sucursal Perinorte,1212,Fuera de servicio
+405,Sucursal Matriz,1214,En mantenimiento
+405,Sucursal Matriz,1215,Fuera de servicio
+406,Sucursal Polanco,1217,En mantenimiento
+406,Sucursal Polanco,1218,Fuera de servicio
+407,Sucursal Interlomas,1220,En mantenimiento
+407,Sucursal Interlomas,1221,Fuera de servicio
+408,Sucursal Santa Fe,1223,En mantenimiento
+408,Sucursal Santa Fe,1224,Fuera de servicio
+409,Sucursal Morelos,1226,En mantenimiento
+409,Sucursal Morelos,1227,Fuera de servicio
+410,Sucursal Zócalo,1229,En mantenimiento
+410,Sucursal Zócalo,1230,Fuera de servicio
+411,Sucursal Juárez,1232,En mantenimiento
+411,Sucursal Juárez,1233,Fuera de servicio
+412,Sucursal Bosques,1235,En mantenimiento
+412,Sucursal Bosques,1236,Fuera de servicio
+413,Sucursal Reforma,1238,En mantenimiento
+413,Sucursal Reforma,1239,Fuera de servicio
+414,Sucursal Esmeralda,1241,En mantenimiento
+414,Sucursal Esmeralda,1242,Fuera de servicio
+415,Sucursal Perinorte,1244,En mantenimiento
+415,Sucursal Perinorte,1245,Fuera de servicio
+416,Sucursal Aeropuerto,1247,En mantenimiento
+416,Sucursal Aeropuerto,1248,Fuera de servicio
+417,Sucursal Cuautitlán,1250,En mantenimiento
+417,Sucursal Cuautitlán,1251,Fuera de servicio
+418,Sucursal Insurgentes,1253,En mantenimiento
+418,Sucursal Insurgentes,1254,Fuera de servicio
+419,Sucursal Noroeste,1256,En mantenimiento
+419,Sucursal Noroeste,1257,Fuera de servicio
+420,Sucursal Madero,1259,En mantenimiento
+420,Sucursal Madero,1260,Fuera de servicio
+421,Sucursal Revolución,1262,En mantenimiento
+421,Sucursal Revolución,1263,Fuera de servicio
+422,Sucursal Juárez,1265,En mantenimiento
+422,Sucursal Juárez,1266,Fuera de servicio
+423,Sucursal Suroeste,1268,En mantenimiento
+423,Sucursal Suroeste,1269,Fuera de servicio
+424,Sucursal Anáhuac,1271,En mantenimiento
+424,Sucursal Anáhuac,1272,Fuera de servicio
+425,Sucursal Coapa,1274,En mantenimiento
+425,Sucursal Coapa,1275,Fuera de servicio
+426,Sucursal Reforma,1277,En mantenimiento
+426,Sucursal Reforma,1278,Fuera de servicio
+427,Sucursal Mirador,1280,En mantenimiento
+427,Sucursal Mirador,1281,Fuera de servicio
+428,Sucursal Bellas Artes,1283,En mantenimiento
+428,Sucursal Bellas Artes,1284,Fuera de servicio
+429,Sucursal Insurgentes,1286,En mantenimiento
+429,Sucursal Insurgentes,1287,Fuera de servicio
+430,Sucursal Roma,1289,En mantenimiento
+430,Sucursal Roma,1290,Fuera de servicio
+431,Sucursal Metepec,1292,En mantenimiento
+431,Sucursal Metepec,1293,Fuera de servicio
+432,Sucursal Poniente,1295,En mantenimiento
+432,Sucursal Poniente,1296,Fuera de servicio
+433,Sucursal Poniente,1298,En mantenimiento
+433,Sucursal Poniente,1299,Fuera de servicio
+434,Sucursal Universidad,1301,En mantenimiento
+434,Sucursal Universidad,1302,Fuera de servicio
+435,Sucursal Naucalpan,1304,En mantenimiento
+435,Sucursal Naucalpan,1305,Fuera de servicio
+436,Sucursal Esmeralda,1307,En mantenimiento
+436,Sucursal Esmeralda,1308,Fuera de servicio
+437,Sucursal Alameda,1310,En mantenimiento
+437,Sucursal Alameda,1311,Fuera de servicio
+438,Sucursal Pedregal,1313,En mantenimiento
+438,Sucursal Pedregal,1314,Fuera de servicio
+439,Sucursal Bellas Artes,1316,En mantenimiento
+439,Sucursal Bellas Artes,1317,Fuera de servicio
+440,Sucursal Insurgentes,1319,En mantenimiento
+440,Sucursal Insurgentes,1320,Fuera de servicio
+441,Sucursal Reforma,1322,En mantenimiento
+441,Sucursal Reforma,1323,Fuera de servicio
+442,Sucursal Tecnológico,1325,En mantenimiento
+442,Sucursal Tecnológico,1326,Fuera de servicio
+443,Sucursal Del Valle,1328,En mantenimiento
+443,Sucursal Del Valle,1329,Fuera de servicio
+444,Sucursal Satélite,1331,En mantenimiento
+444,Sucursal Satélite,1332,Fuera de servicio
+445,Sucursal Esmeralda,1334,En mantenimiento
+445,Sucursal Esmeralda,1335,Fuera de servicio
+446,Sucursal Universidad,1337,En mantenimiento
+446,Sucursal Universidad,1338,Fuera de servicio
+447,Sucursal Chapultepec,1340,En mantenimiento
+447,Sucursal Chapultepec,1341,Fuera de servicio
+448,Sucursal Zaragoza,1343,En mantenimiento
+448,Sucursal Zaragoza,1344,Fuera de servicio
+449,Sucursal Zaragoza,1346,En mantenimiento
+449,Sucursal Zaragoza,1347,Fuera de servicio
+450,Sucursal Industrial,1349,En mantenimiento
+450,Sucursal Industrial,1350,Fuera de servicio
+451,Sucursal Suroeste,1352,En mantenimiento
+451,Sucursal Suroeste,1353,Fuera de servicio
+452,Sucursal Revolución,1355,En mantenimiento
+452,Sucursal Revolución,1356,Fuera de servicio
+453,Sucursal Mirador,1358,En mantenimiento
+453,Sucursal Mirador,1359,Fuera de servicio
+454,Sucursal Del Valle,1361,En mantenimiento
+454,Sucursal Del Valle,1362,Fuera de servicio
+455,Sucursal Perinorte,1364,En mantenimiento
+455,Sucursal Perinorte,1365,Fuera de servicio
+456,Sucursal Chapultepec,1367,En mantenimiento
+456,Sucursal Chapultepec,1368,Fuera de servicio
+457,Sucursal Constitución,1370,En mantenimiento
+457,Sucursal Constitución,1371,Fuera de servicio
+458,Sucursal Noreste,1373,En mantenimiento
+458,Sucursal Noreste,1374,Fuera de servicio
+459,Sucursal Zaragoza,1376,En mantenimiento
+459,Sucursal Zaragoza,1377,Fuera de servicio
+460,Sucursal Insurgentes,1379,En mantenimiento
+460,Sucursal Insurgentes,1380,Fuera de servicio
+461,Sucursal Polanco,1382,En mantenimiento
+461,Sucursal Polanco,1383,Fuera de servicio
+462,Sucursal Poniente,1385,En mantenimiento
+462,Sucursal Poniente,1386,Fuera de servicio
+463,Sucursal Poniente,1388,En mantenimiento
+463,Sucursal Poniente,1389,Fuera de servicio
+464,Sucursal Bellas Artes,1391,En mantenimiento
+464,Sucursal Bellas Artes,1392,Fuera de servicio
+465,Sucursal Independencia,1394,En mantenimiento
+465,Sucursal Independencia,1395,Fuera de servicio
+466,Sucursal Arboledas,1397,En mantenimiento
+466,Sucursal Arboledas,1398,Fuera de servicio
+467,Sucursal Mirador,1400,En mantenimiento
+467,Sucursal Mirador,1401,Fuera de servicio
+468,Sucursal Tecnológico,1403,En mantenimiento
+468,Sucursal Tecnológico,1404,Fuera de servicio
+469,Sucursal Perinorte,1406,En mantenimiento
+469,Sucursal Perinorte,1407,Fuera de servicio
+470,Sucursal Poniente,1409,En mantenimiento
+470,Sucursal Poniente,1410,Fuera de servicio
+471,Sucursal Reforma,1412,En mantenimiento
+471,Sucursal Reforma,1413,Fuera de servicio
+472,Sucursal Naucalpan,1415,En mantenimiento
+472,Sucursal Naucalpan,1416,Fuera de servicio
+473,Sucursal Coapa,1418,En mantenimiento
+473,Sucursal Coapa,1419,Fuera de servicio
+474,Sucursal Anáhuac,1421,En mantenimiento
+474,Sucursal Anáhuac,1422,Fuera de servicio
+475,Sucursal Polanco,1424,En mantenimiento
+475,Sucursal Polanco,1425,Fuera de servicio
+476,Sucursal Bosques,1427,En mantenimiento
+476,Sucursal Bosques,1428,Fuera de servicio
+477,Sucursal Naucalpan,1430,En mantenimiento
+477,Sucursal Naucalpan,1431,Fuera de servicio
+478,Sucursal Madero,1433,En mantenimiento
+478,Sucursal Madero,1434,Fuera de servicio
+479,Sucursal Noroeste,1436,En mantenimiento
+479,Sucursal Noroeste,1437,Fuera de servicio
+480,Sucursal Universidad,1439,En mantenimiento
+480,Sucursal Universidad,1440,Fuera de servicio
+481,Sucursal Anáhuac,1442,En mantenimiento
+481,Sucursal Anáhuac,1443,Fuera de servicio
+482,Sucursal Chapultepec,1445,En mantenimiento
+482,Sucursal Chapultepec,1446,Fuera de servicio
+483,Sucursal Aeropuerto,1448,En mantenimiento
+483,Sucursal Aeropuerto,1449,Fuera de servicio
+484,Sucursal Universidad,1451,En mantenimiento
+484,Sucursal Universidad,1452,Fuera de servicio
+485,Sucursal Madero,1454,En mantenimiento
+485,Sucursal Madero,1455,Fuera de servicio
+486,Sucursal Terminal,1457,En mantenimiento
+486,Sucursal Terminal,1458,Fuera de servicio
+487,Sucursal Revolución,1460,En mantenimiento
+487,Sucursal Revolución,1461,Fuera de servicio
+488,Sucursal Lindavista,1463,En mantenimiento
+488,Sucursal Lindavista,1464,Fuera de servicio
+489,Sucursal Toluca,1466,En mantenimiento
+489,Sucursal Toluca,1467,Fuera de servicio
+490,Sucursal Industrial,1469,En mantenimiento
+490,Sucursal Industrial,1470,Fuera de servicio
+491,Sucursal Ecatepec,1472,En mantenimiento
+491,Sucursal Ecatepec,1473,Fuera de servicio
+492,Sucursal Chapultepec,1475,En mantenimiento
+492,Sucursal Chapultepec,1476,Fuera de servicio
+493,Sucursal Coapa,1478,En mantenimiento
+493,Sucursal Coapa,1479,Fuera de servicio
+494,Sucursal Pedregal,1481,En mantenimiento
+494,Sucursal Pedregal,1482,Fuera de servicio
+495,Sucursal Ecatepec,1484,En mantenimiento
+495,Sucursal Ecatepec,1485,Fuera de servicio
+496,Sucursal Bosques,1487,En mantenimiento
+496,Sucursal Bosques,1488,Fuera de servicio
+497,Sucursal Tlalnepantla,1490,En mantenimiento
+497,Sucursal Tlalnepantla,1491,Fuera de servicio
+498,Sucursal Sureste,1493,En mantenimiento
+498,Sucursal Sureste,1494,Fuera de servicio
+499,Sucursal Arboledas,1496,En mantenimiento
+499,Sucursal Arboledas,1497,Fuera de servicio
+500,Sucursal Coyoacán,1499,En mantenimiento
+500,Sucursal Coyoacán,1500,Fuera de servicio
+501,Sucursal Jardines,1502,En mantenimiento
+501,Sucursal Jardines,1503,Fuera de servicio
+502,Sucursal Noroeste,1505,En mantenimiento
+502,Sucursal Noroeste,1506,Fuera de servicio
+503,Sucursal Matriz,1508,En mantenimiento
+503,Sucursal Matriz,1509,Fuera de servicio
+504,Sucursal Hidalgo,1511,En mantenimiento
+504,Sucursal Hidalgo,1512,Fuera de servicio
+505,Sucursal Hidalgo,1514,En mantenimiento
+505,Sucursal Hidalgo,1515,Fuera de servicio
+506,Sucursal Morelos,1517,En mantenimiento
+506,Sucursal Morelos,1518,Fuera de servicio
+507,Sucursal Bosques,1520,En mantenimiento
+507,Sucursal Bosques,1521,Fuera de servicio
+508,Sucursal Juárez,1523,En mantenimiento
+508,Sucursal Juárez,1524,Fuera de servicio
+509,Sucursal Arboledas,1526,En mantenimiento
+509,Sucursal Arboledas,1527,Fuera de servicio
+510,Sucursal Revolución,1529,En mantenimiento
+510,Sucursal Revolución,1530,Fuera de servicio
+511,Sucursal Perinorte,1532,En mantenimiento
+511,Sucursal Perinorte,1533,Fuera de servicio
+512,Sucursal Toluca,1535,En mantenimiento
+512,Sucursal Toluca,1536,Fuera de servicio
+513,Sucursal Jardines,1538,En mantenimiento
+513,Sucursal Jardines,1539,Fuera de servicio
+514,Sucursal Insurgentes,1541,En mantenimiento
+514,Sucursal Insurgentes,1542,Fuera de servicio
+515,Sucursal Sureste,1544,En mantenimiento
+515,Sucursal Sureste,1545,Fuera de servicio
+516,Sucursal Suroeste,1547,En mantenimiento
+516,Sucursal Suroeste,1548,Fuera de servicio
+517,Sucursal Anáhuac,1550,En mantenimiento
+517,Sucursal Anáhuac,1551,Fuera de servicio
+518,Sucursal Alameda,1553,En mantenimiento
+518,Sucursal Alameda,1554,Fuera de servicio
+519,Sucursal Esmeralda,1556,En mantenimiento
+519,Sucursal Esmeralda,1557,Fuera de servicio
+520,Sucursal Hidalgo,1559,En mantenimiento
+520,Sucursal Hidalgo,1560,Fuera de servicio
+521,Sucursal Santa Fe,1562,En mantenimiento
+521,Sucursal Santa Fe,1563,Fuera de servicio
+522,Sucursal Ecatepec,1565,En mantenimiento
+522,Sucursal Ecatepec,1566,Fuera de servicio
+523,Sucursal Revolución,1568,En mantenimiento
+523,Sucursal Revolución,1569,Fuera de servicio
+524,Sucursal Arboledas,1571,En mantenimiento
+524,Sucursal Arboledas,1572,Fuera de servicio
+525,Sucursal Chapultepec,1574,En mantenimiento
+525,Sucursal Chapultepec,1575,Fuera de servicio
+526,Sucursal Reforma,1577,En mantenimiento
+526,Sucursal Reforma,1578,Fuera de servicio
+527,Sucursal Pedregal,1580,En mantenimiento
+527,Sucursal Pedregal,1581,Fuera de servicio
+528,Sucursal Universidad,1583,En mantenimiento
+528,Sucursal Universidad,1584,Fuera de servicio
+529,Sucursal Alameda,1586,En mantenimiento
+529,Sucursal Alameda,1587,Fuera de servicio
+530,Sucursal Pedregal,1589,En mantenimiento
+530,Sucursal Pedregal,1590,Fuera de servicio
+531,Sucursal Universidad,1592,En mantenimiento
+531,Sucursal Universidad,1593,Fuera de servicio
+532,Sucursal Lomas,1595,En mantenimiento
+532,Sucursal Lomas,1596,Fuera de servicio
+533,Sucursal Sureste,1598,En mantenimiento
+533,Sucursal Sureste,1599,Fuera de servicio
+534,Sucursal Noroeste,1601,En mantenimiento
+534,Sucursal Noroeste,1602,Fuera de servicio
+535,Sucursal Aeropuerto,1604,En mantenimiento
+535,Sucursal Aeropuerto,1605,Fuera de servicio
+536,Sucursal Polanco,1607,En mantenimiento
+536,Sucursal Polanco,1608,Fuera de servicio
+537,Sucursal Cuautitlán,1610,En mantenimiento
+537,Sucursal Cuautitlán,1611,Fuera de servicio
+538,Sucursal Noreste,1613,En mantenimiento
+538,Sucursal Noreste,1614,Fuera de servicio
+539,Sucursal Industrial,1616,En mantenimiento
+539,Sucursal Industrial,1617,Fuera de servicio
+540,Sucursal Santa Fe,1619,En mantenimiento
+540,Sucursal Santa Fe,1620,Fuera de servicio
+541,Sucursal Constitución,1622,En mantenimiento
+541,Sucursal Constitución,1623,Fuera de servicio
+542,Sucursal Bosques,1625,En mantenimiento
+542,Sucursal Bosques,1626,Fuera de servicio
+543,Sucursal Matriz,1628,En mantenimiento
+543,Sucursal Matriz,1629,Fuera de servicio
+544,Sucursal Chapultepec,1631,En mantenimiento
+544,Sucursal Chapultepec,1632,Fuera de servicio
+545,Sucursal Reforma,1634,En mantenimiento
+545,Sucursal Reforma,1635,Fuera de servicio
+546,Sucursal Noreste,1637,En mantenimiento
+546,Sucursal Noreste,1638,Fuera de servicio
+547,Sucursal Toluca,1640,En mantenimiento
+547,Sucursal Toluca,1641,Fuera de servicio
+548,Sucursal Aeropuerto,1643,En mantenimiento
+548,Sucursal Aeropuerto,1644,Fuera de servicio
+549,Sucursal Mirador,1646,En mantenimiento
+549,Sucursal Mirador,1647,Fuera de servicio
+550,Sucursal Aeropuerto,1649,En mantenimiento
+550,Sucursal Aeropuerto,1650,Fuera de servicio
+551,Sucursal Revolución,1652,En mantenimiento
+551,Sucursal Revolución,1653,Fuera de servicio
+552,Sucursal Interlomas,1655,En mantenimiento
+552,Sucursal Interlomas,1656,Fuera de servicio
+553,Sucursal Tecnológico,1658,En mantenimiento
+553,Sucursal Tecnológico,1659,Fuera de servicio
+554,Sucursal Mirador,1661,En mantenimiento
+554,Sucursal Mirador,1662,Fuera de servicio
+555,Sucursal Suroeste,1664,En mantenimiento
+555,Sucursal Suroeste,1665,Fuera de servicio
+556,Sucursal Ecatepec,1667,En mantenimiento
+556,Sucursal Ecatepec,1668,Fuera de servicio
+557,Sucursal Metepec,1670,En mantenimiento
+557,Sucursal Metepec,1671,Fuera de servicio
+558,Sucursal Zaragoza,1673,En mantenimiento
+558,Sucursal Zaragoza,1674,Fuera de servicio
+559,Sucursal Matriz,1676,En mantenimiento
+559,Sucursal Matriz,1677,Fuera de servicio
+560,Sucursal Bosques,1679,En mantenimiento
+560,Sucursal Bosques,1680,Fuera de servicio
+561,Sucursal Cuautitlán,1682,En mantenimiento
+561,Sucursal Cuautitlán,1683,Fuera de servicio
+562,Sucursal Reforma,1685,En mantenimiento
+562,Sucursal Reforma,1686,Fuera de servicio
+563,Sucursal Independencia,1688,En mantenimiento
+563,Sucursal Independencia,1689,Fuera de servicio
+564,Sucursal Universidad,1691,En mantenimiento
+564,Sucursal Universidad,1692,Fuera de servicio
+565,Sucursal Madero,1694,En mantenimiento
+565,Sucursal Madero,1695,Fuera de servicio
+566,Sucursal Tecnológico,1697,En mantenimiento
+566,Sucursal Tecnológico,1698,Fuera de servicio
+567,Sucursal Reforma,1700,En mantenimiento
+567,Sucursal Reforma,1701,Fuera de servicio
+568,Sucursal Mirador,1703,En mantenimiento
+568,Sucursal Mirador,1704,Fuera de servicio
+569,Sucursal Noreste,1706,En mantenimiento
+569,Sucursal Noreste,1707,Fuera de servicio
+570,Sucursal Del Valle,1709,En mantenimiento
+570,Sucursal Del Valle,1710,Fuera de servicio
+571,Sucursal Constitución,1712,En mantenimiento
+571,Sucursal Constitución,1713,Fuera de servicio
+572,Sucursal Independencia,1715,En mantenimiento
+572,Sucursal Independencia,1716,Fuera de servicio
+573,Sucursal Esmeralda,1718,En mantenimiento
+573,Sucursal Esmeralda,1719,Fuera de servicio
+574,Sucursal Coyoacán,1721,En mantenimiento
+574,Sucursal Coyoacán,1722,Fuera de servicio
+575,Sucursal Industrial,1724,En mantenimiento
+575,Sucursal Industrial,1725,Fuera de servicio
+576,Sucursal Cuautitlán,1727,En mantenimiento
+576,Sucursal Cuautitlán,1728,Fuera de servicio
+577,Sucursal Sureste,1730,En mantenimiento
+577,Sucursal Sureste,1731,Fuera de servicio
+578,Sucursal Perinorte,1733,En mantenimiento
+578,Sucursal Perinorte,1734,Fuera de servicio
+579,Sucursal Lomas,1736,En mantenimiento
+579,Sucursal Lomas,1737,Fuera de servicio
+580,Sucursal Independencia,1739,En mantenimiento
+580,Sucursal Independencia,1740,Fuera de servicio
+581,Sucursal Tecnológico,1742,En mantenimiento
+581,Sucursal Tecnológico,1743,Fuera de servicio
+582,Sucursal Roma,1745,En mantenimiento
+582,Sucursal Roma,1746,Fuera de servicio
+583,Sucursal Terminal,1748,En mantenimiento
+583,Sucursal Terminal,1749,Fuera de servicio
+584,Sucursal Roma,1751,En mantenimiento
+584,Sucursal Roma,1752,Fuera de servicio
+585,Sucursal Metepec,1754,En mantenimiento
+585,Sucursal Metepec,1755,Fuera de servicio
+586,Sucursal Lindavista,1757,En mantenimiento
+586,Sucursal Lindavista,1758,Fuera de servicio
+587,Sucursal Morelos,1760,En mantenimiento
+587,Sucursal Morelos,1761,Fuera de servicio
+588,Sucursal Revolución,1763,En mantenimiento
+588,Sucursal Revolución,1764,Fuera de servicio
+589,Sucursal Tecnológico,1766,En mantenimiento
+589,Sucursal Tecnológico,1767,Fuera de servicio
+590,Sucursal Zócalo,1769,En mantenimiento
+590,Sucursal Zócalo,1770,Fuera de servicio
+591,Sucursal Perinorte,1772,En mantenimiento
+591,Sucursal Perinorte,1773,Fuera de servicio
+592,Sucursal Lomas,1775,En mantenimiento
+592,Sucursal Lomas,1776,Fuera de servicio
+593,Sucursal Hidalgo,1778,En mantenimiento
+593,Sucursal Hidalgo,1779,Fuera de servicio
+594,Sucursal Terminal,1781,En mantenimiento
+594,Sucursal Terminal,1782,Fuera de servicio
+595,Sucursal Zócalo,1784,En mantenimiento
+595,Sucursal Zócalo,1785,Fuera de servicio
+596,Sucursal Madero,1787,En mantenimiento
+596,Sucursal Madero,1788,Fuera de servicio
+597,Sucursal Jardines,1790,En mantenimiento
+597,Sucursal Jardines,1791,Fuera de servicio
+598,Sucursal Constitución,1793,En mantenimiento
+598,Sucursal Constitución,1794,Fuera de servicio
+599,Sucursal Bellas Artes,1796,En mantenimiento
+599,Sucursal Bellas Artes,1797,Fuera de servicio
+600,Sucursal Revolución,1799,En mantenimiento
+600,Sucursal Revolución,1800,Fuera de servicio
+601,Sucursal Lindavista,1802,En mantenimiento
+601,Sucursal Lindavista,1803,Fuera de servicio
+602,Sucursal Lindavista,1805,En mantenimiento
+602,Sucursal Lindavista,1806,Fuera de servicio
+603,Sucursal Esmeralda,1808,En mantenimiento
+603,Sucursal Esmeralda,1809,Fuera de servicio
+604,Sucursal Esmeralda,1811,En mantenimiento
+604,Sucursal Esmeralda,1812,Fuera de servicio
+605,Sucursal Mirador,1814,En mantenimiento
+605,Sucursal Mirador,1815,Fuera de servicio
+606,Sucursal Constitución,1817,En mantenimiento
+606,Sucursal Constitución,1818,Fuera de servicio
+607,Sucursal Poniente,1820,En mantenimiento
+607,Sucursal Poniente,1821,Fuera de servicio
+608,Sucursal Perinorte,1823,En mantenimiento
+608,Sucursal Perinorte,1824,Fuera de servicio
+609,Sucursal Hidalgo,1826,En mantenimiento
+609,Sucursal Hidalgo,1827,Fuera de servicio
+610,Sucursal Condesa,1829,En mantenimiento
+610,Sucursal Condesa,1830,Fuera de servicio
+611,Sucursal Juárez,1832,En mantenimiento
+611,Sucursal Juárez,1833,Fuera de servicio
+612,Sucursal Zócalo,1835,En mantenimiento
+612,Sucursal Zócalo,1836,Fuera de servicio
+613,Sucursal Hidalgo,1838,En mantenimiento
+613,Sucursal Hidalgo,1839,Fuera de servicio
+614,Sucursal Bosques,1841,En mantenimiento
+614,Sucursal Bosques,1842,Fuera de servicio
+615,Sucursal Revolución,1844,En mantenimiento
+615,Sucursal Revolución,1845,Fuera de servicio
+616,Sucursal Bosques,1847,En mantenimiento
+616,Sucursal Bosques,1848,Fuera de servicio
+617,Sucursal Insurgentes,1850,En mantenimiento
+617,Sucursal Insurgentes,1851,Fuera de servicio
+618,Sucursal Perinorte,1853,En mantenimiento
+618,Sucursal Perinorte,1854,Fuera de servicio
+619,Sucursal Toluca,1856,En mantenimiento
+619,Sucursal Toluca,1857,Fuera de servicio
+620,Sucursal Metepec,1859,En mantenimiento
+620,Sucursal Metepec,1860,Fuera de servicio
+621,Sucursal Condesa,1862,En mantenimiento
+621,Sucursal Condesa,1863,Fuera de servicio
+622,Sucursal Roma,1865,En mantenimiento
+622,Sucursal Roma,1866,Fuera de servicio
+623,Sucursal Constitución,1868,En mantenimiento
+623,Sucursal Constitución,1869,Fuera de servicio
+624,Sucursal Zócalo,1871,En mantenimiento
+624,Sucursal Zócalo,1872,Fuera de servicio
+625,Sucursal Interlomas,1874,En mantenimiento
+625,Sucursal Interlomas,1875,Fuera de servicio
+626,Sucursal Reforma,1877,En mantenimiento
+626,Sucursal Reforma,1878,Fuera de servicio
+627,Sucursal Morelos,1880,En mantenimiento
+627,Sucursal Morelos,1881,Fuera de servicio
+628,Sucursal Zócalo,1883,En mantenimiento
+628,Sucursal Zócalo,1884,Fuera de servicio
+629,Sucursal Perinorte,1886,En mantenimiento
+629,Sucursal Perinorte,1887,Fuera de servicio
+630,Sucursal Aeropuerto,1889,En mantenimiento
+630,Sucursal Aeropuerto,1890,Fuera de servicio
+631,Sucursal Poniente,1892,En mantenimiento
+631,Sucursal Poniente,1893,Fuera de servicio
+632,Sucursal Universidad,1895,En mantenimiento
+632,Sucursal Universidad,1896,Fuera de servicio
+633,Sucursal Noroeste,1898,En mantenimiento
+633,Sucursal Noroeste,1899,Fuera de servicio
+634,Sucursal Insurgentes,1901,En mantenimiento
+634,Sucursal Insurgentes,1902,Fuera de servicio
+635,Sucursal Esmeralda,1904,En mantenimiento
+635,Sucursal Esmeralda,1905,Fuera de servicio
+636,Sucursal Anáhuac,1907,En mantenimiento
+636,Sucursal Anáhuac,1908,Fuera de servicio
+637,Sucursal Lindavista,1910,En mantenimiento
+637,Sucursal Lindavista,1911,Fuera de servicio
+638,Sucursal Anáhuac,1913,En mantenimiento
+638,Sucursal Anáhuac,1914,Fuera de servicio
+639,Sucursal Chapultepec,1916,En mantenimiento
+639,Sucursal Chapultepec,1917,Fuera de servicio
+640,Sucursal Sureste,1919,En mantenimiento
+640,Sucursal Sureste,1920,Fuera de servicio
+641,Sucursal Esmeralda,1922,En mantenimiento
+641,Sucursal Esmeralda,1923,Fuera de servicio
+642,Sucursal Santa Fe,1925,En mantenimiento
+642,Sucursal Santa Fe,1926,Fuera de servicio
+643,Sucursal Roma,1928,En mantenimiento
+643,Sucursal Roma,1929,Fuera de servicio
+644,Sucursal Independencia,1931,En mantenimiento
+644,Sucursal Independencia,1932,Fuera de servicio
+645,Sucursal Perinorte,1934,En mantenimiento
+645,Sucursal Perinorte,1935,Fuera de servicio
+646,Sucursal Lindavista,1937,En mantenimiento
+646,Sucursal Lindavista,1938,Fuera de servicio
+647,Sucursal Coapa,1940,En mantenimiento
+647,Sucursal Coapa,1941,Fuera de servicio
+648,Sucursal Alameda,1943,En mantenimiento
+648,Sucursal Alameda,1944,Fuera de servicio
+649,Sucursal Naucalpan,1946,En mantenimiento
+649,Sucursal Naucalpan,1947,Fuera de servicio
+650,Sucursal Pedregal,1949,En mantenimiento
+650,Sucursal Pedregal,1950,Fuera de servicio
+651,Sucursal Polanco,1952,En mantenimiento
+651,Sucursal Polanco,1953,Fuera de servicio
+652,Sucursal Lomas,1955,En mantenimiento
+652,Sucursal Lomas,1956,Fuera de servicio
+653,Sucursal Independencia,1958,En mantenimiento
+653,Sucursal Independencia,1959,Fuera de servicio
+654,Sucursal Ecatepec,1961,En mantenimiento
+654,Sucursal Ecatepec,1962,Fuera de servicio
+655,Sucursal Revolución,1964,En mantenimiento
+655,Sucursal Revolución,1965,Fuera de servicio
+656,Sucursal Coapa,1967,En mantenimiento
+656,Sucursal Coapa,1968,Fuera de servicio
+657,Sucursal Suroeste,1970,En mantenimiento
+657,Sucursal Suroeste,1971,Fuera de servicio
+658,Sucursal Terminal,1973,En mantenimiento
+658,Sucursal Terminal,1974,Fuera de servicio
+659,Sucursal Zócalo,1976,En mantenimiento
+659,Sucursal Zócalo,1977,Fuera de servicio
+660,Sucursal Polanco,1979,En mantenimiento
+660,Sucursal Polanco,1980,Fuera de servicio
+661,Sucursal Polanco,1982,En mantenimiento
+661,Sucursal Polanco,1983,Fuera de servicio
+662,Sucursal Interlomas,1985,En mantenimiento
+662,Sucursal Interlomas,1986,Fuera de servicio
+663,Sucursal Condesa,1988,En mantenimiento
+663,Sucursal Condesa,1989,Fuera de servicio
+664,Sucursal Sureste,1991,En mantenimiento
+664,Sucursal Sureste,1992,Fuera de servicio
+665,Sucursal Tlalnepantla,1994,En mantenimiento
+665,Sucursal Tlalnepantla,1995,Fuera de servicio
+666,Sucursal Reforma,1997,En mantenimiento
+666,Sucursal Reforma,1998,Fuera de servicio
+667,Sucursal Santa Fe,2000,En mantenimiento
+667,Sucursal Santa Fe,2001,Fuera de servicio
+668,Sucursal Roma,2003,En mantenimiento
+668,Sucursal Roma,2004,Fuera de servicio
+669,Sucursal Zócalo,2006,En mantenimiento
+669,Sucursal Zócalo,2007,Fuera de servicio
+670,Sucursal Universidad,2009,En mantenimiento
+670,Sucursal Universidad,2010,Fuera de servicio
+671,Sucursal Universidad,2012,En mantenimiento
+671,Sucursal Universidad,2013,Fuera de servicio
+672,Sucursal Alameda,2015,En mantenimiento
+672,Sucursal Alameda,2016,Fuera de servicio
+673,Sucursal Arboledas,2018,En mantenimiento
+673,Sucursal Arboledas,2019,Fuera de servicio
+674,Sucursal Toluca,2021,En mantenimiento
+674,Sucursal Toluca,2022,Fuera de servicio
+675,Sucursal Ecatepec,2024,En mantenimiento
+675,Sucursal Ecatepec,2025,Fuera de servicio
+676,Sucursal Juárez,2027,En mantenimiento
+676,Sucursal Juárez,2028,Fuera de servicio
+677,Sucursal Independencia,2030,En mantenimiento
+677,Sucursal Independencia,2031,Fuera de servicio
+678,Sucursal Chapultepec,2033,En mantenimiento
+678,Sucursal Chapultepec,2034,Fuera de servicio
+679,Sucursal Poniente,2036,En mantenimiento
+679,Sucursal Poniente,2037,Fuera de servicio
+680,Sucursal Universidad,2039,En mantenimiento
+680,Sucursal Universidad,2040,Fuera de servicio
+681,Sucursal Satélite,2042,En mantenimiento
+681,Sucursal Satélite,2043,Fuera de servicio
+682,Sucursal Bellas Artes,2045,En mantenimiento
+682,Sucursal Bellas Artes,2046,Fuera de servicio
+683,Sucursal Tlalnepantla,2048,En mantenimiento
+683,Sucursal Tlalnepantla,2049,Fuera de servicio
+684,Sucursal Independencia,2051,En mantenimiento
+684,Sucursal Independencia,2052,Fuera de servicio
+685,Sucursal Zaragoza,2054,En mantenimiento
+685,Sucursal Zaragoza,2055,Fuera de servicio
+686,Sucursal Terminal,2057,En mantenimiento
+686,Sucursal Terminal,2058,Fuera de servicio
+687,Sucursal Zaragoza,2060,En mantenimiento
+687,Sucursal Zaragoza,2061,Fuera de servicio
+688,Sucursal Chapultepec,2063,En mantenimiento
+688,Sucursal Chapultepec,2064,Fuera de servicio
+689,Sucursal Coapa,2066,En mantenimiento
+689,Sucursal Coapa,2067,Fuera de servicio
+690,Sucursal Revolución,2069,En mantenimiento
+690,Sucursal Revolución,2070,Fuera de servicio
+691,Sucursal Toluca,2072,En mantenimiento
+691,Sucursal Toluca,2073,Fuera de servicio
+692,Sucursal Suroeste,2075,En mantenimiento
+692,Sucursal Suroeste,2076,Fuera de servicio
+693,Sucursal Industrial,2078,En mantenimiento
+693,Sucursal Industrial,2079,Fuera de servicio
+694,Sucursal Matriz,2081,En mantenimiento
+694,Sucursal Matriz,2082,Fuera de servicio
+695,Sucursal Morelos,2084,En mantenimiento
+695,Sucursal Morelos,2085,Fuera de servicio
+696,Sucursal Coyoacán,2087,En mantenimiento
+696,Sucursal Coyoacán,2088,Fuera de servicio
+697,Sucursal Bellas Artes,2090,En mantenimiento
+697,Sucursal Bellas Artes,2091,Fuera de servicio
+698,Sucursal Naucalpan,2093,En mantenimiento
+698,Sucursal Naucalpan,2094,Fuera de servicio
+699,Sucursal Insurgentes,2096,En mantenimiento
+699,Sucursal Insurgentes,2097,Fuera de servicio
+700,Sucursal Poniente,2099,En mantenimiento
+700,Sucursal Poniente,2100,Fuera de servicio
+701,Sucursal Toluca,2102,En mantenimiento
+701,Sucursal Toluca,2103,Fuera de servicio
+702,Sucursal Juárez,2105,En mantenimiento
+702,Sucursal Juárez,2106,Fuera de servicio
+703,Sucursal Matriz,2108,En mantenimiento
+703,Sucursal Matriz,2109,Fuera de servicio
+704,Sucursal Roma,2111,En mantenimiento
+704,Sucursal Roma,2112,Fuera de servicio
+705,Sucursal Polanco,2114,En mantenimiento
+705,Sucursal Polanco,2115,Fuera de servicio
+706,Sucursal Toluca,2117,En mantenimiento
+706,Sucursal Toluca,2118,Fuera de servicio
+707,Sucursal Esmeralda,2120,En mantenimiento
+707,Sucursal Esmeralda,2121,Fuera de servicio
+708,Sucursal Tlalnepantla,2123,En mantenimiento
+708,Sucursal Tlalnepantla,2124,Fuera de servicio
+709,Sucursal Pedregal,2126,En mantenimiento
+709,Sucursal Pedregal,2127,Fuera de servicio
+710,Sucursal Interlomas,2129,En mantenimiento
+710,Sucursal Interlomas,2130,Fuera de servicio
+711,Sucursal Revolución,2132,En mantenimiento
+711,Sucursal Revolución,2133,Fuera de servicio
+712,Sucursal Universidad,2135,En mantenimiento
+712,Sucursal Universidad,2136,Fuera de servicio
+713,Sucursal Noreste,2138,En mantenimiento
+713,Sucursal Noreste,2139,Fuera de servicio
+714,Sucursal Suroeste,2141,En mantenimiento
+714,Sucursal Suroeste,2142,Fuera de servicio
+715,Sucursal Satélite,2144,En mantenimiento
+715,Sucursal Satélite,2145,Fuera de servicio
+716,Sucursal Tecnológico,2147,En mantenimiento
+716,Sucursal Tecnológico,2148,Fuera de servicio
+717,Sucursal Lomas,2150,En mantenimiento
+717,Sucursal Lomas,2151,Fuera de servicio
+718,Sucursal Tecnológico,2153,En mantenimiento
+718,Sucursal Tecnológico,2154,Fuera de servicio
+719,Sucursal Poniente,2156,En mantenimiento
+719,Sucursal Poniente,2157,Fuera de servicio
+720,Sucursal Noreste,2159,En mantenimiento
+720,Sucursal Noreste,2160,Fuera de servicio
+721,Sucursal Matriz,2162,En mantenimiento
+721,Sucursal Matriz,2163,Fuera de servicio
+722,Sucursal Pedregal,2165,En mantenimiento
+722,Sucursal Pedregal,2166,Fuera de servicio
+723,Sucursal Madero,2168,En mantenimiento
+723,Sucursal Madero,2169,Fuera de servicio
+724,Sucursal Condesa,2171,En mantenimiento
+724,Sucursal Condesa,2172,Fuera de servicio
+725,Sucursal Lindavista,2174,En mantenimiento
+725,Sucursal Lindavista,2175,Fuera de servicio
+726,Sucursal Morelos,2177,En mantenimiento
+726,Sucursal Morelos,2178,Fuera de servicio
+727,Sucursal Santa Fe,2180,En mantenimiento
+727,Sucursal Santa Fe,2181,Fuera de servicio
+728,Sucursal Del Valle,2183,En mantenimiento
+728,Sucursal Del Valle,2184,Fuera de servicio
+729,Sucursal Poniente,2186,En mantenimiento
+729,Sucursal Poniente,2187,Fuera de servicio
+730,Sucursal Hidalgo,2189,En mantenimiento
+730,Sucursal Hidalgo,2190,Fuera de servicio
+731,Sucursal Coapa,2192,En mantenimiento
+731,Sucursal Coapa,2193,Fuera de servicio
+732,Sucursal Alameda,2195,En mantenimiento
+732,Sucursal Alameda,2196,Fuera de servicio
+733,Sucursal Industrial,2198,En mantenimiento
+733,Sucursal Industrial,2199,Fuera de servicio
+734,Sucursal Santa Fe,2201,En mantenimiento
+734,Sucursal Santa Fe,2202,Fuera de servicio
+735,Sucursal Morelos,2204,En mantenimiento
+735,Sucursal Morelos,2205,Fuera de servicio
+736,Sucursal Coapa,2207,En mantenimiento
+736,Sucursal Coapa,2208,Fuera de servicio
+737,Sucursal Juárez,2210,En mantenimiento
+737,Sucursal Juárez,2211,Fuera de servicio
+738,Sucursal Tecnológico,2213,En mantenimiento
+738,Sucursal Tecnológico,2214,Fuera de servicio
+739,Sucursal Juárez,2216,En mantenimiento
+739,Sucursal Juárez,2217,Fuera de servicio
+740,Sucursal Universidad,2219,En mantenimiento
+740,Sucursal Universidad,2220,Fuera de servicio
+741,Sucursal Coapa,2222,En mantenimiento
+741,Sucursal Coapa,2223,Fuera de servicio
+742,Sucursal Jardines,2225,En mantenimiento
+742,Sucursal Jardines,2226,Fuera de servicio
+743,Sucursal Lomas,2228,En mantenimiento
+743,Sucursal Lomas,2229,Fuera de servicio
+744,Sucursal Esmeralda,2231,En mantenimiento
+744,Sucursal Esmeralda,2232,Fuera de servicio
+745,Sucursal Roma,2234,En mantenimiento
+745,Sucursal Roma,2235,Fuera de servicio
+746,Sucursal Bellas Artes,2237,En mantenimiento
+746,Sucursal Bellas Artes,2238,Fuera de servicio
+747,Sucursal Reforma,2240,En mantenimiento
+747,Sucursal Reforma,2241,Fuera de servicio
+748,Sucursal Universidad,2243,En mantenimiento
+748,Sucursal Universidad,2244,Fuera de servicio
+749,Sucursal Toluca,2246,En mantenimiento
+749,Sucursal Toluca,2247,Fuera de servicio
+750,Sucursal Industrial,2249,En mantenimiento
+750,Sucursal Industrial,2250,Fuera de servicio
+751,Sucursal Poniente,2252,En mantenimiento
+751,Sucursal Poniente,2253,Fuera de servicio
+752,Sucursal Terminal,2255,En mantenimiento
+752,Sucursal Terminal,2256,Fuera de servicio
+753,Sucursal Perinorte,2258,En mantenimiento
+753,Sucursal Perinorte,2259,Fuera de servicio
+754,Sucursal Interlomas,2261,En mantenimiento
+754,Sucursal Interlomas,2262,Fuera de servicio
+755,Sucursal Arboledas,2264,En mantenimiento
+755,Sucursal Arboledas,2265,Fuera de servicio
+756,Sucursal Lomas,2267,En mantenimiento
+756,Sucursal Lomas,2268,Fuera de servicio
+757,Sucursal Morelos,2270,En mantenimiento
+757,Sucursal Morelos,2271,Fuera de servicio
+758,Sucursal Insurgentes,2273,En mantenimiento
+758,Sucursal Insurgentes,2274,Fuera de servicio
+759,Sucursal Constitución,2276,En mantenimiento
+759,Sucursal Constitución,2277,Fuera de servicio
+760,Sucursal Noroeste,2279,En mantenimiento
+760,Sucursal Noroeste,2280,Fuera de servicio
+761,Sucursal Terminal,2282,En mantenimiento
+761,Sucursal Terminal,2283,Fuera de servicio
+762,Sucursal Condesa,2285,En mantenimiento
+762,Sucursal Condesa,2286,Fuera de servicio
+763,Sucursal Reforma,2288,En mantenimiento
+763,Sucursal Reforma,2289,Fuera de servicio
+764,Sucursal Toluca,2291,En mantenimiento
+764,Sucursal Toluca,2292,Fuera de servicio
+765,Sucursal Polanco,2294,En mantenimiento
+765,Sucursal Polanco,2295,Fuera de servicio
+766,Sucursal Terminal,2297,En mantenimiento
+766,Sucursal Terminal,2298,Fuera de servicio
+767,Sucursal Noroeste,2300,En mantenimiento
+767,Sucursal Noroeste,2301,Fuera de servicio
+768,Sucursal Condesa,2303,En mantenimiento
+768,Sucursal Condesa,2304,Fuera de servicio
+769,Sucursal Alameda,2306,En mantenimiento
+769,Sucursal Alameda,2307,Fuera de servicio
+770,Sucursal Perinorte,2309,En mantenimiento
+770,Sucursal Perinorte,2310,Fuera de servicio
+771,Sucursal Zaragoza,2312,En mantenimiento
+771,Sucursal Zaragoza,2313,Fuera de servicio
+772,Sucursal Condesa,2315,En mantenimiento
+772,Sucursal Condesa,2316,Fuera de servicio
+773,Sucursal Suroeste,2318,En mantenimiento
+773,Sucursal Suroeste,2319,Fuera de servicio
+774,Sucursal Zaragoza,2321,En mantenimiento
+774,Sucursal Zaragoza,2322,Fuera de servicio
+775,Sucursal Matriz,2324,En mantenimiento
+775,Sucursal Matriz,2325,Fuera de servicio
+776,Sucursal Alameda,2327,En mantenimiento
+776,Sucursal Alameda,2328,Fuera de servicio
+777,Sucursal Industrial,2330,En mantenimiento
+777,Sucursal Industrial,2331,Fuera de servicio
+778,Sucursal Universidad,2333,En mantenimiento
+778,Sucursal Universidad,2334,Fuera de servicio
+779,Sucursal Roma,2336,En mantenimiento
+779,Sucursal Roma,2337,Fuera de servicio
+780,Sucursal Independencia,2339,En mantenimiento
+780,Sucursal Independencia,2340,Fuera de servicio
+781,Sucursal Lomas,2342,En mantenimiento
+781,Sucursal Lomas,2343,Fuera de servicio
+782,Sucursal Hidalgo,2345,En mantenimiento
+782,Sucursal Hidalgo,2346,Fuera de servicio
+783,Sucursal Santa Fe,2348,En mantenimiento
+783,Sucursal Santa Fe,2349,Fuera de servicio
+784,Sucursal Cuautitlán,2351,En mantenimiento
+784,Sucursal Cuautitlán,2352,Fuera de servicio
+785,Sucursal Industrial,2354,En mantenimiento
+785,Sucursal Industrial,2355,Fuera de servicio
+786,Sucursal Poniente,2357,En mantenimiento
+786,Sucursal Poniente,2358,Fuera de servicio
+787,Sucursal Aeropuerto,2360,En mantenimiento
+787,Sucursal Aeropuerto,2361,Fuera de servicio
+788,Sucursal Industrial,2363,En mantenimiento
+788,Sucursal Industrial,2364,Fuera de servicio
+789,Sucursal Industrial,2366,En mantenimiento
+789,Sucursal Industrial,2367,Fuera de servicio
+790,Sucursal Terminal,2369,En mantenimiento
+790,Sucursal Terminal,2370,Fuera de servicio
+791,Sucursal Chapultepec,2372,En mantenimiento
+791,Sucursal Chapultepec,2373,Fuera de servicio
+792,Sucursal Hidalgo,2375,En mantenimiento
+792,Sucursal Hidalgo,2376,Fuera de servicio
+793,Sucursal Satélite,2378,En mantenimiento
+793,Sucursal Satélite,2379,Fuera de servicio
+794,Sucursal Jardines,2381,En mantenimiento
+794,Sucursal Jardines,2382,Fuera de servicio
+795,Sucursal Metepec,2384,En mantenimiento
+795,Sucursal Metepec,2385,Fuera de servicio
+796,Sucursal Pedregal,2387,En mantenimiento
+796,Sucursal Pedregal,2388,Fuera de servicio
+797,Sucursal Esmeralda,2390,En mantenimiento
+797,Sucursal Esmeralda,2391,Fuera de servicio
+798,Sucursal Madero,2393,En mantenimiento
+798,Sucursal Madero,2394,Fuera de servicio
+799,Sucursal Bosques,2396,En mantenimiento
+799,Sucursal Bosques,2397,Fuera de servicio
+800,Sucursal Madero,2399,En mantenimiento
+800,Sucursal Madero,2400,Fuera de servicio
+801,Sucursal Insurgentes,2402,En mantenimiento
+801,Sucursal Insurgentes,2403,Fuera de servicio
+802,Sucursal Independencia,2405,En mantenimiento
+802,Sucursal Independencia,2406,Fuera de servicio
+803,Sucursal Mirador,2408,En mantenimiento
+803,Sucursal Mirador,2409,Fuera de servicio
+804,Sucursal Insurgentes,2411,En mantenimiento
+804,Sucursal Insurgentes,2412,Fuera de servicio
+805,Sucursal Noroeste,2414,En mantenimiento
+805,Sucursal Noroeste,2415,Fuera de servicio
+806,Sucursal Bosques,2417,En mantenimiento
+806,Sucursal Bosques,2418,Fuera de servicio
+807,Sucursal Universidad,2420,En mantenimiento
+807,Sucursal Universidad,2421,Fuera de servicio
+808,Sucursal Ecatepec,2423,En mantenimiento
+808,Sucursal Ecatepec,2424,Fuera de servicio
+809,Sucursal Tlalnepantla,2426,En mantenimiento
+809,Sucursal Tlalnepantla,2427,Fuera de servicio
+810,Sucursal Polanco,2429,En mantenimiento
+810,Sucursal Polanco,2430,Fuera de servicio
+811,Sucursal Mirador,2432,En mantenimiento
+811,Sucursal Mirador,2433,Fuera de servicio
+812,Sucursal Industrial,2435,En mantenimiento
+812,Sucursal Industrial,2436,Fuera de servicio
+813,Sucursal Hidalgo,2438,En mantenimiento
+813,Sucursal Hidalgo,2439,Fuera de servicio
+814,Sucursal Coapa,2441,En mantenimiento
+814,Sucursal Coapa,2442,Fuera de servicio
+815,Sucursal Coapa,2444,En mantenimiento
+815,Sucursal Coapa,2445,Fuera de servicio
+816,Sucursal Satélite,2447,En mantenimiento
+816,Sucursal Satélite,2448,Fuera de servicio
+817,Sucursal Revolución,2450,En mantenimiento
+817,Sucursal Revolución,2451,Fuera de servicio
+818,Sucursal Noroeste,2453,En mantenimiento
+818,Sucursal Noroeste,2454,Fuera de servicio
+819,Sucursal Jardines,2456,En mantenimiento
+819,Sucursal Jardines,2457,Fuera de servicio
+820,Sucursal Naucalpan,2459,En mantenimiento
+820,Sucursal Naucalpan,2460,Fuera de servicio
+821,Sucursal Coapa,2462,En mantenimiento
+821,Sucursal Coapa,2463,Fuera de servicio
+822,Sucursal Tecnológico,2465,En mantenimiento
+822,Sucursal Tecnológico,2466,Fuera de servicio
+823,Sucursal Coyoacán,2468,En mantenimiento
+823,Sucursal Coyoacán,2469,Fuera de servicio
+824,Sucursal Universidad,2471,En mantenimiento
+824,Sucursal Universidad,2472,Fuera de servicio
+825,Sucursal Coyoacán,2474,En mantenimiento
+825,Sucursal Coyoacán,2475,Fuera de servicio
+826,Sucursal Jardines,2477,En mantenimiento
+826,Sucursal Jardines,2478,Fuera de servicio
+827,Sucursal Zócalo,2480,En mantenimiento
+827,Sucursal Zócalo,2481,Fuera de servicio
+828,Sucursal Coyoacán,2483,En mantenimiento
+828,Sucursal Coyoacán,2484,Fuera de servicio
+829,Sucursal Metepec,2486,En mantenimiento
+829,Sucursal Metepec,2487,Fuera de servicio
+830,Sucursal Anáhuac,2489,En mantenimiento
+830,Sucursal Anáhuac,2490,Fuera de servicio
+831,Sucursal Roma,2492,En mantenimiento
+831,Sucursal Roma,2493,Fuera de servicio
+832,Sucursal Naucalpan,2495,En mantenimiento
+832,Sucursal Naucalpan,2496,Fuera de servicio
+833,Sucursal Matriz,2498,En mantenimiento
+833,Sucursal Matriz,2499,Fuera de servicio
+834,Sucursal Del Valle,2501,En mantenimiento
+834,Sucursal Del Valle,2502,Fuera de servicio
+835,Sucursal Tecnológico,2504,En mantenimiento
+835,Sucursal Tecnológico,2505,Fuera de servicio
+836,Sucursal Roma,2507,En mantenimiento
+836,Sucursal Roma,2508,Fuera de servicio
+837,Sucursal Hidalgo,2510,En mantenimiento
+837,Sucursal Hidalgo,2511,Fuera de servicio
+838,Sucursal Morelos,2513,En mantenimiento
+838,Sucursal Morelos,2514,Fuera de servicio
+839,Sucursal Chapultepec,2516,En mantenimiento
+839,Sucursal Chapultepec,2517,Fuera de servicio
+840,Sucursal Chapultepec,2519,En mantenimiento
+840,Sucursal Chapultepec,2520,Fuera de servicio
+841,Sucursal Constitución,2522,En mantenimiento
+841,Sucursal Constitución,2523,Fuera de servicio
+842,Sucursal Morelos,2525,En mantenimiento
+842,Sucursal Morelos,2526,Fuera de servicio
+843,Sucursal Independencia,2528,En mantenimiento
+843,Sucursal Independencia,2529,Fuera de servicio
+844,Sucursal Tecnológico,2531,En mantenimiento
+844,Sucursal Tecnológico,2532,Fuera de servicio
+845,Sucursal Del Valle,2534,En mantenimiento
+845,Sucursal Del Valle,2535,Fuera de servicio
+846,Sucursal Reforma,2537,En mantenimiento
+846,Sucursal Reforma,2538,Fuera de servicio
+847,Sucursal Bosques,2540,En mantenimiento
+847,Sucursal Bosques,2541,Fuera de servicio
+848,Sucursal Coyoacán,2543,En mantenimiento
+848,Sucursal Coyoacán,2544,Fuera de servicio
+849,Sucursal Ecatepec,2546,En mantenimiento
+849,Sucursal Ecatepec,2547,Fuera de servicio
+850,Sucursal Lindavista,2549,En mantenimiento
+850,Sucursal Lindavista,2550,Fuera de servicio
+851,Sucursal Universidad,2552,En mantenimiento
+851,Sucursal Universidad,2553,Fuera de servicio
+852,Sucursal Bosques,2555,En mantenimiento
+852,Sucursal Bosques,2556,Fuera de servicio
+853,Sucursal Independencia,2558,En mantenimiento
+853,Sucursal Independencia,2559,Fuera de servicio
+854,Sucursal Tlalnepantla,2561,En mantenimiento
+854,Sucursal Tlalnepantla,2562,Fuera de servicio
+855,Sucursal Morelos,2564,En mantenimiento
+855,Sucursal Morelos,2565,Fuera de servicio
+856,Sucursal Pedregal,2567,En mantenimiento
+856,Sucursal Pedregal,2568,Fuera de servicio
+857,Sucursal Tecnológico,2570,En mantenimiento
+857,Sucursal Tecnológico,2571,Fuera de servicio
+858,Sucursal Suroeste,2573,En mantenimiento
+858,Sucursal Suroeste,2574,Fuera de servicio
+859,Sucursal Mirador,2576,En mantenimiento
+859,Sucursal Mirador,2577,Fuera de servicio
+860,Sucursal Jardines,2579,En mantenimiento
+860,Sucursal Jardines,2580,Fuera de servicio
+861,Sucursal Chapultepec,2582,En mantenimiento
+861,Sucursal Chapultepec,2583,Fuera de servicio
+862,Sucursal Pedregal,2585,En mantenimiento
+862,Sucursal Pedregal,2586,Fuera de servicio
+863,Sucursal Bellas Artes,2588,En mantenimiento
+863,Sucursal Bellas Artes,2589,Fuera de servicio
+864,Sucursal Tecnológico,2591,En mantenimiento
+864,Sucursal Tecnológico,2592,Fuera de servicio
+865,Sucursal Satélite,2594,En mantenimiento
+865,Sucursal Satélite,2595,Fuera de servicio
+866,Sucursal Sureste,2597,En mantenimiento
+866,Sucursal Sureste,2598,Fuera de servicio
+867,Sucursal Zócalo,2600,En mantenimiento
+867,Sucursal Zócalo,2601,Fuera de servicio
+868,Sucursal Noreste,2603,En mantenimiento
+868,Sucursal Noreste,2604,Fuera de servicio
+869,Sucursal Reforma,2606,En mantenimiento
+869,Sucursal Reforma,2607,Fuera de servicio
+870,Sucursal Noroeste,2609,En mantenimiento
+870,Sucursal Noroeste,2610,Fuera de servicio
+871,Sucursal Bosques,2612,En mantenimiento
+871,Sucursal Bosques,2613,Fuera de servicio
+872,Sucursal Del Valle,2615,En mantenimiento
+872,Sucursal Del Valle,2616,Fuera de servicio
+873,Sucursal Polanco,2618,En mantenimiento
+873,Sucursal Polanco,2619,Fuera de servicio
+874,Sucursal Tecnológico,2621,En mantenimiento
+874,Sucursal Tecnológico,2622,Fuera de servicio
+875,Sucursal Arboledas,2624,En mantenimiento
+875,Sucursal Arboledas,2625,Fuera de servicio
+876,Sucursal Insurgentes,2627,En mantenimiento
+876,Sucursal Insurgentes,2628,Fuera de servicio
+877,Sucursal Cuautitlán,2630,En mantenimiento
+877,Sucursal Cuautitlán,2631,Fuera de servicio
+878,Sucursal Ecatepec,2633,En mantenimiento
+878,Sucursal Ecatepec,2634,Fuera de servicio
+879,Sucursal Juárez,2636,En mantenimiento
+879,Sucursal Juárez,2637,Fuera de servicio
+880,Sucursal Naucalpan,2639,En mantenimiento
+880,Sucursal Naucalpan,2640,Fuera de servicio
+881,Sucursal Juárez,2642,En mantenimiento
+881,Sucursal Juárez,2643,Fuera de servicio
+882,Sucursal Zaragoza,2645,En mantenimiento
+882,Sucursal Zaragoza,2646,Fuera de servicio
+883,Sucursal Revolución,2648,En mantenimiento
+883,Sucursal Revolución,2649,Fuera de servicio
+884,Sucursal Lomas,2651,En mantenimiento
+884,Sucursal Lomas,2652,Fuera de servicio
+885,Sucursal Bellas Artes,2654,En mantenimiento
+885,Sucursal Bellas Artes,2655,Fuera de servicio
+886,Sucursal Terminal,2657,En mantenimiento
+886,Sucursal Terminal,2658,Fuera de servicio
+887,Sucursal Zaragoza,2660,En mantenimiento
+887,Sucursal Zaragoza,2661,Fuera de servicio
+888,Sucursal Condesa,2663,En mantenimiento
+888,Sucursal Condesa,2664,Fuera de servicio
+889,Sucursal Zócalo,2666,En mantenimiento
+889,Sucursal Zócalo,2667,Fuera de servicio
+890,Sucursal Del Valle,2669,En mantenimiento
+890,Sucursal Del Valle,2670,Fuera de servicio
+891,Sucursal Hidalgo,2672,En mantenimiento
+891,Sucursal Hidalgo,2673,Fuera de servicio
+892,Sucursal Mirador,2675,En mantenimiento
+892,Sucursal Mirador,2676,Fuera de servicio
+893,Sucursal Madero,2678,En mantenimiento
+893,Sucursal Madero,2679,Fuera de servicio
+894,Sucursal Morelos,2681,En mantenimiento
+894,Sucursal Morelos,2682,Fuera de servicio
+895,Sucursal Terminal,2684,En mantenimiento
+895,Sucursal Terminal,2685,Fuera de servicio
+896,Sucursal Condesa,2687,En mantenimiento
+896,Sucursal Condesa,2688,Fuera de servicio
+897,Sucursal Coapa,2690,En mantenimiento
+897,Sucursal Coapa,2691,Fuera de servicio
+898,Sucursal Noreste,2693,En mantenimiento
+898,Sucursal Noreste,2694,Fuera de servicio
+899,Sucursal Tlalnepantla,2696,En mantenimiento
+899,Sucursal Tlalnepantla,2697,Fuera de servicio
+900,Sucursal Mirador,2699,En mantenimiento
+900,Sucursal Mirador,2700,Fuera de servicio
+901,Sucursal Bellas Artes,2702,En mantenimiento
+901,Sucursal Bellas Artes,2703,Fuera de servicio
+902,Sucursal Pedregal,2705,En mantenimiento
+902,Sucursal Pedregal,2706,Fuera de servicio
+903,Sucursal Bellas Artes,2708,En mantenimiento
+903,Sucursal Bellas Artes,2709,Fuera de servicio
+904,Sucursal Santa Fe,2711,En mantenimiento
+904,Sucursal Santa Fe,2712,Fuera de servicio
+905,Sucursal Coyoacán,2714,En mantenimiento
+905,Sucursal Coyoacán,2715,Fuera de servicio
+906,Sucursal Aeropuerto,2717,En mantenimiento
+906,Sucursal Aeropuerto,2718,Fuera de servicio
+907,Sucursal Poniente,2720,En mantenimiento
+907,Sucursal Poniente,2721,Fuera de servicio
+908,Sucursal Zaragoza,2723,En mantenimiento
+908,Sucursal Zaragoza,2724,Fuera de servicio
+909,Sucursal Esmeralda,2726,En mantenimiento
+909,Sucursal Esmeralda,2727,Fuera de servicio
+910,Sucursal Perinorte,2729,En mantenimiento
+910,Sucursal Perinorte,2730,Fuera de servicio
+911,Sucursal Jardines,2732,En mantenimiento
+911,Sucursal Jardines,2733,Fuera de servicio
+912,Sucursal Hidalgo,2735,En mantenimiento
+912,Sucursal Hidalgo,2736,Fuera de servicio
+913,Sucursal Anáhuac,2738,En mantenimiento
+913,Sucursal Anáhuac,2739,Fuera de servicio
+914,Sucursal Lindavista,2741,En mantenimiento
+914,Sucursal Lindavista,2742,Fuera de servicio
+915,Sucursal Interlomas,2744,En mantenimiento
+915,Sucursal Interlomas,2745,Fuera de servicio
+916,Sucursal Suroeste,2747,En mantenimiento
+916,Sucursal Suroeste,2748,Fuera de servicio
+917,Sucursal Condesa,2750,En mantenimiento
+917,Sucursal Condesa,2751,Fuera de servicio
+918,Sucursal Anáhuac,2753,En mantenimiento
+918,Sucursal Anáhuac,2754,Fuera de servicio
+919,Sucursal Alameda,2756,En mantenimiento
+919,Sucursal Alameda,2757,Fuera de servicio
+920,Sucursal Metepec,2759,En mantenimiento
+920,Sucursal Metepec,2760,Fuera de servicio
+921,Sucursal Del Valle,2762,En mantenimiento
+921,Sucursal Del Valle,2763,Fuera de servicio
+922,Sucursal Tecnológico,2765,En mantenimiento
+922,Sucursal Tecnológico,2766,Fuera de servicio
+923,Sucursal Metepec,2768,En mantenimiento
+923,Sucursal Metepec,2769,Fuera de servicio
+924,Sucursal Metepec,2771,En mantenimiento
+924,Sucursal Metepec,2772,Fuera de servicio
+925,Sucursal Independencia,2774,En mantenimiento
+925,Sucursal Independencia,2775,Fuera de servicio
+926,Sucursal Noroeste,2777,En mantenimiento
+926,Sucursal Noroeste,2778,Fuera de servicio
+927,Sucursal Industrial,2780,En mantenimiento
+927,Sucursal Industrial,2781,Fuera de servicio
+928,Sucursal Reforma,2783,En mantenimiento
+928,Sucursal Reforma,2784,Fuera de servicio
+929,Sucursal Zócalo,2786,En mantenimiento
+929,Sucursal Zócalo,2787,Fuera de servicio
+930,Sucursal Matriz,2789,En mantenimiento
+930,Sucursal Matriz,2790,Fuera de servicio
+931,Sucursal Noreste,2792,En mantenimiento
+931,Sucursal Noreste,2793,Fuera de servicio
+932,Sucursal Suroeste,2795,En mantenimiento
+932,Sucursal Suroeste,2796,Fuera de servicio
+933,Sucursal Condesa,2798,En mantenimiento
+933,Sucursal Condesa,2799,Fuera de servicio
+934,Sucursal Ecatepec,2801,En mantenimiento
+934,Sucursal Ecatepec,2802,Fuera de servicio
+935,Sucursal Metepec,2804,En mantenimiento
+935,Sucursal Metepec,2805,Fuera de servicio
+936,Sucursal Coyoacán,2807,En mantenimiento
+936,Sucursal Coyoacán,2808,Fuera de servicio
+937,Sucursal Poniente,2810,En mantenimiento
+937,Sucursal Poniente,2811,Fuera de servicio
+938,Sucursal Cuautitlán,2813,En mantenimiento
+938,Sucursal Cuautitlán,2814,Fuera de servicio
+939,Sucursal Suroeste,2816,En mantenimiento
+939,Sucursal Suroeste,2817,Fuera de servicio
+940,Sucursal Satélite,2819,En mantenimiento
+940,Sucursal Satélite,2820,Fuera de servicio
+941,Sucursal Zaragoza,2822,En mantenimiento
+941,Sucursal Zaragoza,2823,Fuera de servicio
+942,Sucursal Zócalo,2825,En mantenimiento
+942,Sucursal Zócalo,2826,Fuera de servicio
+943,Sucursal Pedregal,2828,En mantenimiento
+943,Sucursal Pedregal,2829,Fuera de servicio
+944,Sucursal Metepec,2831,En mantenimiento
+944,Sucursal Metepec,2832,Fuera de servicio
+945,Sucursal Ecatepec,2834,En mantenimiento
+945,Sucursal Ecatepec,2835,Fuera de servicio
+946,Sucursal Bellas Artes,2837,En mantenimiento
+946,Sucursal Bellas Artes,2838,Fuera de servicio
+947,Sucursal Hidalgo,2840,En mantenimiento
+947,Sucursal Hidalgo,2841,Fuera de servicio
+948,Sucursal Coyoacán,2843,En mantenimiento
+948,Sucursal Coyoacán,2844,Fuera de servicio
+949,Sucursal Sureste,2846,En mantenimiento
+949,Sucursal Sureste,2847,Fuera de servicio
+950,Sucursal Morelos,2849,En mantenimiento
+950,Sucursal Morelos,2850,Fuera de servicio
+951,Sucursal Esmeralda,2852,En mantenimiento
+951,Sucursal Esmeralda,2853,Fuera de servicio
+952,Sucursal Lindavista,2855,En mantenimiento
+952,Sucursal Lindavista,2856,Fuera de servicio
+953,Sucursal Del Valle,2858,En mantenimiento
+953,Sucursal Del Valle,2859,Fuera de servicio
+954,Sucursal Jardines,2861,En mantenimiento
+954,Sucursal Jardines,2862,Fuera de servicio
+955,Sucursal Industrial,2864,En mantenimiento
+955,Sucursal Industrial,2865,Fuera de servicio
+956,Sucursal Independencia,2867,En mantenimiento
+956,Sucursal Independencia,2868,Fuera de servicio
+957,Sucursal Noroeste,2870,En mantenimiento
+957,Sucursal Noroeste,2871,Fuera de servicio
+958,Sucursal Noreste,2873,En mantenimiento
+958,Sucursal Noreste,2874,Fuera de servicio
+959,Sucursal Toluca,2876,En mantenimiento
+959,Sucursal Toluca,2877,Fuera de servicio
+960,Sucursal Universidad,2879,En mantenimiento
+960,Sucursal Universidad,2880,Fuera de servicio
+961,Sucursal Industrial,2882,En mantenimiento
+961,Sucursal Industrial,2883,Fuera de servicio
+962,Sucursal Lomas,2885,En mantenimiento
+962,Sucursal Lomas,2886,Fuera de servicio
+963,Sucursal Polanco,2888,En mantenimiento
+963,Sucursal Polanco,2889,Fuera de servicio
+964,Sucursal Condesa,2891,En mantenimiento
+964,Sucursal Condesa,2892,Fuera de servicio
+965,Sucursal Terminal,2894,En mantenimiento
+965,Sucursal Terminal,2895,Fuera de servicio
+966,Sucursal Hidalgo,2897,En mantenimiento
+966,Sucursal Hidalgo,2898,Fuera de servicio
+967,Sucursal Alameda,2900,En mantenimiento
+967,Sucursal Alameda,2901,Fuera de servicio
+968,Sucursal Hidalgo,2903,En mantenimiento
+968,Sucursal Hidalgo,2904,Fuera de servicio
+969,Sucursal Coapa,2906,En mantenimiento
+969,Sucursal Coapa,2907,Fuera de servicio
+970,Sucursal Ecatepec,2909,En mantenimiento
+970,Sucursal Ecatepec,2910,Fuera de servicio
+971,Sucursal Industrial,2912,En mantenimiento
+971,Sucursal Industrial,2913,Fuera de servicio
+972,Sucursal Sureste,2915,En mantenimiento
+972,Sucursal Sureste,2916,Fuera de servicio
+973,Sucursal Insurgentes,2918,En mantenimiento
+973,Sucursal Insurgentes,2919,Fuera de servicio
+974,Sucursal Roma,2921,En mantenimiento
+974,Sucursal Roma,2922,Fuera de servicio
+975,Sucursal Pedregal,2924,En mantenimiento
+975,Sucursal Pedregal,2925,Fuera de servicio
+976,Sucursal Reforma,2927,En mantenimiento
+976,Sucursal Reforma,2928,Fuera de servicio
+977,Sucursal Cuautitlán,2930,En mantenimiento
+977,Sucursal Cuautitlán,2931,Fuera de servicio
+978,Sucursal Alameda,2933,En mantenimiento
+978,Sucursal Alameda,2934,Fuera de servicio
+979,Sucursal Del Valle,2936,En mantenimiento
+979,Sucursal Del Valle,2937,Fuera de servicio
+980,Sucursal Zócalo,2939,En mantenimiento
+980,Sucursal Zócalo,2940,Fuera de servicio
+981,Sucursal Cuautitlán,2942,En mantenimiento
+981,Sucursal Cuautitlán,2943,Fuera de servicio
+982,Sucursal Noreste,2945,En mantenimiento
+982,Sucursal Noreste,2946,Fuera de servicio
+983,Sucursal Santa Fe,2948,En mantenimiento
+983,Sucursal Santa Fe,2949,Fuera de servicio
+984,Sucursal Satélite,2951,En mantenimiento
+984,Sucursal Satélite,2952,Fuera de servicio
+985,Sucursal Madero,2954,En mantenimiento
+985,Sucursal Madero,2955,Fuera de servicio
+986,Sucursal Satélite,2957,En mantenimiento
+986,Sucursal Satélite,2958,Fuera de servicio
+987,Sucursal Hidalgo,2960,En mantenimiento
+987,Sucursal Hidalgo,2961,Fuera de servicio
+988,Sucursal Universidad,2963,En mantenimiento
+988,Sucursal Universidad,2964,Fuera de servicio
+989,Sucursal Universidad,2966,En mantenimiento
+989,Sucursal Universidad,2967,Fuera de servicio
+990,Sucursal Coyoacán,2969,En mantenimiento
+990,Sucursal Coyoacán,2970,Fuera de servicio
+991,Sucursal Sureste,2972,En mantenimiento
+991,Sucursal Sureste,2973,Fuera de servicio
+992,Sucursal Coapa,2975,En mantenimiento
+992,Sucursal Coapa,2976,Fuera de servicio
+993,Sucursal Industrial,2978,En mantenimiento
+993,Sucursal Industrial,2979,Fuera de servicio
+994,Sucursal Revolución,2981,En mantenimiento
+994,Sucursal Revolución,2982,Fuera de servicio
+995,Sucursal Lomas,2984,En mantenimiento
+995,Sucursal Lomas,2985,Fuera de servicio
+996,Sucursal Arboledas,2987,En mantenimiento
+996,Sucursal Arboledas,2988,Fuera de servicio
+997,Sucursal Reforma,2990,En mantenimiento
+997,Sucursal Reforma,2991,Fuera de servicio
+998,Sucursal Lindavista,2993,En mantenimiento
+998,Sucursal Lindavista,2994,Fuera de servicio
+999,Sucursal Roma,2996,En mantenimiento
+999,Sucursal Roma,2997,Fuera de servicio
+1000,Sucursal Matriz,2999,En mantenimiento
+1000,Sucursal Matriz,3000,Fuera de servicio
