@@ -8256,7 +8256,7 @@ SELECT "idCliente", "numeroTarjeta", "idSucursal",
 FROM visitas;
 
 -- ==========================================
--- 24. Inserts de RECARGA
+-- 24. Inserts de Canje
 -- ==========================================
 WITH maximo AS (
     SELECT COALESCE(MAX("idCanje"), 0) AS ultimo
@@ -8399,7 +8399,7 @@ CROSS JOIN maximo
 ORDER BY d."idCliente", d.n;
 
 -- ==========================================
--- 24. Inserts de RECARGA
+-- 25. Inserts de RECARGA
 -- ==========================================
 WITH maximo AS (
     SELECT COALESCE(MAX("idRecarga"), 0) AS ultimo
@@ -8682,74 +8682,7 @@ WITH maximo AS (
     SELECT COALESCE(MAX("idPartida"), 0) AS ultimo
     FROM "Partida"
 ),
-nuevas AS MATERIALIZED (
-    SELECT
-        t."idCliente",
-        t."numeroTarjeta",
-        m."idMaquina",
-        maximo.ultimo + g.n AS "idPartida",
-
-        GREATEST(DATE '2000-01-01', t."fechaCompra")
-        + FLOOR(
-            RANDOM() * (
-                DATE '2026-11-30'
-                - GREATEST(DATE '2000-01-01', t."fechaCompra")
-                + 1
-            )
-        )::integer AS "fecha",
-
-        (
-            TIMETZ '07:00:00-06'
-            + FLOOR(RANDOM() * 57600)::integer * INTERVAL '1 second'
-        ) AS "hora",
-
-        CASE
-            WHEN m."idTipo" IN (803, 804) THEN
-                FLOOR(RANDOM() * 101)::integer
-            ELSE
-                FLOOR(RANDOM() * 100000)::integer + 1
-        END AS "puntajeObtenido",
-
-        m."idJuego",
-        m."idTipo"
-
-    FROM generate_series(1, 1000) AS g(n)
-    CROSS JOIN maximo
-    CROSS JOIN LATERAL (
-        SELECT
-            t."idCliente",
-            t."numeroTarjeta",
-            t."fechaCompra"
-        FROM "Tarjeta" AS t
-        WHERE t."fechaCompra" <= DATE '2026-11-30'
-        ORDER BY RANDOM() +
-            ((g.n * t."numeroTarjeta") % 1000)::double precision / 1000000
-        LIMIT 1
-    ) AS t
-    CROSS JOIN LATERAL (
-        SELECT
-            ma."idMaquina",
-            j."idJuego",
-            j."idTipo"
-        FROM "Máquina" AS ma
-        JOIN "Juego" AS j
-            ON j."idJuego" = ma."idJuego"
-        WHERE ma."estado" = 'Activa'
-        ORDER BY RANDOM() +
-            ((g.n * ma."idMaquina") % 1000)::double precision / 1000000
-        LIMIT 1
-    ) AS m
-),
-ranking AS MATERIALIZED (
-    SELECT
-        n.*,
-        RANK() OVER (
-            PARTITION BY n."idJuego"
-            ORDER BY n."puntajeObtenido" DESC
-        ) AS lugar
-    FROM nuevas AS n
-),
-vip AS (
+vip AS MATERIALIZED (
     SELECT
         "idCliente",
         "numeroTarjeta",
@@ -8763,6 +8696,136 @@ vip AS (
         "numeroTarjeta",
         DATE_TRUNC('month', "fecha")
     HAVING COUNT(*) >= 10
+),
+tarjetas AS MATERIALIZED (
+    SELECT
+        t."idCliente",
+        t."numeroTarjeta",
+        t."puntosAcumulados",
+        GREATEST(DATE '2000-01-01', t."fechaCompra")
+        + FLOOR(
+            RANDOM() * (
+                DATE '2026-11-30'
+                - GREATEST(DATE '2000-01-01', t."fechaCompra")
+                + 1
+            )
+        )::integer AS fecha,
+        FLOOR(RANDOM() * 6 + 1)::integer AS cantidad_partidas
+    FROM "Tarjeta" AS t
+    WHERE t."fechaCompra" <= DATE '2026-11-30'
+),
+tarjetas_vip AS MATERIALIZED (
+    SELECT
+        t.*,
+        (v."idCliente" IS NOT NULL) AS es_vip
+    FROM tarjetas AS t
+    LEFT JOIN vip AS v
+        ON v."idCliente" = t."idCliente"
+        AND v."numeroTarjeta" = t."numeroTarjeta"
+        AND v.mes_vip = DATE_TRUNC('month', t.fecha)::date
+),
+puntos AS MATERIALIZED (
+    SELECT
+        t.*,
+        exacto.aciertos,
+        anterior.aciertos AS aciertos_anterior,
+        CASE
+            WHEN t.es_vip
+                 AND exacto.aciertos IS NULL
+                 AND t."puntosAcumulados" > 0
+            THEN GREATEST(t.cantidad_partidas, 2)
+            ELSE t.cantidad_partidas
+        END AS total_partidas
+    FROM tarjetas_vip AS t
+    LEFT JOIN LATERAL (
+        SELECT g.n AS aciertos
+        FROM generate_series(
+            GREATEST(
+                0,
+                FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer - 2
+            ),
+            FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer + 2
+        ) AS g(n)
+        WHERE ROUND(g.n * 1.10)::integer =
+              t."puntosAcumulados"
+        LIMIT 1
+    ) AS exacto ON TRUE
+    LEFT JOIN LATERAL (
+        SELECT g.n AS aciertos
+        FROM generate_series(
+            GREATEST(
+                0,
+                FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer - 2
+            ),
+            FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer + 2
+        ) AS g(n)
+        WHERE ROUND(g.n * 1.10)::integer =
+              t."puntosAcumulados" - 1
+        LIMIT 1
+    ) AS anterior ON TRUE
+),
+nuevas AS MATERIALIZED (
+    SELECT
+        t."idCliente",
+        t."numeroTarjeta",
+        m."idMaquina",
+        maximo.ultimo + ROW_NUMBER() OVER (
+            ORDER BY t."idCliente", t."numeroTarjeta", g.n
+        ) AS "idPartida",
+        t.fecha,
+        CASE
+            WHEN NOT t.es_vip THEN
+                (
+                    t."puntosAcumulados" / t.total_partidas
+                )
+                + CASE
+                    WHEN g.n <=
+                         t."puntosAcumulados" % t.total_partidas
+                    THEN 1
+                    ELSE 0
+                  END
+
+            WHEN t.aciertos IS NOT NULL THEN
+                CASE
+                    WHEN g.n = 1 THEN t.aciertos
+                    ELSE 0
+                END
+
+            ELSE
+                CASE
+                    WHEN g.n = 1 THEN t.aciertos_anterior
+                    WHEN g.n = 2 THEN 1
+                    ELSE 0
+                END
+        END AS "puntajeObtenido",
+        t.es_vip,
+        (
+            TIMETZ '07:00:00-06'
+            + FLOOR(RANDOM() * 57600)::integer
+              * INTERVAL '1 second'
+        ) AS hora
+    FROM puntos AS t
+    CROSS JOIN LATERAL generate_series(
+        1, t.total_partidas
+    ) AS g(n)
+    CROSS JOIN maximo
+    CROSS JOIN LATERAL (
+        SELECT
+            ma."idMaquina"
+        FROM "Máquina" AS ma
+        JOIN "Juego" AS j
+            ON j."idJuego" = ma."idJuego"
+        WHERE ma."estado" = 'Activa'
+        AND j."idTipo" IN (803, 804)
+        ORDER BY MD5(
+            ma."idMaquina"::text ||
+            t."idCliente"::text ||
+            t."numeroTarjeta"::text ||
+            g.n::text ||
+            RANDOM()::text
+        )
+        LIMIT 1
+    ) AS m
 )
 INSERT INTO "Partida" (
     "idCliente",
@@ -8775,35 +8838,20 @@ INSERT INTO "Partida" (
     "puntajeObtenido"
 )
 SELECT
-    r."idCliente",
-    r."numeroTarjeta",
-    r."idMaquina",
-    r."idPartida",
-    r."fecha",
-
-    ROUND(
-        CASE
-            WHEN r."idTipo" IN (801, 802) AND r.lugar <= 5 THEN 20
-            WHEN r."idTipo" IN (801, 802) THEN 0
-            WHEN r."idTipo" IN (803, 804) THEN r."puntajeObtenido"
-
-            ELSE 0
-        END
-        *
-        CASE
-            WHEN v."idCliente" IS NOT NULL THEN 1.10
-            ELSE 1.00
-        END
-    )::integer,
-
-    r."hora",
-    r."puntajeObtenido"
-
-FROM ranking AS r
-LEFT JOIN vip AS v
-    ON v."idCliente" = r."idCliente"
-    AND v."numeroTarjeta" = r."numeroTarjeta"
-    AND v.mes_vip = DATE_TRUNC('month', r."fecha")::date;
+    n."idCliente",
+    n."numeroTarjeta",
+    n."idMaquina",
+    n."idPartida",
+    n.fecha,
+    CASE
+        WHEN n.es_vip THEN
+            ROUND(n."puntajeObtenido"::numeric * 1.10)::integer
+        ELSE
+            n."puntajeObtenido"
+    END,
+    n.hora,
+    n."puntajeObtenido"
+FROM nuevas AS n;
 
 
 
