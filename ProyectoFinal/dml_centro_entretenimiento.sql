@@ -1,4 +1,6 @@
 BEGIN;
+SET LOCAL TIME ZONE 'America/Mexico_City';
+SELECT setseed(0.42);
 
 -- Diferimos las dos referencias circulares.
 SET CONSTRAINTS
@@ -7202,1015 +7204,1009 @@ WHERE s."idSucursal" <> coalesce((
 ), 0)
 ON CONFLICT DO NOTHING;
 
-
--- ==========================================
--- 22. Inserts de Tarjeta
--- ==========================================
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (1, 10001, 'SKIU810511HDFCYR13', 27, '2025-12-01', 1480, 'Inactiva', 4937);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (2, 10002, 'TEMI330217HDFXXV05', 50, '2023-09-01', 680, 'Suspendida', 1154);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (3, 10003, 'FGYT180412HDFRPW26', 25, '2025-04-30', 1800, 'Suspendida', 2918);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (4, 10004, 'POQQ750319MDFQDF10', 44, '2025-01-09', 80, 'Suspendida', 4653);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (5, 10005, 'WLCF040312MDFRRJ66', 39, '2023-11-11', 260, 'Suspendida', 3043);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (6, 10006, 'JSAE870117HDFFYN45', 31, '2025-08-01', 650, 'Suspendida', 422);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (7, 10007, 'RDXT650215MDFSGC80', 38, '2025-03-02', 300, 'Inactiva', 2280);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (8, 10008, 'NXJK030918MDFGYK15', 30, '2023-07-30', 490, 'Activa', 3004);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (9, 10009, 'BWKR070519HDFBNC76', 46, '2023-06-24', 450, 'Inactiva', 944);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (10, 10010, 'DSAC830619MDFMLJ97', 32, '2023-04-21', 1560, 'Activa', 89);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (11, 10011, 'QDYR060817MDFTDH92', 30, '2024-03-31', 1960, 'Suspendida', 2956);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (12, 10012, 'JIBI010216MDFJHR58', 34, '2024-09-03', 30, 'Activa', 1835);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (13, 10013, 'WSXI670614MDFMTJ61', 46, '2025-07-11', 1340, 'Suspendida', 2141);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (14, 10014, 'VHEX200213MDFWRC51', 35, '2024-03-09', 1880, 'Activa', 686);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (15, 10015, 'JEYK880114MDFFCK94', 45, '2025-12-25', 1200, 'Activa', 3868);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (16, 10016, 'DRNB940219MDFXXF73', 49, '2023-07-27', 1990, 'Suspendida', 3621);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (17, 10017, 'OVVU380312MDFFBW33', 28, '2023-08-24', 850, 'Activa', 1451);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (18, 10018, 'FAKO720210HDFGCZ44', 36, '2024-06-14', 40, 'Inactiva', 1210);
+-- 22. Tarjetas
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (1, 10001, 'SKIU810511HDFCYR13', 20, '2025-12-01', 1480, 'Inactiva', 4937);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (2, 10002, 'TEMI330217HDFXXV05', 20, '2023-09-01', 680, 'Suspendida', 1154);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (3, 10003, 'FGYT180412HDFRPW26', 20, '2025-04-30', 1800, 'Suspendida', 2918);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (4, 10004, 'POQQ750319MDFQDF10', 20, '2025-01-09', 80, 'Suspendida', 4653);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (5, 10005, 'WLCF040312MDFRRJ66', 20, '2023-11-11', 260, 'Suspendida', 3043);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (6, 10006, 'JSAE870117HDFFYN45', 20, '2025-08-01', 650, 'Suspendida', 422);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (7, 10007, 'RDXT650215MDFSGC80', 20, '2025-03-02', 300, 'Inactiva', 2280);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (8, 10008, 'NXJK030918MDFGYK15', 20, '2023-07-30', 490, 'Activa', 3004);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (9, 10009, 'BWKR070519HDFBNC76', 20, '2023-06-24', 450, 'Inactiva', 944);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (10, 10010, 'DSAC830619MDFMLJ97', 20, '2023-04-21', 1560, 'Activa', 89);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (11, 10011, 'QDYR060817MDFTDH92', 20, '2024-03-31', 1960, 'Suspendida', 2956);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (12, 10012, 'JIBI010216MDFJHR58', 20, '2024-09-03', 30, 'Activa', 1835);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (13, 10013, 'WSXI670614MDFMTJ61', 20, '2025-07-11', 1340, 'Suspendida', 2141);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (14, 10014, 'VHEX200213MDFWRC51', 20, '2024-03-09', 1880, 'Activa', 686);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (15, 10015, 'JEYK880114MDFFCK94', 20, '2025-12-25', 1200, 'Activa', 3868);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (16, 10016, 'DRNB940219MDFXXF73', 20, '2023-07-27', 1990, 'Suspendida', 3621);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (17, 10017, 'OVVU380312MDFFBW33', 20, '2023-08-24', 850, 'Activa', 1451);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (18, 10018, 'FAKO720210HDFGCZ44', 20, '2024-06-14', 40, 'Inactiva', 1210);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (19, 10019, 'MBPY890215HDFSYB81', 20, '2023-11-29', 1280, 'Activa', 2126);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (20, 10020, 'ZQHS500410MDFZPH94', 20, '2024-02-19', 90, 'Suspendida', 2097);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (21, 10021, 'SESD300712HDFNBQ41', 36, '2023-09-30', 880, 'Suspendida', 1383);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (22, 10022, 'PYJO840319MDFLGS42', 45, '2025-09-13', 1090, 'Activa', 1988);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (23, 10023, 'NYGJ210613MDFDCK90', 29, '2024-04-17', 1320, 'Suspendida', 2402);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (24, 10024, 'OJUC250710MDFFTZ07', 39, '2024-06-29', 60, 'Activa', 4192);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (25, 10025, 'ORRI940715MDFDFH30', 21, '2025-04-30', 460, 'Suspendida', 1873);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (26, 10026, 'JHLX420316HDFDXZ37', 40, '2024-07-22', 60, 'Suspendida', 4927);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (27, 10027, 'RVMV830817MDFKGV95', 50, '2024-03-22', 1340, 'Suspendida', 2367);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (28, 10028, 'RWUQ730810MDFXND94', 48, '2023-08-07', 100, 'Activa', 4323);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (29, 10029, 'YNWF630517MDFYZQ68', 26, '2024-03-23', 1980, 'Inactiva', 4254);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (30, 10030, 'FBYW440515MDFBQN78', 46, '2024-10-24', 1850, 'Inactiva', 667);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (31, 10031, 'DRYF800918MDFKBD78', 29, '2023-08-03', 1370, 'Suspendida', 2073);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (32, 10032, 'MRKX970314MDFKZH58', 45, '2023-05-16', 10, 'Activa', 4628);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (33, 10033, 'PHHA140814HDFWGK20', 45, '2023-02-10', 1250, 'Inactiva', 2931);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (34, 10034, 'JVOM630116MDFFKH90', 43, '2023-11-17', 1230, 'Inactiva', 338);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (35, 10035, 'SVSF080614MDFBLF36', 30, '2024-12-02', 880, 'Inactiva', 2367);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (36, 10036, 'SIRY960215MDFLSG52', 26, '2024-07-30', 1860, 'Inactiva', 4508);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (21, 10021, 'SESD300712HDFNBQ41', 20, '2023-09-30', 880, 'Suspendida', 1383);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (22, 10022, 'PYJO840319MDFLGS42', 20, '2025-09-13', 1090, 'Activa', 1988);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (23, 10023, 'NYGJ210613MDFDCK90', 20, '2024-04-17', 1320, 'Suspendida', 2402);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (24, 10024, 'OJUC250710MDFFTZ07', 20, '2024-06-29', 60, 'Activa', 4192);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (25, 10025, 'ORRI940715MDFDFH30', 20, '2025-04-30', 460, 'Suspendida', 1873);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (26, 10026, 'JHLX420316HDFDXZ37', 20, '2024-07-22', 60, 'Suspendida', 4927);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (27, 10027, 'RVMV830817MDFKGV95', 20, '2024-03-22', 1340, 'Suspendida', 2367);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (28, 10028, 'RWUQ730810MDFXND94', 20, '2023-08-07', 100, 'Activa', 4323);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (29, 10029, 'YNWF630517MDFYZQ68', 20, '2024-03-23', 1980, 'Inactiva', 4254);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (30, 10030, 'FBYW440515MDFBQN78', 20, '2024-10-24', 1850, 'Inactiva', 667);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (31, 10031, 'DRYF800918MDFKBD78', 20, '2023-08-03', 1370, 'Suspendida', 2073);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (32, 10032, 'MRKX970314MDFKZH58', 20, '2023-05-16', 10, 'Activa', 4628);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (33, 10033, 'PHHA140814HDFWGK20', 20, '2023-02-10', 1250, 'Inactiva', 2931);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (34, 10034, 'JVOM630116MDFFKH90', 20, '2023-11-17', 1230, 'Inactiva', 338);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (35, 10035, 'SVSF080614MDFBLF36', 20, '2024-12-02', 880, 'Inactiva', 2367);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (36, 10036, 'SIRY960215MDFLSG52', 20, '2024-07-30', 1860, 'Inactiva', 4508);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (37, 10037, 'MWKJ490410HDFZXL87', 20, '2024-12-06', 540, 'Inactiva', 2620);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (38, 10038, 'XRWG480217HDFCLC84', 43, '2023-01-02', 510, 'Inactiva', 4234);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (39, 10039, 'UBWJ840413HDFCZB14', 49, '2023-06-17', 300, 'Suspendida', 1419);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (40, 10040, 'YYKZ780515HDFPCZ04', 44, '2024-08-09', 220, 'Suspendida', 4156);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (41, 10041, 'SHJN810519HDFQQM24', 34, '2023-07-01', 580, 'Suspendida', 2519);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (42, 10042, 'PDGQ910119HDFDJS24', 39, '2025-05-01', 1630, 'Suspendida', 3791);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (43, 10043, 'PCIP610417HDFJNM13', 44, '2025-02-04', 110, 'Inactiva', 292);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (44, 10044, 'XLFM480817MDFKHW39', 27, '2023-10-02', 250, 'Activa', 4476);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (45, 10045, 'EBTA870512MDFFBS30', 50, '2023-01-31', 650, 'Inactiva', 1073);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (46, 10046, 'BTHD680317MDFJZH18', 34, '2025-10-07', 200, 'Inactiva', 2636);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (47, 10047, 'DEKR670313HDFLBK10', 41, '2023-03-23', 880, 'Activa', 1591);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (38, 10038, 'XRWG480217HDFCLC84', 20, '2023-01-02', 510, 'Inactiva', 4234);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (39, 10039, 'UBWJ840413HDFCZB14', 20, '2023-06-17', 300, 'Suspendida', 1419);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (40, 10040, 'YYKZ780515HDFPCZ04', 20, '2024-08-09', 220, 'Suspendida', 4156);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (41, 10041, 'SHJN810519HDFQQM24', 20, '2023-07-01', 580, 'Suspendida', 2519);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (42, 10042, 'PDGQ910119HDFDJS24', 20, '2025-05-01', 1630, 'Suspendida', 3791);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (43, 10043, 'PCIP610417HDFJNM13', 20, '2025-02-04', 110, 'Inactiva', 292);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (44, 10044, 'XLFM480817MDFKHW39', 20, '2023-10-02', 250, 'Activa', 4476);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (45, 10045, 'EBTA870512MDFFBS30', 20, '2023-01-31', 650, 'Inactiva', 1073);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (46, 10046, 'BTHD680317MDFJZH18', 20, '2025-10-07', 200, 'Inactiva', 2636);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (47, 10047, 'DEKR670313HDFLBK10', 20, '2023-03-23', 880, 'Activa', 1591);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (48, 10048, 'GLWI450513MDFRYG23', 20, '2024-11-18', 1800, 'Activa', 1264);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (49, 10049, 'JAQI220118MDFLXL64', 42, '2023-07-31', 490, 'Inactiva', 2964);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (50, 10050, 'BCFI910511HDFYBD58', 34, '2024-07-01', 470, 'Suspendida', 1008);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (51, 10051, 'AABI510915MDFYGX68', 34, '2025-10-01', 760, 'Suspendida', 1214);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (52, 10052, 'SUDV450312MDFZHZ67', 37, '2023-05-08', 1640, 'Suspendida', 2918);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (53, 10053, 'LKFB500214MDFWTL37', 50, '2023-04-04', 940, 'Activa', 2682);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (54, 10054, 'CBHH520712HDFNSQ73', 34, '2025-07-30', 1060, 'Suspendida', 729);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (55, 10055, 'VDXW680614MDFZCZ98', 49, '2025-12-29', 810, 'Suspendida', 1179);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (56, 10056, 'RRHO250816HDFDPP59', 49, '2024-05-25', 540, 'Suspendida', 1603);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (57, 10057, 'SCTT640314HDFVDG60', 44, '2025-05-17', 960, 'Suspendida', 1760);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (58, 10058, 'RHTI870610MDFWBL05', 38, '2025-04-27', 830, 'Inactiva', 500);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (59, 10059, 'AHNZ420319MDFYLB67', 41, '2023-07-04', 300, 'Activa', 645);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (60, 10060, 'FZGM430115HDFLXW11', 49, '2024-10-13', 380, 'Activa', 1618);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (61, 10061, 'MDMX480515HDFZHB71', 33, '2024-12-23', 1350, 'Inactiva', 839);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (62, 10062, 'YGUL510716MDFYHB10', 35, '2023-08-20', 1620, 'Inactiva', 707);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (63, 10063, 'HATH020516HDFTJN82', 40, '2025-02-08', 1200, 'Inactiva', 913);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (64, 10064, 'CNUD780415HDFGHG19', 48, '2025-05-25', 1850, 'Inactiva', 2315);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (65, 10065, 'XTXE170611HDFCJG47', 29, '2023-09-15', 670, 'Activa', 3110);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (66, 10066, 'DVPR330613HDFWNH66', 41, '2025-04-30', 890, 'Inactiva', 2057);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (67, 10067, 'KYWM470215MDFRQV29', 21, '2025-02-21', 240, 'Activa', 1240);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (68, 10068, 'TYJR110315MDFMTF16', 41, '2024-08-12', 1230, 'Suspendida', 1650);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (69, 10069, 'MPCH390517MDFLGH42', 35, '2023-01-23', 30, 'Activa', 670);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (70, 10070, 'VVOA130111HDFZCW95', 48, '2023-12-21', 1460, 'Suspendida', 879);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (71, 10071, 'RORG720210HDFZYT29', 44, '2024-08-09', 310, 'Activa', 3332);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (72, 10072, 'WOQS180715MDFLZB15', 23, '2025-09-30', 500, 'Activa', 492);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (73, 10073, 'PBDB790714HDFQDC13', 34, '2024-03-31', 610, 'Activa', 267);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (74, 10074, 'LZNJ950915MDFZYK62', 36, '2024-08-06', 960, 'Inactiva', 683);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (75, 10075, 'PWDI830318HDFPXN28', 50, '2023-01-11', 740, 'Activa', 1734);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (76, 10076, 'WCSM460815HDFVBX93', 42, '2024-06-30', 730, 'Activa', 2846);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (77, 10077, 'IODV260712MDFGVY78', 34, '2025-10-03', 560, 'Suspendida', 496);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (78, 10078, 'UKOD610510HDFVXC02', 43, '2023-12-04', 280, 'Inactiva', 4542);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (79, 10079, 'RVYE780314MDFRHS61', 45, '2025-10-03', 1790, 'Activa', 4907);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (80, 10080, 'USWA120518HDFZWC37', 22, '2023-01-22', 1870, 'Suspendida', 980);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (81, 10081, 'RHCF520514HDFWHN57', 32, '2023-04-03', 1640, 'Inactiva', 684);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (82, 10082, 'KUTC300911HDFYXP83', 33, '2023-11-13', 670, 'Suspendida', 481);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (83, 10083, 'HKSX020515MDFGMH22', 49, '2023-06-25', 1930, 'Activa', 3486);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (84, 10084, 'UKKT330910HDFSJQ56', 38, '2024-04-17', 1280, 'Activa', 2603);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (85, 10085, 'AYWT860213HDFSLS99', 36, '2024-03-31', 1400, 'Suspendida', 4989);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (86, 10086, 'PHTI180516HDFFHL41', 45, '2025-10-31', 900, 'Suspendida', 3403);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (87, 10087, 'UPAM460815HDFGSS10', 50, '2023-02-23', 1880, 'Activa', 2880);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (88, 10088, 'QEEP160414MDFBYB75', 22, '2023-06-08', 660, 'Inactiva', 558);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (89, 10089, 'NCPR130514HDFNBC37', 24, '2023-03-17', 540, 'Activa', 2403);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (90, 10090, 'YCKB970716HDFFDT19', 50, '2023-10-04', 560, 'Inactiva', 2764);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (91, 10091, 'JMES150611HDFTLD73', 37, '2025-09-25', 1140, 'Activa', 4244);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (49, 10049, 'JAQI220118MDFLXL64', 20, '2023-07-31', 490, 'Inactiva', 2964);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (50, 10050, 'BCFI910511HDFYBD58', 20, '2024-07-01', 470, 'Suspendida', 1008);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (51, 10051, 'AABI510915MDFYGX68', 20, '2025-10-01', 760, 'Suspendida', 1214);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (52, 10052, 'SUDV450312MDFZHZ67', 20, '2023-05-08', 1640, 'Suspendida', 2918);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (53, 10053, 'LKFB500214MDFWTL37', 20, '2023-04-04', 940, 'Activa', 2682);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (54, 10054, 'CBHH520712HDFNSQ73', 20, '2025-07-30', 1060, 'Suspendida', 729);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (55, 10055, 'VDXW680614MDFZCZ98', 20, '2025-12-29', 810, 'Suspendida', 1179);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (56, 10056, 'RRHO250816HDFDPP59', 20, '2024-05-25', 540, 'Suspendida', 1603);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (57, 10057, 'SCTT640314HDFVDG60', 20, '2025-05-17', 960, 'Suspendida', 1760);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (58, 10058, 'RHTI870610MDFWBL05', 20, '2025-04-27', 830, 'Inactiva', 500);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (59, 10059, 'AHNZ420319MDFYLB67', 20, '2023-07-04', 300, 'Activa', 645);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (60, 10060, 'FZGM430115HDFLXW11', 20, '2024-10-13', 380, 'Activa', 1618);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (61, 10061, 'MDMX480515HDFZHB71', 20, '2024-12-23', 1350, 'Inactiva', 839);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (62, 10062, 'YGUL510716MDFYHB10', 20, '2023-08-20', 1620, 'Inactiva', 707);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (63, 10063, 'HATH020516HDFTJN82', 20, '2025-02-08', 1200, 'Inactiva', 913);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (64, 10064, 'CNUD780415HDFGHG19', 20, '2025-05-25', 1850, 'Inactiva', 2315);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (65, 10065, 'XTXE170611HDFCJG47', 20, '2023-09-15', 670, 'Activa', 3110);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (66, 10066, 'DVPR330613HDFWNH66', 20, '2025-04-30', 890, 'Inactiva', 2057);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (67, 10067, 'KYWM470215MDFRQV29', 20, '2025-02-21', 240, 'Activa', 1240);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (68, 10068, 'TYJR110315MDFMTF16', 20, '2024-08-12', 1230, 'Suspendida', 1650);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (69, 10069, 'MPCH390517MDFLGH42', 20, '2023-01-23', 30, 'Activa', 670);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (70, 10070, 'VVOA130111HDFZCW95', 20, '2023-12-21', 1460, 'Suspendida', 879);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (71, 10071, 'RORG720210HDFZYT29', 20, '2024-08-09', 310, 'Activa', 3332);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (72, 10072, 'WOQS180715MDFLZB15', 20, '2025-09-30', 500, 'Activa', 492);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (73, 10073, 'PBDB790714HDFQDC13', 20, '2024-03-31', 610, 'Activa', 267);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (74, 10074, 'LZNJ950915MDFZYK62', 20, '2024-08-06', 960, 'Inactiva', 683);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (75, 10075, 'PWDI830318HDFPXN28', 20, '2023-01-11', 740, 'Activa', 1734);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (76, 10076, 'WCSM460815HDFVBX93', 20, '2024-06-30', 730, 'Activa', 2846);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (77, 10077, 'IODV260712MDFGVY78', 20, '2025-10-03', 560, 'Suspendida', 496);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (78, 10078, 'UKOD610510HDFVXC02', 20, '2023-12-04', 280, 'Inactiva', 4542);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (79, 10079, 'RVYE780314MDFRHS61', 20, '2025-10-03', 1790, 'Activa', 4907);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (80, 10080, 'USWA120518HDFZWC37', 20, '2023-01-22', 1870, 'Suspendida', 980);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (81, 10081, 'RHCF520514HDFWHN57', 20, '2023-04-03', 1640, 'Inactiva', 684);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (82, 10082, 'KUTC300911HDFYXP83', 20, '2023-11-13', 670, 'Suspendida', 481);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (83, 10083, 'HKSX020515MDFGMH22', 20, '2023-06-25', 1930, 'Activa', 3486);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (84, 10084, 'UKKT330910HDFSJQ56', 20, '2024-04-17', 1280, 'Activa', 2603);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (85, 10085, 'AYWT860213HDFSLS99', 20, '2024-03-31', 1400, 'Suspendida', 4989);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (86, 10086, 'PHTI180516HDFFHL41', 20, '2025-10-31', 900, 'Suspendida', 3403);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (87, 10087, 'UPAM460815HDFGSS10', 20, '2023-02-23', 1880, 'Activa', 2880);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (88, 10088, 'QEEP160414MDFBYB75', 20, '2023-06-08', 660, 'Inactiva', 558);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (89, 10089, 'NCPR130514HDFNBC37', 20, '2023-03-17', 540, 'Activa', 2403);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (90, 10090, 'YCKB970716HDFFDT19', 20, '2023-10-04', 560, 'Inactiva', 2764);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (91, 10091, 'JMES150611HDFTLD73', 20, '2025-09-25', 1140, 'Activa', 4244);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (92, 10092, 'USYB190916MDFFMF10', 20, '2025-07-09', 1350, 'Suspendida', 2545);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (93, 10093, 'JODD300711MDFCRD53', 48, '2024-07-23', 750, 'Suspendida', 2989);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (94, 10094, 'XWDK770213MDFSFY24', 37, '2023-12-23', 1310, 'Inactiva', 466);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (95, 10095, 'HFLP980518HDFDJY89', 25, '2024-01-22', 920, 'Suspendida', 4415);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (96, 10096, 'PUPW760613HDFFYG44', 34, '2023-11-28', 1400, 'Suspendida', 4951);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (97, 10097, 'RJTZ320619MDFGRK00', 23, '2024-07-23', 1590, 'Activa', 2437);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (98, 10098, 'XYAU030711MDFTYR38', 34, '2023-07-04', 940, 'Activa', 1829);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (99, 10099, 'ELWX740117MDFBYT61', 39, '2024-07-03', 660, 'Inactiva', 4033);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (100, 10100, 'RWOI880114MDFFSM23', 36, '2023-07-13', 910, 'Activa', 1163);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (101, 10101, 'TJFE710814MDFRCY56', 38, '2023-03-19', 1130, 'Activa', 567);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (102, 10102, 'QWWS180114HDFWTN72', 47, '2023-09-09', 140, 'Suspendida', 1562);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (103, 10103, 'NSCJ230711MDFRLN26', 41, '2023-09-15', 1010, 'Inactiva', 4009);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (104, 10104, 'VJWC330117HDFSBN69', 46, '2025-03-22', 400, 'Activa', 2546);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (105, 10105, 'OCSB450218MDFYKZ66', 40, '2024-10-05', 220, 'Suspendida', 1145);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (106, 10106, 'JUSG000419MDFCDN11', 27, '2024-06-22', 1780, 'Suspendida', 2157);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (107, 10107, 'UTJY490514HDFGKR62', 48, '2024-03-07', 420, 'Suspendida', 4841);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (108, 10108, 'WDGZ620819HDFWRS42', 38, '2023-06-25', 20, 'Inactiva', 424);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (109, 10109, 'UXQY800919HDFGGV00', 28, '2023-11-21', 510, 'Suspendida', 1586);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (110, 10110, 'MNUP390313MDFGNQ45', 32, '2023-01-31', 1020, 'Suspendida', 1363);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (111, 10111, 'URKC150718HDFMZH12', 23, '2025-07-29', 1050, 'Suspendida', 3936);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (112, 10112, 'GNSA940410MDFCPG04', 29, '2025-10-11', 1970, 'Suspendida', 2864);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (113, 10113, 'GZPW040418MDFTHZ35', 45, '2025-01-05', 1470, 'Activa', 1803);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (114, 10114, 'CWWB160311MDFJHH24', 43, '2024-10-10', 1040, 'Activa', 838);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (93, 10093, 'JODD300711MDFCRD53', 20, '2024-07-23', 750, 'Suspendida', 2989);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (94, 10094, 'XWDK770213MDFSFY24', 20, '2023-12-23', 1310, 'Inactiva', 466);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (95, 10095, 'HFLP980518HDFDJY89', 20, '2024-01-22', 920, 'Suspendida', 4415);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (96, 10096, 'PUPW760613HDFFYG44', 20, '2023-11-28', 1400, 'Suspendida', 4951);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (97, 10097, 'RJTZ320619MDFGRK00', 20, '2024-07-23', 1590, 'Activa', 2437);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (98, 10098, 'XYAU030711MDFTYR38', 20, '2023-07-04', 940, 'Activa', 1829);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (99, 10099, 'ELWX740117MDFBYT61', 20, '2024-07-03', 660, 'Inactiva', 4033);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (100, 10100, 'RWOI880114MDFFSM23', 20, '2023-07-13', 910, 'Activa', 1163);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (101, 10101, 'TJFE710814MDFRCY56', 20, '2023-03-19', 1130, 'Activa', 567);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (102, 10102, 'QWWS180114HDFWTN72', 20, '2023-09-09', 140, 'Suspendida', 1562);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (103, 10103, 'NSCJ230711MDFRLN26', 20, '2023-09-15', 1010, 'Inactiva', 4009);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (104, 10104, 'VJWC330117HDFSBN69', 20, '2025-03-22', 400, 'Activa', 2546);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (105, 10105, 'OCSB450218MDFYKZ66', 20, '2024-10-05', 220, 'Suspendida', 1145);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (106, 10106, 'JUSG000419MDFCDN11', 20, '2024-06-22', 1780, 'Suspendida', 2157);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (107, 10107, 'UTJY490514HDFGKR62', 20, '2024-03-07', 420, 'Suspendida', 4841);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (108, 10108, 'WDGZ620819HDFWRS42', 20, '2023-06-25', 20, 'Inactiva', 424);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (109, 10109, 'UXQY800919HDFGGV00', 20, '2023-11-21', 510, 'Suspendida', 1586);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (110, 10110, 'MNUP390313MDFGNQ45', 20, '2023-01-31', 1020, 'Suspendida', 1363);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (111, 10111, 'URKC150718HDFMZH12', 20, '2025-07-29', 1050, 'Suspendida', 3936);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (112, 10112, 'GNSA940410MDFCPG04', 20, '2025-10-11', 1970, 'Suspendida', 2864);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (113, 10113, 'GZPW040418MDFTHZ35', 20, '2025-01-05', 1470, 'Activa', 1803);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (114, 10114, 'CWWB160311MDFJHH24', 20, '2024-10-10', 1040, 'Activa', 838);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (115, 10115, 'YJQX850714HDFDGV80', 20, '2024-08-21', 1950, 'Inactiva', 2355);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (116, 10116, 'DDUZ940715MDFQPL78', 45, '2025-01-19', 1430, 'Inactiva', 1969);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (117, 10117, 'IAQG810513MDFGRD70', 21, '2025-08-27', 1240, 'Activa', 3181);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (118, 10118, 'IKXX920918HDFVJF19', 27, '2025-02-25', 1400, 'Activa', 4656);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (119, 10119, 'VQEI750219MDFCVD85', 47, '2024-05-23', 1710, 'Inactiva', 935);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (120, 10120, 'HYFA310812MDFFPY11', 40, '2023-03-25', 1630, 'Inactiva', 3394);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (121, 10121, 'KDEI180819MDFZCQ99', 39, '2023-08-15', 90, 'Inactiva', 716);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (122, 10122, 'RPGX640810MDFGRJ54', 25, '2024-03-21', 100, 'Activa', 116);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (123, 10123, 'PXOJ880815HDFYTY77', 47, '2024-10-15', 160, 'Activa', 2588);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (116, 10116, 'DDUZ940715MDFQPL78', 20, '2025-01-19', 1430, 'Inactiva', 1969);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (117, 10117, 'IAQG810513MDFGRD70', 20, '2025-08-27', 1240, 'Activa', 3181);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (118, 10118, 'IKXX920918HDFVJF19', 20, '2025-02-25', 1400, 'Activa', 4656);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (119, 10119, 'VQEI750219MDFCVD85', 20, '2024-05-23', 1710, 'Inactiva', 935);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (120, 10120, 'HYFA310812MDFFPY11', 20, '2023-03-25', 1630, 'Inactiva', 3394);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (121, 10121, 'KDEI180819MDFZCQ99', 20, '2023-08-15', 90, 'Inactiva', 716);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (122, 10122, 'RPGX640810MDFGRJ54', 20, '2024-03-21', 100, 'Activa', 116);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (123, 10123, 'PXOJ880815HDFYTY77', 20, '2024-10-15', 160, 'Activa', 2588);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (124, 10124, 'HLEM720713MDFFXJ37', 20, '2025-04-05', 1080, 'Inactiva', 1567);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (125, 10125, 'PLMC130610HDFJKG22', 36, '2025-05-26', 640, 'Inactiva', 4996);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (126, 10126, 'CXCL930916HDFGHC07', 42, '2025-09-29', 1340, 'Inactiva', 2819);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (127, 10127, 'MREM500818MDFMGD84', 34, '2023-10-09', 1680, 'Inactiva', 4335);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (128, 10128, 'KFDZ940616HDFYGK57', 33, '2024-09-08', 320, 'Inactiva', 2103);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (129, 10129, 'MMQS930211HDFQNL82', 30, '2024-06-05', 1590, 'Activa', 4106);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (130, 10130, 'LWIM340514HDFTXV61', 29, '2025-08-08', 1330, 'Inactiva', 4853);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (131, 10131, 'GWIL070413MDFSPB77', 36, '2025-09-27', 320, 'Activa', 4005);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (132, 10132, 'QDOH050510MDFDWG41', 33, '2024-08-21', 130, 'Suspendida', 2242);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (133, 10133, 'RITW040510HDFDPT77', 30, '2023-08-24', 440, 'Inactiva', 3570);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (134, 10134, 'WOCI950916MDFMHL61', 49, '2023-02-15', 1360, 'Suspendida', 875);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (135, 10135, 'IVEF790716HDFBQD04', 31, '2025-08-17', 940, 'Activa', 2057);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (136, 10136, 'YVEG680116HDFXFD52', 41, '2023-06-13', 500, 'Inactiva', 3607);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (137, 10137, 'RZMV200215HDFRSP23', 24, '2024-09-01', 620, 'Activa', 2207);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (125, 10125, 'PLMC130610HDFJKG22', 20, '2025-05-26', 640, 'Inactiva', 4996);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (126, 10126, 'CXCL930916HDFGHC07', 20, '2025-09-29', 1340, 'Inactiva', 2819);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (127, 10127, 'MREM500818MDFMGD84', 20, '2023-10-09', 1680, 'Inactiva', 4335);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (128, 10128, 'KFDZ940616HDFYGK57', 20, '2024-09-08', 320, 'Inactiva', 2103);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (129, 10129, 'MMQS930211HDFQNL82', 20, '2024-06-05', 1590, 'Activa', 4106);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (130, 10130, 'LWIM340514HDFTXV61', 20, '2025-08-08', 1330, 'Inactiva', 4853);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (131, 10131, 'GWIL070413MDFSPB77', 20, '2025-09-27', 320, 'Activa', 4005);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (132, 10132, 'QDOH050510MDFDWG41', 20, '2024-08-21', 130, 'Suspendida', 2242);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (133, 10133, 'RITW040510HDFDPT77', 20, '2023-08-24', 440, 'Inactiva', 3570);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (134, 10134, 'WOCI950916MDFMHL61', 20, '2023-02-15', 1360, 'Suspendida', 875);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (135, 10135, 'IVEF790716HDFBQD04', 20, '2025-08-17', 940, 'Activa', 2057);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (136, 10136, 'YVEG680116HDFXFD52', 20, '2023-06-13', 500, 'Inactiva', 3607);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (137, 10137, 'RZMV200215HDFRSP23', 20, '2024-09-01', 620, 'Activa', 2207);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (138, 10138, 'GMIR330816HDFHFF73', 20, '2025-02-09', 1620, 'Activa', 3051);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (139, 10139, 'VKTM470117HDFMDX83', 41, '2024-11-25', 580, 'Activa', 4718);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (140, 10140, 'DRPP680713MDFYKP04', 39, '2024-11-19', 620, 'Inactiva', 68);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (141, 10141, 'HMQN950214MDFBCW61', 45, '2025-06-08', 1450, 'Suspendida', 2337);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (142, 10142, 'PQOC610213HDFCYH21', 44, '2023-01-23', 330, 'Inactiva', 2853);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (143, 10143, 'EMKH140611HDFBDZ00', 42, '2024-07-01', 80, 'Inactiva', 2399);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (144, 10144, 'KLKK560411HDFBFT25', 21, '2024-09-07', 1900, 'Activa', 2723);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (145, 10145, 'ALVL210915MDFGHJ87', 25, '2024-11-13', 1210, 'Suspendida', 4301);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (146, 10146, 'DWZJ230212HDFWQL25', 31, '2024-02-26', 1490, 'Activa', 3109);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (147, 10147, 'YDLK780517MDFZQV58', 29, '2023-03-05', 470, 'Inactiva', 4241);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (148, 10148, 'UKHW670712HDFQMQ05', 41, '2024-08-02', 2000, 'Suspendida', 1671);
-INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (149, 10149, 'GAXJ980211MDFSMB80', 49, '2023-08-16', 640, 'Suspendida', 4728);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (139, 10139, 'VKTM470117HDFMDX83', 20, '2024-11-25', 580, 'Activa', 4718);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (140, 10140, 'DRPP680713MDFYKP04', 20, '2024-11-19', 620, 'Inactiva', 68);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (141, 10141, 'HMQN950214MDFBCW61', 20, '2025-06-08', 1450, 'Suspendida', 2337);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (142, 10142, 'PQOC610213HDFCYH21', 20, '2023-01-23', 330, 'Inactiva', 2853);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (143, 10143, 'EMKH140611HDFBDZ00', 20, '2024-07-01', 80, 'Inactiva', 2399);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (144, 10144, 'KLKK560411HDFBFT25', 20, '2024-09-07', 1900, 'Activa', 2723);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (145, 10145, 'ALVL210915MDFGHJ87', 20, '2024-11-13', 1210, 'Suspendida', 4301);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (146, 10146, 'DWZJ230212HDFWQL25', 20, '2024-02-26', 1490, 'Activa', 3109);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (147, 10147, 'YDLK780517MDFZQV58', 20, '2023-03-05', 470, 'Inactiva', 4241);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (148, 10148, 'UKHW670712HDFQMQ05', 20, '2024-08-02', 2000, 'Suspendida', 1671);
+INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (149, 10149, 'GAXJ980211MDFSMB80', 20, '2023-08-16', 640, 'Suspendida', 4728);
 INSERT INTO "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") VALUES (150, 10150, 'AMLB550810MDFSFB73', 20, '2024-09-22', 850, 'Inactiva', 566);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (151, 10151, 'CAJE680211HABCDE2Z', 32, '2026-06-23', 1260, 'Suspendida', 54);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (152, 10152, 'CAJE710727MABCDEB1', 33, '2006-07-18', 1180, 'Inactiva', 3624);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (153, 10153, 'CAJE660729HABCDE4D', 30, '2011-10-16', 930, 'Activa', 3375);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (154, 10154, 'CAJE701214HABCDEK0', 40, '2002-03-26', 1150, 'Suspendida', 2031);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (155, 10155, 'CAJE750914HABCDEHP', 38, '2003-12-12', 650, 'Inactiva', 814);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (156, 10156, 'CAJE711012MABCDE4C', 31, '2013-11-02', 290, 'Activa', 2511);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (157, 10157, 'CAJE780214MABCDEG0', 38, '2024-12-15', 940, 'Inactiva', 2483);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (151, 10151, 'CAJE680211HABCDE2Z', 20, '2026-06-23', 1260, 'Suspendida', 54);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (152, 10152, 'CAJE710727MABCDEB1', 20, '2006-07-18', 1180, 'Inactiva', 3624);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (153, 10153, 'CAJE660729HABCDE4D', 20, '2011-10-16', 930, 'Activa', 3375);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (154, 10154, 'CAJE701214HABCDEK0', 20, '2002-03-26', 1150, 'Suspendida', 2031);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (155, 10155, 'CAJE750914HABCDEHP', 20, '2003-12-12', 650, 'Inactiva', 814);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (156, 10156, 'CAJE711012MABCDE4C', 20, '2013-11-02', 290, 'Activa', 2511);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (157, 10157, 'CAJE780214MABCDEG0', 20, '2024-12-15', 940, 'Inactiva', 2483);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (158, 10158, 'RPGX640810MDFGRJ54', 20, '2006-04-29', 720, 'Inactiva', 4437);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (159, 10159, 'CAJE630711HABCDEH9', 35, '2020-01-21', 160, 'Suspendida', 606);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (160, 10160, 'CAJE820620HABCDEI6', 48, '2022-03-03', 830, 'Inactiva', 2280);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (161, 10161, 'CAJE720614HABCDEBC', 48, '2012-10-28', 230, 'Activa', 4738);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (162, 10162, 'CAJE670807MABCDE37', 48, '2017-01-05', 1030, 'Activa', 3919);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (163, 10163, 'CAJE630520HABCDE3R', 43, '2015-10-29', 130, 'Inactiva', 576);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (164, 10164, 'CAJE850328MABCDEAW', 25, '2015-06-19', 760, 'Suspendida', 1875);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (165, 10165, 'CAJE820205MABCDEKS', 24, '2006-04-27', 1240, 'Suspendida', 1257);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (166, 10166, 'CAJE820816MABCDELV', 31, '2005-02-25', 500, 'Suspendida', 4845);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (167, 10167, 'CAJE771221HABCDE4Z', 49, '2013-06-30', 1780, 'Suspendida', 3268);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (168, 10168, 'CAJE850926HABCDE2A', 31, '2019-09-24', 1650, 'Activa', 752);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (169, 10169, 'CAJE911130HABCDEMJ', 33, '2020-01-16', 1510, 'Inactiva', 1025);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (170, 10170, 'IODV260712MDFGVY78', 50, '2005-12-15', 890, 'Suspendida', 2017);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (171, 10171, 'CAJE730511MABCDE2K', 44, '2009-01-03', 1780, 'Activa', 3504);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (172, 10172, 'CAJE770904MABCDEKJ', 32, '2004-01-09', 1830, 'Suspendida', 2959);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (159, 10159, 'CAJE630711HABCDEH9', 20, '2020-01-21', 160, 'Suspendida', 606);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (160, 10160, 'CAJE820620HABCDEI6', 20, '2022-03-03', 830, 'Inactiva', 2280);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (161, 10161, 'CAJE720614HABCDEBC', 20, '2012-10-28', 230, 'Activa', 4738);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (162, 10162, 'CAJE670807MABCDE37', 20, '2017-01-05', 1030, 'Activa', 3919);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (163, 10163, 'CAJE630520HABCDE3R', 20, '2015-10-29', 130, 'Inactiva', 576);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (164, 10164, 'CAJE850328MABCDEAW', 20, '2015-06-19', 760, 'Suspendida', 1875);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (165, 10165, 'CAJE820205MABCDEKS', 20, '2006-04-27', 1240, 'Suspendida', 1257);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (166, 10166, 'CAJE820816MABCDELV', 20, '2005-02-25', 500, 'Suspendida', 4845);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (167, 10167, 'CAJE771221HABCDE4Z', 20, '2013-06-30', 1780, 'Suspendida', 3268);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (168, 10168, 'CAJE850926HABCDE2A', 20, '2019-09-24', 1650, 'Activa', 752);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (169, 10169, 'CAJE911130HABCDEMJ', 20, '2020-01-16', 1510, 'Inactiva', 1025);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (170, 10170, 'IODV260712MDFGVY78', 20, '2005-12-15', 890, 'Suspendida', 2017);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (171, 10171, 'CAJE730511MABCDE2K', 20, '2009-01-03', 1780, 'Activa', 3504);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (172, 10172, 'CAJE770904MABCDEKJ', 20, '2004-01-09', 1830, 'Suspendida', 2959);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (173, 10173, 'CAJE730211MABCDEM3', 20, '2002-06-16', 1180, 'Suspendida', 2980);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (174, 10174, 'CAJE710707MABCDE3O', 22, '2015-11-12', 610, 'Suspendida', 3498);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (175, 10175, 'CAJE751202MABCDE3I', 43, '2023-04-02', 1920, 'Suspendida', 623);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (176, 10176, 'CAJE560428MABCDEH8', 39, '2001-02-07', 600, 'Suspendida', 4441);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (177, 10177, 'CAJE750107HABCDEJL', 37, '2005-08-09', 1470, 'Suspendida', 4263);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (178, 10178, 'CAJE720405HABCDEDB', 50, '2009-07-27', 1130, 'Inactiva', 3336);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (179, 10179, 'CAJE771005MABCDEMZ', 49, '2010-08-26', 1670, 'Suspendida', 4895);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (180, 10180, 'CAJE911221HABCDE5E', 31, '2003-03-07', 610, 'Suspendida', 2630);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (181, 10181, 'CAJE650523HABCDEBP', 38, '2001-02-14', 1420, 'Inactiva', 159);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (182, 10182, 'CAJE640130HABCDE32', 36, '2011-02-03', 270, 'Inactiva', 2869);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (183, 10183, 'CAJE940603HABCDE2V', 45, '2012-02-27', 80, 'Activa', 4543);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (184, 10184, 'CAJE660103MABCDENA', 30, '2014-08-31', 1970, 'Activa', 108);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (185, 10185, 'CAJE970318HABCDE80', 23, '2003-09-19', 470, 'Inactiva', 3061);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (186, 10186, 'CAJE860201MABCDE1X', 46, '2019-10-05', 1830, 'Suspendida', 1148);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (187, 10187, 'CAJE820615MABCDEDV', 38, '2014-09-30', 1320, 'Suspendida', 4873);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (188, 10188, 'CAJE620420MABCDEHN', 32, '2008-11-30', 770, 'Activa', 4201);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (189, 10189, 'JMES150611HDFTLD73', 43, '2016-07-18', 1410, 'Suspendida', 4465);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (190, 10190, 'XTXE170611HDFCJG47', 36, '2024-10-28', 660, 'Inactiva', 4072);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (191, 10191, 'WCSM460815HDFVBX93', 49, '2003-03-04', 560, 'Activa', 1185);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (192, 10192, 'CAJE650214MABCDEBR', 21, '2003-05-27', 1330, 'Activa', 987);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (193, 10193, 'CAJE620420MABCDEHN', 45, '2016-07-14', 1140, 'Activa', 287);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (194, 10194, 'CAJE770501HABCDEIO', 44, '2002-02-06', 1930, 'Inactiva', 2291);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (195, 10195, 'KLKK560411HDFBFT25', 40, '2001-08-07', 1250, 'Inactiva', 1924);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (196, 10196, 'CAJE870707HABCDE5Y', 42, '2000-08-23', 1520, 'Suspendida', 1286);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (197, 10197, 'CAJE990226MABCDEEJ', 42, '2000-10-06', 40, 'Activa', 4292);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (198, 10198, 'CAJE640826HABCDEA4', 33, '2023-10-05', 890, 'Suspendida', 552);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (199, 10199, 'RHTI870610MDFWBL05', 30, '2003-09-06', 560, 'Inactiva', 4428);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (200, 10200, 'CAJE790915HABCDEKK', 34, '2005-12-25', 940, 'Suspendida', 3240);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (201, 10201, 'CAJE970501HABCDEG7', 30, '2007-03-09', 770, 'Activa', 3616);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (202, 10202, 'CAJE620223HABCDEMT', 45, '2021-03-24', 1860, 'Activa', 806);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (203, 10203, 'CAJE731220HABCDEHX', 41, '2000-12-06', 740, 'Suspendida', 4387);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (204, 10204, 'LZNJ950915MDFZYK62', 32, '2002-01-09', 1330, 'Suspendida', 2943);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (205, 10205, 'CAJE780627MABCDEN9', 35, '2009-02-20', 920, 'Inactiva', 1150);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (206, 10206, 'CAJE890930HABCDE3F', 38, '2014-02-25', 1910, 'Suspendida', 4833);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (207, 10207, 'CAJE800906MABCDE29', 41, '2010-01-30', 910, 'Activa', 2713);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (208, 10208, 'CAJE820311MABCDE50', 33, '2016-05-03', 1550, 'Activa', 734);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (209, 10209, 'CAJE551129MABCDEDY', 48, '2017-01-15', 1150, 'Activa', 385);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (210, 10210, 'CAJE800217HABCDE0E', 50, '2005-09-18', 260, 'Suspendida', 4746);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (211, 10211, 'CAJE910421HABCDE3U', 32, '2013-07-08', 1860, 'Suspendida', 2703);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (212, 10212, 'CAJE720723MABCDEIH', 26, '2010-03-05', 1780, 'Suspendida', 2010);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (213, 10213, 'CAJE770419HABCDEND', 49, '2008-01-18', 1390, 'Inactiva', 3071);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (214, 10214, 'CAJE740405MABCDE78', 24, '2021-02-04', 1570, 'Activa', 4587);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (215, 10215, 'CAJE720319MABCDEI8', 22, '2012-03-27', 1270, 'Inactiva', 1955);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (216, 10216, 'CAJE900922MABCDECU', 30, '2008-12-19', 1410, 'Inactiva', 2653);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (217, 10217, 'NCPR130514HDFNBC37', 48, '2004-07-14', 1880, 'Inactiva', 3722);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (218, 10218, 'CAJE831219MABCDE6Z', 40, '2017-10-08', 1580, 'Activa', 2484);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (219, 10219, 'CAJE660705MABCDEHQ', 27, '2012-03-24', 1210, 'Suspendida', 4095);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (220, 10220, 'CAJE930203MABCDEEU', 42, '2005-12-18', 1780, 'Suspendida', 2442);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (221, 10221, 'CAJE640523HABCDE0P', 23, '2009-01-15', 1320, 'Suspendida', 2988);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (222, 10222, 'CAJE770712HABCDE14', 25, '2004-03-30', 1030, 'Activa', 1506);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (223, 10223, 'CAJE640305MABCDEF2', 50, '2013-05-30', 1810, 'Activa', 3033);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (224, 10224, 'CAJE721102HABCDE9M', 37, '2004-04-16', 550, 'Inactiva', 4870);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (225, 10225, 'CAJE750207HABCDEGS', 36, '2015-05-26', 730, 'Activa', 894);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (226, 10226, 'CAJE780111MABCDEN6', 22, '2002-09-14', 1000, 'Inactiva', 2977);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (227, 10227, 'CAJE910609MABCDE15', 31, '2006-02-05', 710, 'Activa', 2801);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (228, 10228, 'CAJE670412HABCDEEH', 29, '2023-07-22', 1750, 'Inactiva', 2163);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (229, 10229, 'PBDB790714HDFQDC13', 46, '2010-04-07', 280, 'Suspendida', 3308);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (230, 10230, 'RZMV200215HDFRSP23', 23, '2010-11-10', 1110, 'Inactiva', 1289);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (231, 10231, 'CAJE590926MABCDEH6', 38, '2021-01-30', 1900, 'Suspendida', 2831);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (232, 10232, 'CAJE661020HABCDED8', 29, '2012-01-26', 1460, 'Activa', 664);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (233, 10233, 'MNUP390313MDFGNQ45', 29, '2017-12-19', 1790, 'Activa', 1886);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (234, 10234, 'CAJE770429HABCDELJ', 33, '2018-12-18', 1470, 'Activa', 526);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (235, 10235, 'CAJE670513HABCDE7V', 44, '2023-04-26', 1020, 'Activa', 1868);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (236, 10236, 'CAJE910313MABCDE2I', 36, '2024-01-12', 1390, 'Suspendida', 3935);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (237, 10237, 'CAJE610331HABCDEHM', 37, '2001-05-13', 1590, 'Inactiva', 3777);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (238, 10238, 'VHEX200213MDFWRC51', 22, '2021-04-10', 1390, 'Suspendida', 4826);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (239, 10239, 'SVSF080614MDFBLF36', 33, '2016-07-31', 1020, 'Activa', 1256);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (240, 10240, 'OJUC250710MDFFTZ07', 47, '2002-10-03', 1210, 'Inactiva', 4462);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (241, 10241, 'CAJE660923MABCDE94', 24, '2003-05-10', 1030, 'Inactiva', 1050);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (242, 10242, 'CAJE770214MABCDEF9', 24, '2026-06-19', 1430, 'Activa', 3020);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (243, 10243, 'CAJE740123HABCDE77', 33, '2009-04-08', 480, 'Inactiva', 3307);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (244, 10244, 'CAJE750419MABCDE6Q', 21, '2002-07-29', 1090, 'Activa', 2569);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (245, 10245, 'CAJE780327HABCDEIE', 48, '2019-03-22', 1830, 'Suspendida', 3994);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (246, 10246, 'CAJE531109MABCDEEQ', 30, '2019-12-03', 1250, 'Inactiva', 2678);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (247, 10247, 'CAJE870515MABCDEMR', 33, '2019-06-13', 480, 'Suspendida', 3365);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (248, 10248, 'CAJE690401HABCDED0', 44, '2006-06-20', 630, 'Inactiva', 2310);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (249, 10249, 'CAJE720701HABCDEEY', 37, '2012-02-06', 1060, 'Suspendida', 396);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (250, 10250, 'CAJE650214MABCDEBR', 21, '2002-07-24', 180, 'Activa', 4348);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (251, 10251, 'CAJE760513MABCDE5X', 39, '2001-04-08', 520, 'Suspendida', 162);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (252, 10252, 'CAJE860619MABCDE5A', 43, '2010-02-07', 900, 'Activa', 3185);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (253, 10253, 'CAJE790425MABCDEJZ', 40, '2010-07-18', 1320, 'Inactiva', 3431);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (254, 10254, 'CAJE720916MABCDEEZ', 42, '2002-02-09', 960, 'Activa', 627);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (255, 10255, 'CAJE850713HABCDEK3', 47, '2004-03-11', 810, 'Inactiva', 3087);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (256, 10256, 'CAJE601019MABCDEFO', 25, '2001-07-25', 170, 'Suspendida', 3780);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (257, 10257, 'CAJE840219MABCDE0T', 36, '2024-06-07', 20, 'Activa', 3105);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (258, 10258, 'CAJE940821HABCDE9D', 40, '2023-11-18', 740, 'Activa', 2467);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (259, 10259, 'FGYT180412HDFRPW26', 37, '2022-05-02', 1050, 'Suspendida', 1586);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (260, 10260, 'CAJE800608MABCDEE1', 24, '2011-04-23', 1970, 'Suspendida', 35);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (261, 10261, 'CAJE710712MABCDE1T', 26, '2014-09-01', 810, 'Suspendida', 3521);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (262, 10262, 'CAJE540423HABCDEMG', 40, '2006-01-02', 1440, 'Inactiva', 4887);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (263, 10263, 'CAJE620620HABCDEE2', 32, '2011-01-21', 1900, 'Suspendida', 4022);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (264, 10264, 'CAJE740921MABCDEDO', 25, '2015-06-13', 1430, 'Activa', 2899);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (265, 10265, 'CAJE750324HABCDEHK', 31, '2020-10-08', 1930, 'Suspendida', 3847);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (266, 10266, 'CAJE900922MABCDECU', 47, '2008-03-23', 300, 'Suspendida', 868);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (267, 10267, 'CAJE890513MABCDE6U', 33, '2011-04-01', 840, 'Activa', 1580);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (268, 10268, 'CAJE650523HABCDEBP', 36, '2022-11-04', 630, 'Suspendida', 3995);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (269, 10269, 'CAJE660103MABCDEKG', 48, '2008-06-05', 830, 'Suspendida', 2536);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (270, 10270, 'CAJE600913HABCDENK', 27, '2026-07-20', 950, 'Activa', 4986);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (271, 10271, 'CAJE750518HABCDEBH', 42, '2023-11-04', 840, 'Inactiva', 1279);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (272, 10272, 'CAJE740708HABCDEKO', 27, '2024-04-02', 1420, 'Inactiva', 3917);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (273, 10273, 'CAJE890915MABCDEI9', 46, '2008-03-03', 80, 'Suspendida', 1785);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (274, 10274, 'CAJE810105HABCDE5T', 45, '2011-09-14', 1490, 'Suspendida', 4327);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (275, 10275, 'CAJE870810MABCDE91', 24, '2009-11-14', 1690, 'Inactiva', 273);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (276, 10276, 'CAJE890513MABCDE6U', 38, '2000-01-03', 940, 'Activa', 2683);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (277, 10277, 'DRYF800918MDFKBD78', 42, '2015-07-24', 1160, 'Activa', 2182);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (278, 10278, 'CAJE510709HABCDE1G', 46, '2004-09-12', 280, 'Activa', 3851);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (279, 10279, 'CAJE780331MABCDEKL', 47, '2013-01-20', 70, 'Suspendida', 4419);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (280, 10280, 'KFDZ940616HDFYGK57', 35, '2006-08-30', 1920, 'Suspendida', 832);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (281, 10281, 'CAJE831219MABCDE6Z', 29, '2001-11-05', 630, 'Activa', 4563);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (282, 10282, 'CAJE710707MABCDE3O', 31, '2020-02-11', 530, 'Inactiva', 4013);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (283, 10283, 'CAJE720525HABCDE55', 21, '2015-02-27', 1270, 'Suspendida', 1654);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (284, 10284, 'CAJE780302MABCDECT', 45, '2009-11-10', 1630, 'Activa', 1271);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (285, 10285, 'WOCI950916MDFMHL61', 25, '2003-08-21', 840, 'Activa', 1291);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (286, 10286, 'CAJE870319MABCDE1H', 21, '2011-04-12', 1310, 'Activa', 2159);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (287, 10287, 'CAJE780407HABCDE5R', 32, '2011-08-18', 850, 'Activa', 867);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (288, 10288, 'CAJE670202HABCDEMM', 40, '2021-01-01', 240, 'Suspendida', 1677);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (289, 10289, 'CAJE800608MABCDEE1', 33, '2019-09-06', 1560, 'Activa', 3553);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (290, 10290, 'CAJE911216HABCDE0S', 23, '2012-01-15', 1980, 'Inactiva', 221);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (291, 10291, 'CAJE690425HABCDEMB', 48, '2005-06-26', 970, 'Suspendida', 3020);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (292, 10292, 'CAJE740718MABCDEJ6', 30, '2019-04-28', 1650, 'Inactiva', 1970);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (293, 10293, 'CAJE720815HABCDE8P', 49, '2017-10-09', 480, 'Suspendida', 1900);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (294, 10294, 'CAJE711226HABCDEFW', 40, '2012-12-03', 1250, 'Suspendida', 1019);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (295, 10295, 'CAJE811128HABCDEEE', 35, '2001-05-02', 1820, 'Suspendida', 1801);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (296, 10296, 'CAJE870810MABCDE91', 24, '2013-07-09', 190, 'Suspendida', 4855);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (297, 10297, 'CAJE820426HABCDEKH', 26, '2026-04-30', 1780, 'Activa', 4766);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (298, 10298, 'CAJE570109MABCDE1A', 35, '2017-11-28', 890, 'Suspendida', 324);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (299, 10299, 'CAJE681224HABCDE67', 29, '2020-07-07', 200, 'Activa', 2754);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (300, 10300, 'CAJE661204MABCDE89', 48, '2025-04-11', 240, 'Inactiva', 2450);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (301, 10301, 'CAJE580429HABCDEAQ', 24, '2014-06-18', 610, 'Suspendida', 4355);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (174, 10174, 'CAJE710707MABCDE3O', 20, '2015-11-12', 610, 'Suspendida', 3498);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (175, 10175, 'CAJE751202MABCDE3I', 20, '2023-04-02', 1920, 'Suspendida', 623);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (176, 10176, 'CAJE560428MABCDEH8', 20, '2001-02-07', 600, 'Suspendida', 4441);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (177, 10177, 'CAJE750107HABCDEJL', 20, '2005-08-09', 1470, 'Suspendida', 4263);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (178, 10178, 'CAJE720405HABCDEDB', 20, '2009-07-27', 1130, 'Inactiva', 3336);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (179, 10179, 'CAJE771005MABCDEMZ', 20, '2010-08-26', 1670, 'Suspendida', 4895);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (180, 10180, 'CAJE911221HABCDE5E', 20, '2003-03-07', 610, 'Suspendida', 2630);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (181, 10181, 'CAJE650523HABCDEBP', 20, '2001-02-14', 1420, 'Inactiva', 159);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (182, 10182, 'CAJE640130HABCDE32', 20, '2011-02-03', 270, 'Inactiva', 2869);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (183, 10183, 'CAJE940603HABCDE2V', 20, '2012-02-27', 80, 'Activa', 4543);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (184, 10184, 'CAJE660103MABCDENA', 20, '2014-08-31', 1970, 'Activa', 108);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (185, 10185, 'CAJE970318HABCDE80', 20, '2003-09-19', 470, 'Inactiva', 3061);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (186, 10186, 'CAJE860201MABCDE1X', 20, '2019-10-05', 1830, 'Suspendida', 1148);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (187, 10187, 'CAJE820615MABCDEDV', 20, '2014-09-30', 1320, 'Suspendida', 4873);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (188, 10188, 'CAJE620420MABCDEHN', 20, '2008-11-30', 770, 'Activa', 4201);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (189, 10189, 'JMES150611HDFTLD73', 20, '2016-07-18', 1410, 'Suspendida', 4465);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (190, 10190, 'XTXE170611HDFCJG47', 20, '2024-10-28', 660, 'Inactiva', 4072);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (191, 10191, 'WCSM460815HDFVBX93', 20, '2003-03-04', 560, 'Activa', 1185);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (192, 10192, 'CAJE650214MABCDEBR', 20, '2003-05-27', 1330, 'Activa', 987);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (193, 10193, 'CAJE620420MABCDEHN', 20, '2016-07-14', 1140, 'Activa', 287);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (194, 10194, 'CAJE770501HABCDEIO', 20, '2002-02-06', 1930, 'Inactiva', 2291);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (195, 10195, 'KLKK560411HDFBFT25', 20, '2001-08-07', 1250, 'Inactiva', 1924);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (196, 10196, 'CAJE870707HABCDE5Y', 20, '2000-08-23', 1520, 'Suspendida', 1286);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (197, 10197, 'CAJE990226MABCDEEJ', 20, '2000-10-06', 40, 'Activa', 4292);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (198, 10198, 'CAJE640826HABCDEA4', 20, '2023-10-05', 890, 'Suspendida', 552);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (199, 10199, 'RHTI870610MDFWBL05', 20, '2003-09-06', 560, 'Inactiva', 4428);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (200, 10200, 'CAJE790915HABCDEKK', 20, '2005-12-25', 940, 'Suspendida', 3240);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (201, 10201, 'CAJE970501HABCDEG7', 20, '2007-03-09', 770, 'Activa', 3616);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (202, 10202, 'CAJE620223HABCDEMT', 20, '2021-03-24', 1860, 'Activa', 806);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (203, 10203, 'CAJE731220HABCDEHX', 20, '2000-12-06', 740, 'Suspendida', 4387);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (204, 10204, 'LZNJ950915MDFZYK62', 20, '2002-01-09', 1330, 'Suspendida', 2943);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (205, 10205, 'CAJE780627MABCDEN9', 20, '2009-02-20', 920, 'Inactiva', 1150);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (206, 10206, 'CAJE890930HABCDE3F', 20, '2014-02-25', 1910, 'Suspendida', 4833);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (207, 10207, 'CAJE800906MABCDE29', 20, '2010-01-30', 910, 'Activa', 2713);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (208, 10208, 'CAJE820311MABCDE50', 20, '2016-05-03', 1550, 'Activa', 734);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (209, 10209, 'CAJE551129MABCDEDY', 20, '2017-01-15', 1150, 'Activa', 385);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (210, 10210, 'CAJE800217HABCDE0E', 20, '2005-09-18', 260, 'Suspendida', 4746);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (211, 10211, 'CAJE910421HABCDE3U', 20, '2013-07-08', 1860, 'Suspendida', 2703);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (212, 10212, 'CAJE720723MABCDEIH', 20, '2010-03-05', 1780, 'Suspendida', 2010);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (213, 10213, 'CAJE770419HABCDEND', 20, '2008-01-18', 1390, 'Inactiva', 3071);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (214, 10214, 'CAJE740405MABCDE78', 20, '2021-02-04', 1570, 'Activa', 4587);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (215, 10215, 'CAJE720319MABCDEI8', 20, '2012-03-27', 1270, 'Inactiva', 1955);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (216, 10216, 'CAJE900922MABCDECU', 20, '2008-12-19', 1410, 'Inactiva', 2653);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (217, 10217, 'NCPR130514HDFNBC37', 20, '2004-07-14', 1880, 'Inactiva', 3722);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (218, 10218, 'CAJE831219MABCDE6Z', 20, '2017-10-08', 1580, 'Activa', 2484);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (219, 10219, 'CAJE660705MABCDEHQ', 20, '2012-03-24', 1210, 'Suspendida', 4095);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (220, 10220, 'CAJE930203MABCDEEU', 20, '2005-12-18', 1780, 'Suspendida', 2442);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (221, 10221, 'CAJE640523HABCDE0P', 20, '2009-01-15', 1320, 'Suspendida', 2988);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (222, 10222, 'CAJE770712HABCDE14', 20, '2004-03-30', 1030, 'Activa', 1506);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (223, 10223, 'CAJE640305MABCDEF2', 20, '2013-05-30', 1810, 'Activa', 3033);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (224, 10224, 'CAJE721102HABCDE9M', 20, '2004-04-16', 550, 'Inactiva', 4870);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (225, 10225, 'CAJE750207HABCDEGS', 20, '2015-05-26', 730, 'Activa', 894);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (226, 10226, 'CAJE780111MABCDEN6', 20, '2002-09-14', 1000, 'Inactiva', 2977);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (227, 10227, 'CAJE910609MABCDE15', 20, '2006-02-05', 710, 'Activa', 2801);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (228, 10228, 'CAJE670412HABCDEEH', 20, '2023-07-22', 1750, 'Inactiva', 2163);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (229, 10229, 'PBDB790714HDFQDC13', 20, '2010-04-07', 280, 'Suspendida', 3308);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (230, 10230, 'RZMV200215HDFRSP23', 20, '2010-11-10', 1110, 'Inactiva', 1289);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (231, 10231, 'CAJE590926MABCDEH6', 20, '2021-01-30', 1900, 'Suspendida', 2831);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (232, 10232, 'CAJE661020HABCDED8', 20, '2012-01-26', 1460, 'Activa', 664);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (233, 10233, 'MNUP390313MDFGNQ45', 20, '2017-12-19', 1790, 'Activa', 1886);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (234, 10234, 'CAJE770429HABCDELJ', 20, '2018-12-18', 1470, 'Activa', 526);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (235, 10235, 'CAJE670513HABCDE7V', 20, '2023-04-26', 1020, 'Activa', 1868);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (236, 10236, 'CAJE910313MABCDE2I', 20, '2024-01-12', 1390, 'Suspendida', 3935);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (237, 10237, 'CAJE610331HABCDEHM', 20, '2001-05-13', 1590, 'Inactiva', 3777);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (238, 10238, 'VHEX200213MDFWRC51', 20, '2021-04-10', 1390, 'Suspendida', 4826);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (239, 10239, 'SVSF080614MDFBLF36', 20, '2016-07-31', 1020, 'Activa', 1256);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (240, 10240, 'OJUC250710MDFFTZ07', 20, '2002-10-03', 1210, 'Inactiva', 4462);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (241, 10241, 'CAJE660923MABCDE94', 20, '2003-05-10', 1030, 'Inactiva', 1050);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (242, 10242, 'CAJE770214MABCDEF9', 20, '2026-06-19', 1430, 'Activa', 3020);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (243, 10243, 'CAJE740123HABCDE77', 20, '2009-04-08', 480, 'Inactiva', 3307);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (244, 10244, 'CAJE750419MABCDE6Q', 20, '2002-07-29', 1090, 'Activa', 2569);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (245, 10245, 'CAJE780327HABCDEIE', 20, '2019-03-22', 1830, 'Suspendida', 3994);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (246, 10246, 'CAJE531109MABCDEEQ', 20, '2019-12-03', 1250, 'Inactiva', 2678);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (247, 10247, 'CAJE870515MABCDEMR', 20, '2019-06-13', 480, 'Suspendida', 3365);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (248, 10248, 'CAJE690401HABCDED0', 20, '2006-06-20', 630, 'Inactiva', 2310);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (249, 10249, 'CAJE720701HABCDEEY', 20, '2012-02-06', 1060, 'Suspendida', 396);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (250, 10250, 'CAJE650214MABCDEBR', 20, '2002-07-24', 180, 'Activa', 4348);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (251, 10251, 'CAJE760513MABCDE5X', 20, '2001-04-08', 520, 'Suspendida', 162);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (252, 10252, 'CAJE860619MABCDE5A', 20, '2010-02-07', 900, 'Activa', 3185);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (253, 10253, 'CAJE790425MABCDEJZ', 20, '2010-07-18', 1320, 'Inactiva', 3431);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (254, 10254, 'CAJE720916MABCDEEZ', 20, '2002-02-09', 960, 'Activa', 627);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (255, 10255, 'CAJE850713HABCDEK3', 20, '2004-03-11', 810, 'Inactiva', 3087);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (256, 10256, 'CAJE601019MABCDEFO', 20, '2001-07-25', 170, 'Suspendida', 3780);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (257, 10257, 'CAJE840219MABCDE0T', 20, '2024-06-07', 20, 'Activa', 3105);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (258, 10258, 'CAJE940821HABCDE9D', 20, '2023-11-18', 740, 'Activa', 2467);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (259, 10259, 'FGYT180412HDFRPW26', 20, '2022-05-02', 1050, 'Suspendida', 1586);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (260, 10260, 'CAJE800608MABCDEE1', 20, '2011-04-23', 1970, 'Suspendida', 35);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (261, 10261, 'CAJE710712MABCDE1T', 20, '2014-09-01', 810, 'Suspendida', 3521);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (262, 10262, 'CAJE540423HABCDEMG', 20, '2006-01-02', 1440, 'Inactiva', 4887);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (263, 10263, 'CAJE620620HABCDEE2', 20, '2011-01-21', 1900, 'Suspendida', 4022);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (264, 10264, 'CAJE740921MABCDEDO', 20, '2015-06-13', 1430, 'Activa', 2899);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (265, 10265, 'CAJE750324HABCDEHK', 20, '2020-10-08', 1930, 'Suspendida', 3847);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (266, 10266, 'CAJE900922MABCDECU', 20, '2008-03-23', 300, 'Suspendida', 868);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (267, 10267, 'CAJE890513MABCDE6U', 20, '2011-04-01', 840, 'Activa', 1580);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (268, 10268, 'CAJE650523HABCDEBP', 20, '2022-11-04', 630, 'Suspendida', 3995);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (269, 10269, 'CAJE660103MABCDEKG', 20, '2008-06-05', 830, 'Suspendida', 2536);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (270, 10270, 'CAJE600913HABCDENK', 20, '2026-07-20', 950, 'Activa', 4986);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (271, 10271, 'CAJE750518HABCDEBH', 20, '2023-11-04', 840, 'Inactiva', 1279);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (272, 10272, 'CAJE740708HABCDEKO', 20, '2024-04-02', 1420, 'Inactiva', 3917);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (273, 10273, 'CAJE890915MABCDEI9', 20, '2008-03-03', 80, 'Suspendida', 1785);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (274, 10274, 'CAJE810105HABCDE5T', 20, '2011-09-14', 1490, 'Suspendida', 4327);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (275, 10275, 'CAJE870810MABCDE91', 20, '2009-11-14', 1690, 'Inactiva', 273);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (276, 10276, 'CAJE890513MABCDE6U', 20, '2000-01-03', 940, 'Activa', 2683);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (277, 10277, 'DRYF800918MDFKBD78', 20, '2015-07-24', 1160, 'Activa', 2182);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (278, 10278, 'CAJE510709HABCDE1G', 20, '2004-09-12', 280, 'Activa', 3851);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (279, 10279, 'CAJE780331MABCDEKL', 20, '2013-01-20', 70, 'Suspendida', 4419);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (280, 10280, 'KFDZ940616HDFYGK57', 20, '2006-08-30', 1920, 'Suspendida', 832);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (281, 10281, 'CAJE831219MABCDE6Z', 20, '2001-11-05', 630, 'Activa', 4563);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (282, 10282, 'CAJE710707MABCDE3O', 20, '2020-02-11', 530, 'Inactiva', 4013);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (283, 10283, 'CAJE720525HABCDE55', 20, '2015-02-27', 1270, 'Suspendida', 1654);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (284, 10284, 'CAJE780302MABCDECT', 20, '2009-11-10', 1630, 'Activa', 1271);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (285, 10285, 'WOCI950916MDFMHL61', 20, '2003-08-21', 840, 'Activa', 1291);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (286, 10286, 'CAJE870319MABCDE1H', 20, '2011-04-12', 1310, 'Activa', 2159);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (287, 10287, 'CAJE780407HABCDE5R', 20, '2011-08-18', 850, 'Activa', 867);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (288, 10288, 'CAJE670202HABCDEMM', 20, '2021-01-01', 240, 'Suspendida', 1677);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (289, 10289, 'CAJE800608MABCDEE1', 20, '2019-09-06', 1560, 'Activa', 3553);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (290, 10290, 'CAJE911216HABCDE0S', 20, '2012-01-15', 1980, 'Inactiva', 221);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (291, 10291, 'CAJE690425HABCDEMB', 20, '2005-06-26', 970, 'Suspendida', 3020);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (292, 10292, 'CAJE740718MABCDEJ6', 20, '2019-04-28', 1650, 'Inactiva', 1970);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (293, 10293, 'CAJE720815HABCDE8P', 20, '2017-10-09', 480, 'Suspendida', 1900);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (294, 10294, 'CAJE711226HABCDEFW', 20, '2012-12-03', 1250, 'Suspendida', 1019);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (295, 10295, 'CAJE811128HABCDEEE', 20, '2001-05-02', 1820, 'Suspendida', 1801);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (296, 10296, 'CAJE870810MABCDE91', 20, '2013-07-09', 190, 'Suspendida', 4855);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (297, 10297, 'CAJE820426HABCDEKH', 20, '2026-04-30', 1780, 'Activa', 4766);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (298, 10298, 'CAJE570109MABCDE1A', 20, '2017-11-28', 890, 'Suspendida', 324);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (299, 10299, 'CAJE681224HABCDE67', 20, '2020-07-07', 200, 'Activa', 2754);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (300, 10300, 'CAJE661204MABCDE89', 20, '2025-04-11', 240, 'Inactiva', 2450);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (301, 10301, 'CAJE580429HABCDEAQ', 20, '2014-06-18', 610, 'Suspendida', 4355);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (302, 10302, 'CAJE681109MABCDE2F', 20, '2001-04-28', 1890, 'Suspendida', 1762);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (303, 10303, 'CAJE561231MABCDE34', 44, '2024-06-04', 1450, 'Activa', 2145);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (304, 10304, 'CAJE730321MABCDEAN', 29, '2004-09-16', 990, 'Suspendida', 4512);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (305, 10305, 'MWKJ490410HDFZXL87', 26, '2024-08-05', 80, 'Suspendida', 2752);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (306, 10306, 'CAJE930821HABCDEA0', 48, '2020-04-11', 1390, 'Activa', 4579);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (307, 10307, 'DRYF800918MDFKBD78', 43, '2026-07-15', 60, 'Activa', 221);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (308, 10308, 'FZGM430115HDFLXW11', 39, '2017-04-25', 1870, 'Activa', 2220);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (309, 10309, 'CAJE730923MABCDE6K', 31, '2017-11-01', 320, 'Suspendida', 2029);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (310, 10310, 'CAJE600727MABCDEAR', 37, '2022-08-10', 70, 'Activa', 520);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (311, 10311, 'CAJE670601HABCDEJJ', 24, '2024-10-16', 1520, 'Activa', 550);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (312, 10312, 'CAJE720815HABCDE8P', 25, '2021-10-12', 30, 'Activa', 349);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (313, 10313, 'CAJE590530MABCDELO', 40, '2022-02-02', 1460, 'Suspendida', 4308);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (314, 10314, 'CAJE960518MABCDE7Y', 25, '2003-11-17', 380, 'Activa', 2508);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (315, 10315, 'CAJE941113MABCDEEM', 31, '2008-10-19', 570, 'Inactiva', 3591);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (316, 10316, 'CAJE930531MABCDE9U', 42, '2004-07-28', 1280, 'Inactiva', 2275);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (317, 10317, 'QDYR060817MDFTDH92', 40, '2013-03-23', 80, 'Activa', 782);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (318, 10318, 'UTJY490514HDFGKR62', 39, '2022-02-22', 750, 'Inactiva', 2621);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (319, 10319, 'CAJE551025HABCDEIY', 34, '2006-08-16', 1900, 'Activa', 168);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (320, 10320, 'CAJE800613HABCDE3X', 31, '2021-01-01', 1160, 'Inactiva', 2310);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (321, 10321, 'DRPP680713MDFYKP04', 29, '2000-04-14', 480, 'Activa', 342);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (322, 10322, 'CAJE780327HABCDEIE', 25, '2024-01-10', 1930, 'Suspendida', 258);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (323, 10323, 'CAJE750419MABCDE6Q', 25, '2021-08-28', 1260, 'Activa', 1048);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (324, 10324, 'CAJE580429HABCDEAQ', 39, '2017-11-09', 710, 'Suspendida', 1650);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (325, 10325, 'CAJE640810HABCDEMO', 46, '2001-12-12', 1230, 'Activa', 2674);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (326, 10326, 'CAJE660204MABCDEJT', 32, '2008-10-07', 890, 'Inactiva', 2499);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (327, 10327, 'CAJE771209MABCDEL0', 35, '2022-08-10', 1840, 'Inactiva', 4569);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (328, 10328, 'FBYW440515MDFBQN78', 23, '2026-08-13', 710, 'Suspendida', 955);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (329, 10329, 'CAJE880907HABCDEJP', 50, '2019-09-17', 1760, 'Activa', 248);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (330, 10330, 'CAJE561215HABCDEB8', 26, '2026-03-14', 1740, 'Suspendida', 3352);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (331, 10331, 'CAJE770917MABCDELN', 37, '2018-10-04', 1080, 'Suspendida', 3332);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (332, 10332, 'CAJE730712MABCDE7N', 34, '2017-10-11', 1810, 'Activa', 1551);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (333, 10333, 'ZQHS500410MDFZPH94', 32, '2011-04-02', 570, 'Activa', 1771);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (334, 10334, 'CAJE740613HABCDEJD', 37, '2018-04-18', 920, 'Suspendida', 653);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (335, 10335, 'CAJE720121HABCDE23', 23, '2025-10-05', 1190, 'Suspendida', 3807);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (336, 10336, 'CAJE781201MABCDENB', 21, '2005-05-20', 60, 'Activa', 4037);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (337, 10337, 'YYKZ780515HDFPCZ04', 46, '2006-04-09', 1650, 'Inactiva', 4716);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (338, 10338, 'CAJE780801HABCDE7W', 32, '2024-05-05', 230, 'Suspendida', 2594);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (339, 10339, 'CAJE941229MABCDEHD', 25, '2003-01-13', 870, 'Suspendida', 1860);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (303, 10303, 'CAJE561231MABCDE34', 20, '2024-06-04', 1450, 'Activa', 2145);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (304, 10304, 'CAJE730321MABCDEAN', 20, '2004-09-16', 990, 'Suspendida', 4512);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (305, 10305, 'MWKJ490410HDFZXL87', 20, '2024-08-05', 80, 'Suspendida', 2752);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (306, 10306, 'CAJE930821HABCDEA0', 20, '2020-04-11', 1390, 'Activa', 4579);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (307, 10307, 'DRYF800918MDFKBD78', 20, '2026-07-15', 60, 'Activa', 221);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (308, 10308, 'FZGM430115HDFLXW11', 20, '2017-04-25', 1870, 'Activa', 2220);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (309, 10309, 'CAJE730923MABCDE6K', 20, '2017-11-01', 320, 'Suspendida', 2029);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (310, 10310, 'CAJE600727MABCDEAR', 20, '2022-08-10', 70, 'Activa', 520);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (311, 10311, 'CAJE670601HABCDEJJ', 20, '2024-10-16', 1520, 'Activa', 550);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (312, 10312, 'CAJE720815HABCDE8P', 20, '2021-10-12', 30, 'Activa', 349);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (313, 10313, 'CAJE590530MABCDELO', 20, '2022-02-02', 1460, 'Suspendida', 4308);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (314, 10314, 'CAJE960518MABCDE7Y', 20, '2003-11-17', 380, 'Activa', 2508);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (315, 10315, 'CAJE941113MABCDEEM', 20, '2008-10-19', 570, 'Inactiva', 3591);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (316, 10316, 'CAJE930531MABCDE9U', 20, '2004-07-28', 1280, 'Inactiva', 2275);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (317, 10317, 'QDYR060817MDFTDH92', 20, '2013-03-23', 80, 'Activa', 782);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (318, 10318, 'UTJY490514HDFGKR62', 20, '2022-02-22', 750, 'Inactiva', 2621);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (319, 10319, 'CAJE551025HABCDEIY', 20, '2006-08-16', 1900, 'Activa', 168);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (320, 10320, 'CAJE800613HABCDE3X', 20, '2021-01-01', 1160, 'Inactiva', 2310);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (321, 10321, 'DRPP680713MDFYKP04', 20, '2000-04-14', 480, 'Activa', 342);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (322, 10322, 'CAJE780327HABCDEIE', 20, '2024-01-10', 1930, 'Suspendida', 258);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (323, 10323, 'CAJE750419MABCDE6Q', 20, '2021-08-28', 1260, 'Activa', 1048);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (324, 10324, 'CAJE580429HABCDEAQ', 20, '2017-11-09', 710, 'Suspendida', 1650);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (325, 10325, 'CAJE640810HABCDEMO', 20, '2001-12-12', 1230, 'Activa', 2674);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (326, 10326, 'CAJE660204MABCDEJT', 20, '2008-10-07', 890, 'Inactiva', 2499);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (327, 10327, 'CAJE771209MABCDEL0', 20, '2022-08-10', 1840, 'Inactiva', 4569);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (328, 10328, 'FBYW440515MDFBQN78', 20, '2026-08-13', 710, 'Suspendida', 955);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (329, 10329, 'CAJE880907HABCDEJP', 20, '2019-09-17', 1760, 'Activa', 248);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (330, 10330, 'CAJE561215HABCDEB8', 20, '2026-03-14', 1740, 'Suspendida', 3352);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (331, 10331, 'CAJE770917MABCDELN', 20, '2018-10-04', 1080, 'Suspendida', 3332);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (332, 10332, 'CAJE730712MABCDE7N', 20, '2017-10-11', 1810, 'Activa', 1551);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (333, 10333, 'ZQHS500410MDFZPH94', 20, '2011-04-02', 570, 'Activa', 1771);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (334, 10334, 'CAJE740613HABCDEJD', 20, '2018-04-18', 920, 'Suspendida', 653);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (335, 10335, 'CAJE720121HABCDE23', 20, '2025-10-05', 1190, 'Suspendida', 3807);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (336, 10336, 'CAJE781201MABCDENB', 20, '2005-05-20', 60, 'Activa', 4037);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (337, 10337, 'YYKZ780515HDFPCZ04', 20, '2006-04-09', 1650, 'Inactiva', 4716);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (338, 10338, 'CAJE780801HABCDE7W', 20, '2024-05-05', 230, 'Suspendida', 2594);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (339, 10339, 'CAJE941229MABCDEHD', 20, '2003-01-13', 870, 'Suspendida', 1860);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (340, 10340, 'CAJE870707HABCDE5Y', 20, '2010-04-19', 250, 'Inactiva', 801);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (341, 10341, 'CAJE730304MABCDE11', 30, '2021-07-11', 680, 'Suspendida', 1717);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (342, 10342, 'ELWX740117MDFBYT61', 38, '2019-07-21', 1170, 'Suspendida', 2548);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (343, 10343, 'CAJE631005MABCDEI3', 46, '2003-09-24', 1680, 'Activa', 3743);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (344, 10344, 'CAJE890418MABCDE6V', 38, '2024-10-10', 1690, 'Suspendida', 679);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (345, 10345, 'CAJE730314HABCDE31', 40, '2010-10-26', 110, 'Inactiva', 4362);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (346, 10346, 'CAJE700825HABCDEMF', 48, '2002-02-17', 1560, 'Activa', 4723);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (347, 10347, 'JSAE870117HDFFYN45', 46, '2020-10-30', 660, 'Activa', 3258);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (348, 10348, 'CAJE880908HABCDEJ0', 25, '2001-05-17', 300, 'Inactiva', 3884);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (349, 10349, 'CAJE541020HABCDE8N', 49, '2010-01-03', 600, 'Inactiva', 130);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (350, 10350, 'CAJE650423MABCDE8L', 49, '2006-08-02', 950, 'Activa', 3863);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (351, 10351, 'CAJE760724MABCDEDX', 44, '2008-03-13', 800, 'Activa', 175);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (352, 10352, 'CAJE861016MABCDEC8', 33, '2012-09-02', 280, 'Activa', 4679);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (353, 10353, 'CAJE720614HABCDEBC', 24, '2001-12-09', 530, 'Inactiva', 1288);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (354, 10354, 'CAJE560428MABCDEH8', 32, '2009-01-04', 630, 'Suspendida', 3798);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (355, 10355, 'CAJE800602MABCDE6I', 46, '2000-03-21', 1030, 'Inactiva', 1727);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (356, 10356, 'CAJE840507MABCDEGZ', 23, '2015-06-17', 680, 'Inactiva', 155);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (357, 10357, 'CAJE660517HABCDE7D', 37, '2018-12-06', 470, 'Inactiva', 4001);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (358, 10358, 'CAJE840408HABCDE8J', 36, '2012-06-04', 1810, 'Inactiva', 1397);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (359, 10359, 'CAJE541020HABCDE8N', 21, '2024-02-20', 160, 'Inactiva', 1679);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (360, 10360, 'CAJE760311HABCDEA7', 29, '2016-10-26', 1260, 'Inactiva', 3083);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (361, 10361, 'CAJE640305MABCDEF2', 41, '2008-09-12', 1180, 'Inactiva', 1113);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (362, 10362, 'CAJE741107MABCDELC', 48, '2018-12-18', 670, 'Suspendida', 1955);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (363, 10363, 'CAJE810105HABCDE5T', 34, '2021-01-22', 530, 'Inactiva', 2675);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (364, 10364, 'CAJE560221MABCDECL', 28, '2026-08-11', 740, 'Suspendida', 1612);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (341, 10341, 'CAJE730304MABCDE11', 20, '2021-07-11', 680, 'Suspendida', 1717);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (342, 10342, 'ELWX740117MDFBYT61', 20, '2019-07-21', 1170, 'Suspendida', 2548);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (343, 10343, 'CAJE631005MABCDEI3', 20, '2003-09-24', 1680, 'Activa', 3743);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (344, 10344, 'CAJE890418MABCDE6V', 20, '2024-10-10', 1690, 'Suspendida', 679);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (345, 10345, 'CAJE730314HABCDE31', 20, '2010-10-26', 110, 'Inactiva', 4362);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (346, 10346, 'CAJE700825HABCDEMF', 20, '2002-02-17', 1560, 'Activa', 4723);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (347, 10347, 'JSAE870117HDFFYN45', 20, '2020-10-30', 660, 'Activa', 3258);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (348, 10348, 'CAJE880908HABCDEJ0', 20, '2001-05-17', 300, 'Inactiva', 3884);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (349, 10349, 'CAJE541020HABCDE8N', 20, '2010-01-03', 600, 'Inactiva', 130);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (350, 10350, 'CAJE650423MABCDE8L', 20, '2006-08-02', 950, 'Activa', 3863);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (351, 10351, 'CAJE760724MABCDEDX', 20, '2008-03-13', 800, 'Activa', 175);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (352, 10352, 'CAJE861016MABCDEC8', 20, '2012-09-02', 280, 'Activa', 4679);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (353, 10353, 'CAJE720614HABCDEBC', 20, '2001-12-09', 530, 'Inactiva', 1288);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (354, 10354, 'CAJE560428MABCDEH8', 20, '2009-01-04', 630, 'Suspendida', 3798);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (355, 10355, 'CAJE800602MABCDE6I', 20, '2000-03-21', 1030, 'Inactiva', 1727);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (356, 10356, 'CAJE840507MABCDEGZ', 20, '2015-06-17', 680, 'Inactiva', 155);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (357, 10357, 'CAJE660517HABCDE7D', 20, '2018-12-06', 470, 'Inactiva', 4001);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (358, 10358, 'CAJE840408HABCDE8J', 20, '2012-06-04', 1810, 'Inactiva', 1397);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (359, 10359, 'CAJE541020HABCDE8N', 20, '2024-02-20', 160, 'Inactiva', 1679);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (360, 10360, 'CAJE760311HABCDEA7', 20, '2016-10-26', 1260, 'Inactiva', 3083);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (361, 10361, 'CAJE640305MABCDEF2', 20, '2008-09-12', 1180, 'Inactiva', 1113);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (362, 10362, 'CAJE741107MABCDELC', 20, '2018-12-18', 670, 'Suspendida', 1955);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (363, 10363, 'CAJE810105HABCDE5T', 20, '2021-01-22', 530, 'Inactiva', 2675);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (364, 10364, 'CAJE560221MABCDECL', 20, '2026-08-11', 740, 'Suspendida', 1612);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (365, 10365, 'CAJE771022HABCDEGV', 20, '2023-09-17', 1420, 'Inactiva', 428);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (366, 10366, 'CAJE730922MABCDEKN', 27, '2014-08-17', 450, 'Inactiva', 4128);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (367, 10367, 'CAJE601008MABCDENH', 44, '2009-03-20', 1710, 'Activa', 2271);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (368, 10368, 'CAJE861210HABCDEM7', 49, '2016-05-04', 280, 'Inactiva', 471);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (369, 10369, 'CAJE890403HABCDEJH', 28, '2003-05-01', 1930, 'Inactiva', 4825);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (370, 10370, 'CAJE630520HABCDE3R', 24, '2011-06-09', 400, 'Activa', 3316);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (371, 10371, 'CAJE671229HABCDEK1', 28, '2000-01-30', 300, 'Activa', 4832);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (372, 10372, 'CAJE921108MABCDEG6', 31, '2016-01-18', 950, 'Inactiva', 558);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (373, 10373, 'CAJE850901HABCDECW', 39, '2012-07-04', 700, 'Activa', 1930);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (374, 10374, 'CAJE910421HABCDE3U', 49, '2009-05-28', 1460, 'Inactiva', 1608);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (375, 10375, 'KUTC300911HDFYXP83', 50, '2026-03-23', 1550, 'Inactiva', 4508);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (376, 10376, 'CAJE700713HABCDE2W', 40, '2010-03-15', 1890, 'Suspendida', 4833);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (377, 10377, 'CAJE721111MABCDEAG', 48, '2010-07-04', 830, 'Suspendida', 1719);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (378, 10378, 'CAJE640130HABCDE32', 47, '2002-11-25', 370, 'Inactiva', 4694);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (379, 10379, 'CAJE750518HABCDEBH', 25, '2015-09-11', 280, 'Suspendida', 4160);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (380, 10380, 'CAJE740722MABCDE6E', 36, '2005-06-09', 1160, 'Activa', 3795);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (381, 10381, 'EBTA870512MDFFBS30', 21, '2008-02-26', 1600, 'Inactiva', 548);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (382, 10382, 'CAJE721110MABCDEFN', 21, '2014-08-15', 1830, 'Suspendida', 2850);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (383, 10383, 'CAJE730816MABCDEAF', 22, '2013-03-17', 1290, 'Suspendida', 1830);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (384, 10384, 'CAJE721102HABCDE9M', 47, '2026-04-21', 910, 'Suspendida', 4627);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (385, 10385, 'CAJE590926MABCDEH6', 46, '2011-05-03', 500, 'Suspendida', 2227);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (386, 10386, 'CAJE630920HABCDE1D', 25, '2008-05-10', 1490, 'Activa', 2036);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (387, 10387, 'CAJE980505HABCDEHA', 36, '2025-01-08', 1220, 'Inactiva', 1931);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (388, 10388, 'CAJE810926MABCDECS', 42, '2013-02-07', 420, 'Activa', 2442);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (389, 10389, 'CAJE580806MABCDE97', 27, '2023-08-04', 250, 'Inactiva', 4765);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (390, 10390, 'CAJE910313MABCDE2I', 45, '2025-11-01', 1810, 'Suspendida', 2507);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (391, 10391, 'MWKJ490410HDFZXL87', 36, '2020-05-25', 480, 'Suspendida', 614);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (392, 10392, 'CAJE670706HABCDEFE', 43, '2019-06-15', 1060, 'Suspendida', 277);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (393, 10393, 'QWWS180114HDFWTN72', 44, '2016-05-03', 190, 'Inactiva', 4303);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (394, 10394, 'CAJE860619MABCDE5A', 28, '2016-11-15', 490, 'Activa', 3258);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (395, 10395, 'CAJE590721MABCDEEW', 40, '2014-10-16', 330, 'Suspendida', 3201);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (396, 10396, 'CAJE711012MABCDE4C', 28, '2020-12-20', 550, 'Inactiva', 2467);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (397, 10397, 'RITW040510HDFDPT77', 21, '2022-03-04', 1260, 'Suspendida', 2904);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (398, 10398, 'XTXE170611HDFCJG47', 36, '2009-03-31', 1320, 'Inactiva', 1588);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (399, 10399, 'CAJE791113HABCDEFU', 35, '2000-11-21', 1670, 'Inactiva', 1128);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (400, 10400, 'CAJE711104HABCDE7T', 36, '2002-04-19', 620, 'Activa', 1412);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (401, 10401, 'CAJE671229HABCDEK1', 40, '2023-02-08', 950, 'Inactiva', 3345);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (402, 10402, 'CAJE520830MABCDE6A', 47, '2005-08-12', 810, 'Inactiva', 28);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (403, 10403, 'CAJE720828MABCDEK8', 24, '2021-03-07', 1680, 'Suspendida', 1575);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (404, 10404, 'CAJE621104MABCDE9V', 29, '2014-05-06', 60, 'Suspendida', 3834);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (405, 10405, 'CAJE691101HABCDE63', 29, '2002-02-19', 1880, 'Inactiva', 2876);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (406, 10406, 'CAJE620125MABCDEM6', 40, '2012-05-12', 1710, 'Suspendida', 1590);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (407, 10407, 'NYGJ210613MDFDCK90', 48, '2017-10-16', 410, 'Suspendida', 4928);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (408, 10408, 'CAJE771117HABCDE66', 47, '2026-07-10', 1970, 'Inactiva', 1593);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (409, 10409, 'CAJE510709HABCDE1G', 45, '2012-03-21', 750, 'Activa', 3219);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (410, 10410, 'CAJE820402HABCDED3', 38, '2001-07-16', 1650, 'Activa', 1098);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (411, 10411, 'PYJO840319MDFLGS42', 49, '2017-01-12', 1300, 'Suspendida', 2175);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (412, 10412, 'CAJE840928MABCDEI0', 40, '2006-12-14', 310, 'Suspendida', 398);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (413, 10413, 'CAJE941113MABCDEEM', 32, '2021-11-17', 690, 'Activa', 1420);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (414, 10414, 'CXCL930916HDFGHC07', 26, '2006-02-14', 1560, 'Inactiva', 1432);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (415, 10415, 'CAJE890204MABCDEKR', 39, '2004-11-05', 1600, 'Suspendida', 527);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (416, 10416, 'LZNJ950915MDFZYK62', 35, '2000-07-06', 1870, 'Suspendida', 4931);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (417, 10417, 'CAJE800217HABCDE0E', 32, '2020-11-15', 1830, 'Activa', 1625);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (418, 10418, 'CAJE830603HABCDE7F', 33, '2005-07-04', 1260, 'Suspendida', 613);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (419, 10419, 'CAJE780601MABCDE61', 33, '2009-07-14', 840, 'Inactiva', 2007);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (420, 10420, 'CAJE790617HABCDEF4', 45, '2001-01-31', 70, 'Inactiva', 1704);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (421, 10421, 'CAJE651026HABCDELU', 42, '2024-03-14', 120, 'Inactiva', 3595);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (422, 10422, 'CAJE841202MABCDEI1', 46, '2026-01-29', 560, 'Inactiva', 72);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (423, 10423, 'CAJE861128HABCDEID', 31, '2012-04-22', 1560, 'Inactiva', 1721);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (424, 10424, 'CAJE790823MABCDE1K', 32, '2018-07-17', 680, 'Suspendida', 1237);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (425, 10425, 'CAJE900409MABCDEE6', 40, '2010-12-02', 1620, 'Activa', 1004);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (426, 10426, 'CAJE980929MABCDE4Q', 40, '2019-08-28', 1180, 'Activa', 4374);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (427, 10427, 'CAJE561215HABCDEB8', 38, '2013-07-09', 360, 'Suspendida', 2464);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (428, 10428, 'CAJE850108MABCDEMY', 21, '2005-02-20', 1030, 'Activa', 1829);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (429, 10429, 'CAJE851011HABCDEEN', 36, '2000-11-06', 1360, 'Activa', 3791);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (430, 10430, 'CAJE691022HABCDEBS', 50, '2006-09-28', 1630, 'Inactiva', 2313);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (431, 10431, 'CAJE980505HABCDEHA', 22, '2021-04-02', 230, 'Inactiva', 181);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (432, 10432, 'CAJE960111MABCDE3W', 41, '2020-08-13', 1290, 'Inactiva', 1395);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (433, 10433, 'CAJE840102MABCDEFG', 32, '2002-05-25', 490, 'Suspendida', 2588);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (434, 10434, 'YGUL510716MDFYHB10', 46, '2001-02-06', 1640, 'Suspendida', 791);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (435, 10435, 'CAJE650131HABCDE2P', 49, '2018-08-17', 950, 'Activa', 118);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (436, 10436, 'CAJE670923MABCDE9X', 29, '2013-07-14', 10, 'Inactiva', 3645);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (437, 10437, 'CAJE690629HABCDEE5', 33, '2021-02-01', 1840, 'Activa', 250);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (438, 10438, 'CAJE900922MABCDECU', 27, '2016-06-14', 1510, 'Inactiva', 4602);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (366, 10366, 'CAJE730922MABCDEKN', 20, '2014-08-17', 450, 'Inactiva', 4128);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (367, 10367, 'CAJE601008MABCDENH', 20, '2009-03-20', 1710, 'Activa', 2271);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (368, 10368, 'CAJE861210HABCDEM7', 20, '2016-05-04', 280, 'Inactiva', 471);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (369, 10369, 'CAJE890403HABCDEJH', 20, '2003-05-01', 1930, 'Inactiva', 4825);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (370, 10370, 'CAJE630520HABCDE3R', 20, '2011-06-09', 400, 'Activa', 3316);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (371, 10371, 'CAJE671229HABCDEK1', 20, '2000-01-30', 300, 'Activa', 4832);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (372, 10372, 'CAJE921108MABCDEG6', 20, '2016-01-18', 950, 'Inactiva', 558);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (373, 10373, 'CAJE850901HABCDECW', 20, '2012-07-04', 700, 'Activa', 1930);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (374, 10374, 'CAJE910421HABCDE3U', 20, '2009-05-28', 1460, 'Inactiva', 1608);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (375, 10375, 'KUTC300911HDFYXP83', 20, '2026-03-23', 1550, 'Inactiva', 4508);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (376, 10376, 'CAJE700713HABCDE2W', 20, '2010-03-15', 1890, 'Suspendida', 4833);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (377, 10377, 'CAJE721111MABCDEAG', 20, '2010-07-04', 830, 'Suspendida', 1719);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (378, 10378, 'CAJE640130HABCDE32', 20, '2002-11-25', 370, 'Inactiva', 4694);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (379, 10379, 'CAJE750518HABCDEBH', 20, '2015-09-11', 280, 'Suspendida', 4160);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (380, 10380, 'CAJE740722MABCDE6E', 20, '2005-06-09', 1160, 'Activa', 3795);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (381, 10381, 'EBTA870512MDFFBS30', 20, '2008-02-26', 1600, 'Inactiva', 548);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (382, 10382, 'CAJE721110MABCDEFN', 20, '2014-08-15', 1830, 'Suspendida', 2850);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (383, 10383, 'CAJE730816MABCDEAF', 20, '2013-03-17', 1290, 'Suspendida', 1830);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (384, 10384, 'CAJE721102HABCDE9M', 20, '2026-04-21', 910, 'Suspendida', 4627);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (385, 10385, 'CAJE590926MABCDEH6', 20, '2011-05-03', 500, 'Suspendida', 2227);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (386, 10386, 'CAJE630920HABCDE1D', 20, '2008-05-10', 1490, 'Activa', 2036);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (387, 10387, 'CAJE980505HABCDEHA', 20, '2025-01-08', 1220, 'Inactiva', 1931);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (388, 10388, 'CAJE810926MABCDECS', 20, '2013-02-07', 420, 'Activa', 2442);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (389, 10389, 'CAJE580806MABCDE97', 20, '2023-08-04', 250, 'Inactiva', 4765);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (390, 10390, 'CAJE910313MABCDE2I', 20, '2025-11-01', 1810, 'Suspendida', 2507);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (391, 10391, 'MWKJ490410HDFZXL87', 20, '2020-05-25', 480, 'Suspendida', 614);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (392, 10392, 'CAJE670706HABCDEFE', 20, '2019-06-15', 1060, 'Suspendida', 277);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (393, 10393, 'QWWS180114HDFWTN72', 20, '2016-05-03', 190, 'Inactiva', 4303);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (394, 10394, 'CAJE860619MABCDE5A', 20, '2016-11-15', 490, 'Activa', 3258);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (395, 10395, 'CAJE590721MABCDEEW', 20, '2014-10-16', 330, 'Suspendida', 3201);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (396, 10396, 'CAJE711012MABCDE4C', 20, '2020-12-20', 550, 'Inactiva', 2467);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (397, 10397, 'RITW040510HDFDPT77', 20, '2022-03-04', 1260, 'Suspendida', 2904);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (398, 10398, 'XTXE170611HDFCJG47', 20, '2009-03-31', 1320, 'Inactiva', 1588);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (399, 10399, 'CAJE791113HABCDEFU', 20, '2000-11-21', 1670, 'Inactiva', 1128);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (400, 10400, 'CAJE711104HABCDE7T', 20, '2002-04-19', 620, 'Activa', 1412);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (401, 10401, 'CAJE671229HABCDEK1', 20, '2023-02-08', 950, 'Inactiva', 3345);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (402, 10402, 'CAJE520830MABCDE6A', 20, '2005-08-12', 810, 'Inactiva', 28);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (403, 10403, 'CAJE720828MABCDEK8', 20, '2021-03-07', 1680, 'Suspendida', 1575);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (404, 10404, 'CAJE621104MABCDE9V', 20, '2014-05-06', 60, 'Suspendida', 3834);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (405, 10405, 'CAJE691101HABCDE63', 20, '2002-02-19', 1880, 'Inactiva', 2876);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (406, 10406, 'CAJE620125MABCDEM6', 20, '2012-05-12', 1710, 'Suspendida', 1590);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (407, 10407, 'NYGJ210613MDFDCK90', 20, '2017-10-16', 410, 'Suspendida', 4928);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (408, 10408, 'CAJE771117HABCDE66', 20, '2026-07-10', 1970, 'Inactiva', 1593);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (409, 10409, 'CAJE510709HABCDE1G', 20, '2012-03-21', 750, 'Activa', 3219);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (410, 10410, 'CAJE820402HABCDED3', 20, '2001-07-16', 1650, 'Activa', 1098);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (411, 10411, 'PYJO840319MDFLGS42', 20, '2017-01-12', 1300, 'Suspendida', 2175);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (412, 10412, 'CAJE840928MABCDEI0', 20, '2006-12-14', 310, 'Suspendida', 398);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (413, 10413, 'CAJE941113MABCDEEM', 20, '2021-11-17', 690, 'Activa', 1420);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (414, 10414, 'CXCL930916HDFGHC07', 20, '2006-02-14', 1560, 'Inactiva', 1432);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (415, 10415, 'CAJE890204MABCDEKR', 20, '2004-11-05', 1600, 'Suspendida', 527);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (416, 10416, 'LZNJ950915MDFZYK62', 20, '2000-07-06', 1870, 'Suspendida', 4931);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (417, 10417, 'CAJE800217HABCDE0E', 20, '2020-11-15', 1830, 'Activa', 1625);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (418, 10418, 'CAJE830603HABCDE7F', 20, '2005-07-04', 1260, 'Suspendida', 613);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (419, 10419, 'CAJE780601MABCDE61', 20, '2009-07-14', 840, 'Inactiva', 2007);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (420, 10420, 'CAJE790617HABCDEF4', 20, '2001-01-31', 70, 'Inactiva', 1704);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (421, 10421, 'CAJE651026HABCDELU', 20, '2024-03-14', 120, 'Inactiva', 3595);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (422, 10422, 'CAJE841202MABCDEI1', 20, '2026-01-29', 560, 'Inactiva', 72);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (423, 10423, 'CAJE861128HABCDEID', 20, '2012-04-22', 1560, 'Inactiva', 1721);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (424, 10424, 'CAJE790823MABCDE1K', 20, '2018-07-17', 680, 'Suspendida', 1237);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (425, 10425, 'CAJE900409MABCDEE6', 20, '2010-12-02', 1620, 'Activa', 1004);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (426, 10426, 'CAJE980929MABCDE4Q', 20, '2019-08-28', 1180, 'Activa', 4374);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (427, 10427, 'CAJE561215HABCDEB8', 20, '2013-07-09', 360, 'Suspendida', 2464);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (428, 10428, 'CAJE850108MABCDEMY', 20, '2005-02-20', 1030, 'Activa', 1829);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (429, 10429, 'CAJE851011HABCDEEN', 20, '2000-11-06', 1360, 'Activa', 3791);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (430, 10430, 'CAJE691022HABCDEBS', 20, '2006-09-28', 1630, 'Inactiva', 2313);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (431, 10431, 'CAJE980505HABCDEHA', 20, '2021-04-02', 230, 'Inactiva', 181);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (432, 10432, 'CAJE960111MABCDE3W', 20, '2020-08-13', 1290, 'Inactiva', 1395);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (433, 10433, 'CAJE840102MABCDEFG', 20, '2002-05-25', 490, 'Suspendida', 2588);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (434, 10434, 'YGUL510716MDFYHB10', 20, '2001-02-06', 1640, 'Suspendida', 791);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (435, 10435, 'CAJE650131HABCDE2P', 20, '2018-08-17', 950, 'Activa', 118);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (436, 10436, 'CAJE670923MABCDE9X', 20, '2013-07-14', 10, 'Inactiva', 3645);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (437, 10437, 'CAJE690629HABCDEE5', 20, '2021-02-01', 1840, 'Activa', 250);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (438, 10438, 'CAJE900922MABCDECU', 20, '2016-06-14', 1510, 'Inactiva', 4602);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (439, 10439, 'JUSG000419MDFCDN11', 20, '2009-07-23', 1170, 'Activa', 632);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (440, 10440, 'CAJE720701HABCDEEY', 33, '2016-03-03', 1800, 'Activa', 4884);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (441, 10441, 'CAJE511015HABCDEIW', 44, '2010-06-30', 930, 'Activa', 2593);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (442, 10442, 'CAJE661027MABCDEDG', 30, '2018-03-19', 710, 'Activa', 3395);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (443, 10443, 'CAJE820110HABCDEBG', 21, '2013-10-25', 1520, 'Activa', 536);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (444, 10444, 'QWWS180114HDFWTN72', 34, '2003-01-18', 300, 'Inactiva', 3244);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (445, 10445, 'CAJE811128HABCDEEE', 36, '2021-03-03', 1360, 'Suspendida', 662);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (446, 10446, 'CAJE780801HABCDE7W', 25, '2003-08-01', 1920, 'Suspendida', 1870);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (447, 10447, 'CAJE720619MABCDEFX', 21, '2011-10-29', 1400, 'Activa', 908);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (448, 10448, 'CAJE660112HABCDE3J', 41, '2026-06-08', 1680, 'Activa', 543);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (449, 10449, 'HKSX020515MDFGMH22', 41, '2007-06-29', 1920, 'Suspendida', 1403);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (450, 10450, 'CAJE670807MABCDE37', 35, '2017-06-12', 1270, 'Suspendida', 2515);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (451, 10451, 'CAJE720802HABCDEHJ', 29, '2026-05-08', 10, 'Activa', 4381);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (452, 10452, 'CAJE690318HABCDELL', 36, '2013-07-14', 940, 'Suspendida', 1150);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (453, 10453, 'CAJE881120HABCDEKW', 25, '2021-11-03', 740, 'Inactiva', 2360);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (454, 10454, 'YGUL510716MDFYHB10', 40, '2011-01-14', 110, 'Activa', 4382);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (455, 10455, 'CAJE790320MABCDE0Q', 25, '2025-11-03', 1430, 'Inactiva', 4461);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (456, 10456, 'CAJE770217HABCDEIB', 48, '2013-04-08', 270, 'Activa', 1979);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (457, 10457, 'CAJE640125MABCDE4V', 22, '2021-11-13', 1870, 'Suspendida', 3979);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (458, 10458, 'USYB190916MDFFMF10', 33, '2015-08-23', 310, 'Inactiva', 1390);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (459, 10459, 'CAJE810809MABCDECH', 24, '2014-05-25', 1010, 'Suspendida', 2969);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (460, 10460, 'CAJE781127HABCDE7J', 25, '2004-05-21', 1080, 'Activa', 925);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (461, 10461, 'CAJE830503MABCDEHY', 25, '2014-04-08', 500, 'Activa', 1356);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (462, 10462, 'CAJE561201MABCDEBQ', 48, '2026-08-27', 1020, 'Suspendida', 4812);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (463, 10463, 'HMQN950214MDFBCW61', 30, '2018-09-03', 1910, 'Inactiva', 2126);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (440, 10440, 'CAJE720701HABCDEEY', 20, '2016-03-03', 1800, 'Activa', 4884);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (441, 10441, 'CAJE511015HABCDEIW', 20, '2010-06-30', 930, 'Activa', 2593);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (442, 10442, 'CAJE661027MABCDEDG', 20, '2018-03-19', 710, 'Activa', 3395);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (443, 10443, 'CAJE820110HABCDEBG', 20, '2013-10-25', 1520, 'Activa', 536);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (444, 10444, 'QWWS180114HDFWTN72', 20, '2003-01-18', 300, 'Inactiva', 3244);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (445, 10445, 'CAJE811128HABCDEEE', 20, '2021-03-03', 1360, 'Suspendida', 662);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (446, 10446, 'CAJE780801HABCDE7W', 20, '2003-08-01', 1920, 'Suspendida', 1870);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (447, 10447, 'CAJE720619MABCDEFX', 20, '2011-10-29', 1400, 'Activa', 908);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (448, 10448, 'CAJE660112HABCDE3J', 20, '2026-06-08', 1680, 'Activa', 543);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (449, 10449, 'HKSX020515MDFGMH22', 20, '2007-06-29', 1920, 'Suspendida', 1403);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (450, 10450, 'CAJE670807MABCDE37', 20, '2017-06-12', 1270, 'Suspendida', 2515);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (451, 10451, 'CAJE720802HABCDEHJ', 20, '2026-05-08', 10, 'Activa', 4381);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (452, 10452, 'CAJE690318HABCDELL', 20, '2013-07-14', 940, 'Suspendida', 1150);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (453, 10453, 'CAJE881120HABCDEKW', 20, '2021-11-03', 740, 'Inactiva', 2360);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (454, 10454, 'YGUL510716MDFYHB10', 20, '2011-01-14', 110, 'Activa', 4382);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (455, 10455, 'CAJE790320MABCDE0Q', 20, '2025-11-03', 1430, 'Inactiva', 4461);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (456, 10456, 'CAJE770217HABCDEIB', 20, '2013-04-08', 270, 'Activa', 1979);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (457, 10457, 'CAJE640125MABCDE4V', 20, '2021-11-13', 1870, 'Suspendida', 3979);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (458, 10458, 'USYB190916MDFFMF10', 20, '2015-08-23', 310, 'Inactiva', 1390);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (459, 10459, 'CAJE810809MABCDECH', 20, '2014-05-25', 1010, 'Suspendida', 2969);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (460, 10460, 'CAJE781127HABCDE7J', 20, '2004-05-21', 1080, 'Activa', 925);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (461, 10461, 'CAJE830503MABCDEHY', 20, '2014-04-08', 500, 'Activa', 1356);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (462, 10462, 'CAJE561201MABCDEBQ', 20, '2026-08-27', 1020, 'Suspendida', 4812);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (463, 10463, 'HMQN950214MDFBCW61', 20, '2018-09-03', 1910, 'Inactiva', 2126);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (464, 10464, 'CAJE540711HABCDE06', 20, '2013-09-04', 680, 'Activa', 4815);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (465, 10465, 'CAJE710904HABCDE7L', 31, '2013-02-18', 870, 'Suspendida', 2966);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (466, 10466, 'CAJE841010MABCDE9S', 37, '2025-12-10', 180, 'Inactiva', 38);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (467, 10467, 'CAJE671024HABCDEAX', 46, '2017-07-08', 690, 'Inactiva', 4231);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (465, 10465, 'CAJE710904HABCDE7L', 20, '2013-02-18', 870, 'Suspendida', 2966);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (466, 10466, 'CAJE841010MABCDE9S', 20, '2025-12-10', 180, 'Inactiva', 38);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (467, 10467, 'CAJE671024HABCDEAX', 20, '2017-07-08', 690, 'Inactiva', 4231);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (468, 10468, 'CAJE720701HABCDEEY', 20, '2000-05-22', 740, 'Activa', 2473);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (469, 10469, 'CAJE890111HABCDEEK', 27, '2005-12-02', 700, 'Suspendida', 2691);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (470, 10470, 'CAJE711013HABCDEIM', 44, '2008-03-03', 1200, 'Activa', 870);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (471, 10471, 'CAJE790826HABCDE1R', 37, '2015-11-07', 230, 'Activa', 1234);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (472, 10472, 'CAJE810409HABCDE02', 44, '2018-01-05', 500, 'Suspendida', 3722);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (473, 10473, 'CAJE550210HABCDE81', 48, '2017-05-26', 260, 'Inactiva', 375);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (474, 10474, 'CAJE890403HABCDEJH', 40, '2013-04-23', 1610, 'Inactiva', 4902);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (475, 10475, 'CAJE890905HABCDEKQ', 43, '2011-11-07', 1210, 'Activa', 2150);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (476, 10476, 'CAJE710412MABCDENC', 30, '2024-02-28', 360, 'Activa', 4937);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (477, 10477, 'CAJE830923HABCDEKD', 41, '2001-02-22', 1040, 'Suspendida', 3259);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (478, 10478, 'CAJE600814HABCDE5O', 28, '2018-07-17', 480, 'Activa', 903);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (479, 10479, 'CAJE550811MABCDE03', 35, '2012-10-30', 1370, 'Inactiva', 4315);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (480, 10480, 'CAJE850901HABCDECW', 25, '2008-06-06', 1990, 'Activa', 54);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (481, 10481, 'CAJE630711HABCDEH9', 25, '2013-06-01', 1610, 'Suspendida', 134);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (482, 10482, 'CAJE680329MABCDEGR', 26, '2017-03-25', 1610, 'Inactiva', 2392);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (483, 10483, 'CAJE851103MABCDE2E', 39, '2012-06-21', 1170, 'Inactiva', 777);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (484, 10484, 'CAJE660827HABCDE0X', 34, '2006-06-21', 900, 'Inactiva', 1501);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (485, 10485, 'QEEP160414MDFBYB75', 45, '2007-05-09', 150, 'Suspendida', 2909);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (486, 10486, 'CAJE620125MABCDEM6', 26, '2005-09-30', 1590, 'Activa', 4293);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (487, 10487, 'CAJE691228HABCDEIX', 33, '2003-01-27', 130, 'Suspendida', 4864);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (488, 10488, 'CAJE640612HABCDEIT', 33, '2004-03-03', 1070, 'Inactiva', 2961);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (489, 10489, 'SVSF080614MDFBLF36', 22, '2023-09-15', 1020, 'Inactiva', 4194);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (490, 10490, 'CAJE761229MABCDEJO', 41, '2008-09-14', 610, 'Inactiva', 768);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (491, 10491, 'CAJE841202MABCDEI1', 35, '2017-04-12', 1690, 'Activa', 3903);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (492, 10492, 'CAJE860511HABCDEFB', 42, '2025-02-02', 1330, 'Inactiva', 2494);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (493, 10493, 'CAJE620913HABCDE43', 30, '2008-05-27', 920, 'Suspendida', 1609);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (494, 10494, 'CAJE720207MABCDE4E', 38, '2008-02-21', 1690, 'Suspendida', 3216);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (495, 10495, 'CAJE730420HABCDEB7', 28, '2001-06-28', 360, 'Suspendida', 2434);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (496, 10496, 'CAJE860701HABCDE5S', 48, '2012-06-19', 960, 'Suspendida', 246);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (497, 10497, 'CAJE851208MABCDE2L', 24, '2008-12-23', 150, 'Activa', 1326);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (498, 10498, 'CAJE660529MABCDE7O', 33, '2012-11-23', 1550, 'Suspendida', 1923);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (499, 10499, 'CAJE670512MABCDEA2', 26, '2022-04-07', 1030, 'Inactiva', 4690);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (500, 10500, 'CAJE710727MABCDEB1', 39, '2002-06-20', 390, 'Suspendida', 3268);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (501, 10501, 'CAJE680602MABCDELK', 45, '2025-07-28', 310, 'Suspendida', 482);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (502, 10502, 'CAJE561201MABCDEBQ', 28, '2014-06-19', 980, 'Suspendida', 4235);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (503, 10503, 'CAJE781005HABCDECB', 41, '2006-07-19', 1190, 'Activa', 2298);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (504, 10504, 'CAJE690318HABCDELL', 37, '2003-09-08', 1000, 'Inactiva', 2465);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (505, 10505, 'CAJE711124MABCDEGN', 33, '2016-09-21', 250, 'Inactiva', 2837);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (506, 10506, 'CAJE660112HABCDE3J', 44, '2014-07-25', 1830, 'Suspendida', 1737);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (507, 10507, 'CAJE630520HABCDE3R', 39, '2022-02-05', 1500, 'Activa', 833);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (508, 10508, 'CAJE740218MABCDEA9', 34, '2009-10-01', 20, 'Suspendida', 2412);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (509, 10509, 'IAQG810513MDFGRD70', 43, '2026-11-29', 860, 'Activa', 4743);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (510, 10510, 'CAJE600913HABCDENK', 46, '2022-10-03', 1560, 'Inactiva', 2479);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (511, 10511, 'MRKX970314MDFKZH58', 23, '2012-01-07', 1920, 'Suspendida', 3821);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (512, 10512, 'LZNJ950915MDFZYK62', 24, '2018-05-01', 780, 'Inactiva', 2051);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (513, 10513, 'CAJE670728MABCDEDQ', 27, '2005-03-05', 0, 'Activa', 1382);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (514, 10514, 'CAJE720517HABCDEIC', 30, '2009-08-29', 600, 'Activa', 107);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (515, 10515, 'BTHD680317MDFJZH18', 44, '2001-11-14', 610, 'Activa', 4785);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (516, 10516, 'PCIP610417HDFJNM13', 34, '2007-11-08', 770, 'Activa', 2032);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (517, 10517, 'JODD300711MDFCRD53', 21, '2021-12-15', 960, 'Inactiva', 2073);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (518, 10518, 'CAJE690425HABCDEMB', 39, '2011-12-08', 360, 'Inactiva', 664);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (519, 10519, 'XRWG480217HDFCLC84', 35, '2003-08-12', 440, 'Suspendida', 2372);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (520, 10520, 'CAJE670219HABCDE87', 28, '2014-07-18', 320, 'Suspendida', 4570);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (521, 10521, 'CAJE730321MABCDEAN', 28, '2019-07-30', 1380, 'Inactiva', 2469);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (522, 10522, 'CAJE670210MABCDELW', 26, '2005-02-16', 1260, 'Inactiva', 3220);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (523, 10523, 'CAJE860724HABCDE5Z', 34, '2007-05-18', 1790, 'Suspendida', 3156);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (524, 10524, 'RJTZ320619MDFGRK00', 38, '2025-03-01', 1240, 'Inactiva', 1576);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (525, 10525, 'CAJE720525HABCDE55', 41, '2025-11-05', 860, 'Inactiva', 1353);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (526, 10526, 'CAJE720516HABCDE1Q', 36, '2004-11-02', 490, 'Suspendida', 379);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (527, 10527, 'CAJE781208HABCDEC6', 24, '2021-12-05', 950, 'Inactiva', 3226);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (528, 10528, 'CAJE921110HABCDEJB', 45, '2002-05-06', 1010, 'Suspendida', 456);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (529, 10529, 'CAJE860524MABCDE3Z', 33, '2016-04-03', 960, 'Suspendida', 3449);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (530, 10530, 'CAJE780103MABCDEBU', 30, '2022-10-30', 1240, 'Inactiva', 308);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (531, 10531, 'CAJE750207HABCDEFY', 22, '2012-07-17', 1600, 'Activa', 2816);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (532, 10532, 'CAJE760608MABCDE7B', 37, '2001-06-25', 340, 'Inactiva', 4016);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (533, 10533, 'CAJE770129MABCDELR', 50, '2005-02-19', 80, 'Suspendida', 1768);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (534, 10534, 'CAJE601021MABCDEM4', 32, '2024-01-22', 650, 'Activa', 3502);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (535, 10535, 'CAJE650404MABCDEL3', 25, '2000-03-26', 1590, 'Inactiva', 3340);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (536, 10536, 'CAJE790403MABCDEHE', 32, '2001-04-29', 1040, 'Suspendida', 1043);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (537, 10537, 'CAJE770830MABCDEDT', 44, '2001-01-02', 430, 'Activa', 4154);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (538, 10538, 'CAJE721212MABCDELA', 22, '2007-12-26', 730, 'Inactiva', 2354);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (539, 10539, 'CAJE890313MABCDEGQ', 37, '2009-01-11', 1800, 'Inactiva', 1380);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (540, 10540, 'CAJE780111MABCDEN6', 49, '2004-05-14', 1170, 'Suspendida', 1517);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (541, 10541, 'CAJE710618HABCDE5K', 46, '2020-07-20', 890, 'Inactiva', 4195);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (542, 10542, 'CAJE710816MABCDEKF', 41, '2012-06-26', 1770, 'Inactiva', 1172);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (469, 10469, 'CAJE890111HABCDEEK', 20, '2005-12-02', 700, 'Suspendida', 2691);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (470, 10470, 'CAJE711013HABCDEIM', 20, '2008-03-03', 1200, 'Activa', 870);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (471, 10471, 'CAJE790826HABCDE1R', 20, '2015-11-07', 230, 'Activa', 1234);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (472, 10472, 'CAJE810409HABCDE02', 20, '2018-01-05', 500, 'Suspendida', 3722);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (473, 10473, 'CAJE550210HABCDE81', 20, '2017-05-26', 260, 'Inactiva', 375);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (474, 10474, 'CAJE890403HABCDEJH', 20, '2013-04-23', 1610, 'Inactiva', 4902);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (475, 10475, 'CAJE890905HABCDEKQ', 20, '2011-11-07', 1210, 'Activa', 2150);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (476, 10476, 'CAJE710412MABCDENC', 20, '2024-02-28', 360, 'Activa', 4937);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (477, 10477, 'CAJE830923HABCDEKD', 20, '2001-02-22', 1040, 'Suspendida', 3259);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (478, 10478, 'CAJE600814HABCDE5O', 20, '2018-07-17', 480, 'Activa', 903);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (479, 10479, 'CAJE550811MABCDE03', 20, '2012-10-30', 1370, 'Inactiva', 4315);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (480, 10480, 'CAJE850901HABCDECW', 20, '2008-06-06', 1990, 'Activa', 54);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (481, 10481, 'CAJE630711HABCDEH9', 20, '2013-06-01', 1610, 'Suspendida', 134);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (482, 10482, 'CAJE680329MABCDEGR', 20, '2017-03-25', 1610, 'Inactiva', 2392);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (483, 10483, 'CAJE851103MABCDE2E', 20, '2012-06-21', 1170, 'Inactiva', 777);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (484, 10484, 'CAJE660827HABCDE0X', 20, '2006-06-21', 900, 'Inactiva', 1501);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (485, 10485, 'QEEP160414MDFBYB75', 20, '2007-05-09', 150, 'Suspendida', 2909);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (486, 10486, 'CAJE620125MABCDEM6', 20, '2005-09-30', 1590, 'Activa', 4293);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (487, 10487, 'CAJE691228HABCDEIX', 20, '2003-01-27', 130, 'Suspendida', 4864);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (488, 10488, 'CAJE640612HABCDEIT', 20, '2004-03-03', 1070, 'Inactiva', 2961);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (489, 10489, 'SVSF080614MDFBLF36', 20, '2023-09-15', 1020, 'Inactiva', 4194);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (490, 10490, 'CAJE761229MABCDEJO', 20, '2008-09-14', 610, 'Inactiva', 768);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (491, 10491, 'CAJE841202MABCDEI1', 20, '2017-04-12', 1690, 'Activa', 3903);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (492, 10492, 'CAJE860511HABCDEFB', 20, '2025-02-02', 1330, 'Inactiva', 2494);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (493, 10493, 'CAJE620913HABCDE43', 20, '2008-05-27', 920, 'Suspendida', 1609);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (494, 10494, 'CAJE720207MABCDE4E', 20, '2008-02-21', 1690, 'Suspendida', 3216);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (495, 10495, 'CAJE730420HABCDEB7', 20, '2001-06-28', 360, 'Suspendida', 2434);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (496, 10496, 'CAJE860701HABCDE5S', 20, '2012-06-19', 960, 'Suspendida', 246);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (497, 10497, 'CAJE851208MABCDE2L', 20, '2008-12-23', 150, 'Activa', 1326);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (498, 10498, 'CAJE660529MABCDE7O', 20, '2012-11-23', 1550, 'Suspendida', 1923);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (499, 10499, 'CAJE670512MABCDEA2', 20, '2022-04-07', 1030, 'Inactiva', 4690);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (500, 10500, 'CAJE710727MABCDEB1', 20, '2002-06-20', 390, 'Suspendida', 3268);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (501, 10501, 'CAJE680602MABCDELK', 20, '2025-07-28', 310, 'Suspendida', 482);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (502, 10502, 'CAJE561201MABCDEBQ', 20, '2014-06-19', 980, 'Suspendida', 4235);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (503, 10503, 'CAJE781005HABCDECB', 20, '2006-07-19', 1190, 'Activa', 2298);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (504, 10504, 'CAJE690318HABCDELL', 20, '2003-09-08', 1000, 'Inactiva', 2465);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (505, 10505, 'CAJE711124MABCDEGN', 20, '2016-09-21', 250, 'Inactiva', 2837);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (506, 10506, 'CAJE660112HABCDE3J', 20, '2014-07-25', 1830, 'Suspendida', 1737);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (507, 10507, 'CAJE630520HABCDE3R', 20, '2022-02-05', 1500, 'Activa', 833);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (508, 10508, 'CAJE740218MABCDEA9', 20, '2009-10-01', 20, 'Suspendida', 2412);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (509, 10509, 'IAQG810513MDFGRD70', 20, '2026-11-29', 860, 'Activa', 4743);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (510, 10510, 'CAJE600913HABCDENK', 20, '2022-10-03', 1560, 'Inactiva', 2479);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (511, 10511, 'MRKX970314MDFKZH58', 20, '2012-01-07', 1920, 'Suspendida', 3821);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (512, 10512, 'LZNJ950915MDFZYK62', 20, '2018-05-01', 780, 'Inactiva', 2051);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (513, 10513, 'CAJE670728MABCDEDQ', 20, '2005-03-05', 0, 'Activa', 1382);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (514, 10514, 'CAJE720517HABCDEIC', 20, '2009-08-29', 600, 'Activa', 107);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (515, 10515, 'BTHD680317MDFJZH18', 20, '2001-11-14', 610, 'Activa', 4785);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (516, 10516, 'PCIP610417HDFJNM13', 20, '2007-11-08', 770, 'Activa', 2032);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (517, 10517, 'JODD300711MDFCRD53', 20, '2021-12-15', 960, 'Inactiva', 2073);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (518, 10518, 'CAJE690425HABCDEMB', 20, '2011-12-08', 360, 'Inactiva', 664);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (519, 10519, 'XRWG480217HDFCLC84', 20, '2003-08-12', 440, 'Suspendida', 2372);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (520, 10520, 'CAJE670219HABCDE87', 20, '2014-07-18', 320, 'Suspendida', 4570);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (521, 10521, 'CAJE730321MABCDEAN', 20, '2019-07-30', 1380, 'Inactiva', 2469);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (522, 10522, 'CAJE670210MABCDELW', 20, '2005-02-16', 1260, 'Inactiva', 3220);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (523, 10523, 'CAJE860724HABCDE5Z', 20, '2007-05-18', 1790, 'Suspendida', 3156);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (524, 10524, 'RJTZ320619MDFGRK00', 20, '2025-03-01', 1240, 'Inactiva', 1576);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (525, 10525, 'CAJE720525HABCDE55', 20, '2025-11-05', 860, 'Inactiva', 1353);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (526, 10526, 'CAJE720516HABCDE1Q', 20, '2004-11-02', 490, 'Suspendida', 379);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (527, 10527, 'CAJE781208HABCDEC6', 20, '2021-12-05', 950, 'Inactiva', 3226);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (528, 10528, 'CAJE921110HABCDEJB', 20, '2002-05-06', 1010, 'Suspendida', 456);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (529, 10529, 'CAJE860524MABCDE3Z', 20, '2016-04-03', 960, 'Suspendida', 3449);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (530, 10530, 'CAJE780103MABCDEBU', 20, '2022-10-30', 1240, 'Inactiva', 308);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (531, 10531, 'CAJE750207HABCDEFY', 20, '2012-07-17', 1600, 'Activa', 2816);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (532, 10532, 'CAJE760608MABCDE7B', 20, '2001-06-25', 340, 'Inactiva', 4016);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (533, 10533, 'CAJE770129MABCDELR', 20, '2005-02-19', 80, 'Suspendida', 1768);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (534, 10534, 'CAJE601021MABCDEM4', 20, '2024-01-22', 650, 'Activa', 3502);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (535, 10535, 'CAJE650404MABCDEL3', 20, '2000-03-26', 1590, 'Inactiva', 3340);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (536, 10536, 'CAJE790403MABCDEHE', 20, '2001-04-29', 1040, 'Suspendida', 1043);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (537, 10537, 'CAJE770830MABCDEDT', 20, '2001-01-02', 430, 'Activa', 4154);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (538, 10538, 'CAJE721212MABCDELA', 20, '2007-12-26', 730, 'Inactiva', 2354);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (539, 10539, 'CAJE890313MABCDEGQ', 20, '2009-01-11', 1800, 'Inactiva', 1380);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (540, 10540, 'CAJE780111MABCDEN6', 20, '2004-05-14', 1170, 'Suspendida', 1517);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (541, 10541, 'CAJE710618HABCDE5K', 20, '2020-07-20', 890, 'Inactiva', 4195);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (542, 10542, 'CAJE710816MABCDEKF', 20, '2012-06-26', 1770, 'Inactiva', 1172);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (543, 10543, 'DWZJ230212HDFWQL25', 20, '2021-09-25', 1590, 'Suspendida', 3993);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (544, 10544, 'CAJE790320MABCDE0Q', 23, '2016-11-17', 1920, 'Inactiva', 3656);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (545, 10545, 'CAJE770203HABCDE9I', 32, '2023-12-14', 1760, 'Activa', 645);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (546, 10546, 'CAJE800613HABCDE3X', 48, '2018-11-29', 250, 'Inactiva', 4418);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (547, 10547, 'JEYK880114MDFFCK94', 39, '2023-11-09', 1750, 'Activa', 2739);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (548, 10548, 'CAJE771022HABCDEGV', 37, '2012-05-27', 820, 'Activa', 2659);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (544, 10544, 'CAJE790320MABCDE0Q', 20, '2016-11-17', 1920, 'Inactiva', 3656);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (545, 10545, 'CAJE770203HABCDE9I', 20, '2023-12-14', 1760, 'Activa', 645);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (546, 10546, 'CAJE800613HABCDE3X', 20, '2018-11-29', 250, 'Inactiva', 4418);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (547, 10547, 'JEYK880114MDFFCK94', 20, '2023-11-09', 1750, 'Activa', 2739);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (548, 10548, 'CAJE771022HABCDEGV', 20, '2012-05-27', 820, 'Activa', 2659);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (549, 10549, 'CAJE820110HABCDEBG', 20, '2023-06-09', 1980, 'Inactiva', 14);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (550, 10550, 'CAJE701215MABCDENF', 24, '2002-07-06', 950, 'Suspendida', 4258);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (551, 10551, 'CAJE720828MABCDEK8', 32, '2013-06-07', 1890, 'Activa', 3890);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (552, 10552, 'CAJE730712MABCDE7N', 24, '2001-12-24', 900, 'Activa', 2060);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (553, 10553, 'CAJE710712MABCDE1T', 47, '2022-12-01', 80, 'Activa', 2019);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (554, 10554, 'CAJE790617HABCDEF4', 37, '2026-10-13', 1450, 'Inactiva', 3659);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (555, 10555, 'CAJE801220HABCDEHZ', 26, '2005-06-05', 1110, 'Inactiva', 1228);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (556, 10556, 'IODV260712MDFGVY78', 38, '2003-11-12', 360, 'Inactiva', 165);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (557, 10557, 'CAJE520830MABCDE6A', 46, '2018-11-01', 540, 'Inactiva', 4370);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (558, 10558, 'RWUQ730810MDFXND94', 29, '2004-02-29', 560, 'Activa', 2457);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (559, 10559, 'CAJE760108MABCDEFF', 35, '2003-02-25', 1660, 'Inactiva', 4587);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (560, 10560, 'CAJE910602HABCDE8R', 37, '2010-11-13', 1180, 'Suspendida', 4366);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (561, 10561, 'CAJE720723MABCDEIH', 49, '2024-05-02', 1290, 'Activa', 4392);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (562, 10562, 'CAJE911216HABCDE0S', 42, '2010-01-26', 1170, 'Inactiva', 1323);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (563, 10563, 'RZMV200215HDFRSP23', 23, '2019-03-31', 1770, 'Inactiva', 631);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (564, 10564, 'CAJE640701HABCDEKE', 39, '2010-05-29', 290, 'Suspendida', 1132);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (565, 10565, 'CAJE840507MABCDEGZ', 24, '2023-02-13', 1530, 'Inactiva', 4779);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (566, 10566, 'CAJE720806MABCDE51', 23, '2011-07-21', 320, 'Inactiva', 2402);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (567, 10567, 'CAJE601019MABCDEFO', 49, '2003-06-14', 650, 'Activa', 3572);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (568, 10568, 'RWUQ730810MDFXND94', 26, '2025-06-24', 1660, 'Inactiva', 3789);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (569, 10569, 'BWKR070519HDFBNC76', 23, '2007-12-20', 1470, 'Inactiva', 4403);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (570, 10570, 'CAJE610331HABCDEHM', 45, '2018-06-20', 1770, 'Suspendida', 4088);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (571, 10571, 'CAJE761029HABCDE9B', 22, '2024-03-10', 730, 'Activa', 4817);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (572, 10572, 'CAJE681109MABCDE2F', 48, '2009-10-01', 780, 'Suspendida', 286);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (573, 10573, 'CAJE700917HABCDE5F', 24, '2002-08-19', 1940, 'Inactiva', 410);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (574, 10574, 'CAJE670531MABCDE69', 45, '2008-01-08', 1210, 'Inactiva', 4610);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (575, 10575, 'CAJE770712HABCDE7E', 35, '2017-04-24', 1750, 'Inactiva', 4560);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (576, 10576, 'CAJE720323HABCDEGH', 28, '2004-03-06', 560, 'Suspendida', 2193);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (577, 10577, 'QDOH050510MDFDWG41', 45, '2013-07-21', 1330, 'Activa', 219);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (578, 10578, 'CAJE631107MABCDEF7', 25, '2004-09-19', 1120, 'Suspendida', 1274);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (579, 10579, 'CAJE920127MABCDEHR', 25, '2004-09-14', 250, 'Activa', 2854);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (580, 10580, 'CAJE550921HABCDEDZ', 24, '2020-04-15', 170, 'Activa', 3540);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (581, 10581, 'CAJE760426HABCDECG', 38, '2025-06-11', 250, 'Activa', 360);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (582, 10582, 'CAJE630730HABCDE3S', 48, '2021-02-13', 1750, 'Activa', 3595);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (583, 10583, 'CAJE700220HABCDEDH', 27, '2022-02-06', 1140, 'Suspendida', 2268);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (584, 10584, 'CAJE850328MABCDEAW', 48, '2023-03-26', 1720, 'Suspendida', 3072);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (585, 10585, 'CAJE670601HABCDEJJ', 32, '2018-09-15', 1210, 'Activa', 3616);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (586, 10586, 'CAJE720121HABCDE23', 36, '2023-12-18', 600, 'Inactiva', 515);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (587, 10587, 'CAJE730304MABCDE11', 33, '2001-03-26', 1420, 'Inactiva', 4695);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (588, 10588, 'CAJE671229HABCDEK1', 26, '2001-01-20', 820, 'Activa', 4802);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (589, 10589, 'KDEI180819MDFZCQ99', 48, '2015-02-10', 430, 'Suspendida', 1912);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (590, 10590, 'CAJE550811MABCDE03', 23, '2014-06-02', 1750, 'Activa', 1186);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (591, 10591, 'CAJE750914HABCDEHP', 32, '2013-02-21', 860, 'Activa', 3978);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (592, 10592, 'CAJE861210HABCDEM7', 38, '2015-11-12', 1630, 'Suspendida', 3657);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (593, 10593, 'CAJE930425MABCDEEF', 50, '2019-10-14', 1120, 'Activa', 4930);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (594, 10594, 'CAJE690303HABCDE0D', 49, '2011-09-19', 1340, 'Suspendida', 4168);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (595, 10595, 'RHTI870610MDFWBL05', 27, '2021-07-23', 1480, 'Inactiva', 884);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (596, 10596, 'CAJE750207HABCDEGS', 24, '2015-06-17', 1290, 'Inactiva', 3762);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (597, 10597, 'CAJE670728MABCDEDQ', 33, '2013-10-13', 1670, 'Inactiva', 1504);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (598, 10598, 'CAJE700825HABCDEMF', 31, '2001-10-19', 1720, 'Activa', 2053);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (599, 10599, 'JODD300711MDFCRD53', 27, '2011-01-19', 1930, 'Activa', 4074);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (600, 10600, 'CAJE650217HABCDEFS', 39, '2005-08-23', 610, 'Inactiva', 3644);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (601, 10601, 'RWUQ730810MDFXND94', 44, '2005-04-16', 220, 'Inactiva', 3355);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (602, 10602, 'CAJE600913HABCDENK', 39, '2009-07-12', 0, 'Suspendida', 2783);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (603, 10603, 'CAJE690425HABCDEMB', 26, '2003-06-13', 1600, 'Suspendida', 30);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (604, 10604, 'CAJE551129MABCDEDY', 49, '2016-12-19', 1930, 'Suspendida', 1975);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (605, 10605, 'CAJE681224HABCDE67', 26, '2012-12-23', 610, 'Suspendida', 4259);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (550, 10550, 'CAJE701215MABCDENF', 20, '2002-07-06', 950, 'Suspendida', 4258);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (551, 10551, 'CAJE720828MABCDEK8', 20, '2013-06-07', 1890, 'Activa', 3890);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (552, 10552, 'CAJE730712MABCDE7N', 20, '2001-12-24', 900, 'Activa', 2060);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (553, 10553, 'CAJE710712MABCDE1T', 20, '2022-12-01', 80, 'Activa', 2019);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (554, 10554, 'CAJE790617HABCDEF4', 20, '2026-10-13', 1450, 'Inactiva', 3659);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (555, 10555, 'CAJE801220HABCDEHZ', 20, '2005-06-05', 1110, 'Inactiva', 1228);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (556, 10556, 'IODV260712MDFGVY78', 20, '2003-11-12', 360, 'Inactiva', 165);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (557, 10557, 'CAJE520830MABCDE6A', 20, '2018-11-01', 540, 'Inactiva', 4370);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (558, 10558, 'RWUQ730810MDFXND94', 20, '2004-02-29', 560, 'Activa', 2457);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (559, 10559, 'CAJE760108MABCDEFF', 20, '2003-02-25', 1660, 'Inactiva', 4587);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (560, 10560, 'CAJE910602HABCDE8R', 20, '2010-11-13', 1180, 'Suspendida', 4366);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (561, 10561, 'CAJE720723MABCDEIH', 20, '2024-05-02', 1290, 'Activa', 4392);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (562, 10562, 'CAJE911216HABCDE0S', 20, '2010-01-26', 1170, 'Inactiva', 1323);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (563, 10563, 'RZMV200215HDFRSP23', 20, '2019-03-31', 1770, 'Inactiva', 631);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (564, 10564, 'CAJE640701HABCDEKE', 20, '2010-05-29', 290, 'Suspendida', 1132);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (565, 10565, 'CAJE840507MABCDEGZ', 20, '2023-02-13', 1530, 'Inactiva', 4779);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (566, 10566, 'CAJE720806MABCDE51', 20, '2011-07-21', 320, 'Inactiva', 2402);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (567, 10567, 'CAJE601019MABCDEFO', 20, '2003-06-14', 650, 'Activa', 3572);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (568, 10568, 'RWUQ730810MDFXND94', 20, '2025-06-24', 1660, 'Inactiva', 3789);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (569, 10569, 'BWKR070519HDFBNC76', 20, '2007-12-20', 1470, 'Inactiva', 4403);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (570, 10570, 'CAJE610331HABCDEHM', 20, '2018-06-20', 1770, 'Suspendida', 4088);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (571, 10571, 'CAJE761029HABCDE9B', 20, '2024-03-10', 730, 'Activa', 4817);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (572, 10572, 'CAJE681109MABCDE2F', 20, '2009-10-01', 780, 'Suspendida', 286);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (573, 10573, 'CAJE700917HABCDE5F', 20, '2002-08-19', 1940, 'Inactiva', 410);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (574, 10574, 'CAJE670531MABCDE69', 20, '2008-01-08', 1210, 'Inactiva', 4610);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (575, 10575, 'CAJE770712HABCDE7E', 20, '2017-04-24', 1750, 'Inactiva', 4560);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (576, 10576, 'CAJE720323HABCDEGH', 20, '2004-03-06', 560, 'Suspendida', 2193);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (577, 10577, 'QDOH050510MDFDWG41', 20, '2013-07-21', 1330, 'Activa', 219);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (578, 10578, 'CAJE631107MABCDEF7', 20, '2004-09-19', 1120, 'Suspendida', 1274);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (579, 10579, 'CAJE920127MABCDEHR', 20, '2004-09-14', 250, 'Activa', 2854);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (580, 10580, 'CAJE550921HABCDEDZ', 20, '2020-04-15', 170, 'Activa', 3540);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (581, 10581, 'CAJE760426HABCDECG', 20, '2025-06-11', 250, 'Activa', 360);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (582, 10582, 'CAJE630730HABCDE3S', 20, '2021-02-13', 1750, 'Activa', 3595);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (583, 10583, 'CAJE700220HABCDEDH', 20, '2022-02-06', 1140, 'Suspendida', 2268);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (584, 10584, 'CAJE850328MABCDEAW', 20, '2023-03-26', 1720, 'Suspendida', 3072);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (585, 10585, 'CAJE670601HABCDEJJ', 20, '2018-09-15', 1210, 'Activa', 3616);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (586, 10586, 'CAJE720121HABCDE23', 20, '2023-12-18', 600, 'Inactiva', 515);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (587, 10587, 'CAJE730304MABCDE11', 20, '2001-03-26', 1420, 'Inactiva', 4695);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (588, 10588, 'CAJE671229HABCDEK1', 20, '2001-01-20', 820, 'Activa', 4802);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (589, 10589, 'KDEI180819MDFZCQ99', 20, '2015-02-10', 430, 'Suspendida', 1912);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (590, 10590, 'CAJE550811MABCDE03', 20, '2014-06-02', 1750, 'Activa', 1186);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (591, 10591, 'CAJE750914HABCDEHP', 20, '2013-02-21', 860, 'Activa', 3978);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (592, 10592, 'CAJE861210HABCDEM7', 20, '2015-11-12', 1630, 'Suspendida', 3657);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (593, 10593, 'CAJE930425MABCDEEF', 20, '2019-10-14', 1120, 'Activa', 4930);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (594, 10594, 'CAJE690303HABCDE0D', 20, '2011-09-19', 1340, 'Suspendida', 4168);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (595, 10595, 'RHTI870610MDFWBL05', 20, '2021-07-23', 1480, 'Inactiva', 884);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (596, 10596, 'CAJE750207HABCDEGS', 20, '2015-06-17', 1290, 'Inactiva', 3762);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (597, 10597, 'CAJE670728MABCDEDQ', 20, '2013-10-13', 1670, 'Inactiva', 1504);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (598, 10598, 'CAJE700825HABCDEMF', 20, '2001-10-19', 1720, 'Activa', 2053);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (599, 10599, 'JODD300711MDFCRD53', 20, '2011-01-19', 1930, 'Activa', 4074);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (600, 10600, 'CAJE650217HABCDEFS', 20, '2005-08-23', 610, 'Inactiva', 3644);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (601, 10601, 'RWUQ730810MDFXND94', 20, '2005-04-16', 220, 'Inactiva', 3355);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (602, 10602, 'CAJE600913HABCDENK', 20, '2009-07-12', 0, 'Suspendida', 2783);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (603, 10603, 'CAJE690425HABCDEMB', 20, '2003-06-13', 1600, 'Suspendida', 30);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (604, 10604, 'CAJE551129MABCDEDY', 20, '2016-12-19', 1930, 'Suspendida', 1975);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (605, 10605, 'CAJE681224HABCDE67', 20, '2012-12-23', 610, 'Suspendida', 4259);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (606, 10606, 'CAJE820205MABCDEKS', 20, '2003-08-23', 40, 'Inactiva', 1343);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (607, 10607, 'CAJE880117MABCDEBE', 33, '2024-08-27', 1560, 'Inactiva', 2264);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (608, 10608, 'CAJE661031MABCDE4O', 45, '2019-03-04', 1550, 'Inactiva', 2375);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (609, 10609, 'CAJE650715HABCDE0W', 38, '2011-09-13', 80, 'Inactiva', 1833);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (610, 10610, 'ALVL210915MDFGHJ87', 23, '2015-10-15', 1400, 'Activa', 852);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (611, 10611, 'CAJE630711HABCDEH9', 48, '2009-10-09', 980, 'Suspendida', 3878);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (612, 10612, 'CAJE730524MABCDED6', 25, '2016-11-07', 1780, 'Inactiva', 2490);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (613, 10613, 'QDYR060817MDFTDH92', 45, '2006-05-18', 830, 'Activa', 2182);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (614, 10614, 'CAJE641121MABCDE4A', 32, '2003-10-09', 900, 'Suspendida', 1431);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (615, 10615, 'CAJE660417HABCDE79', 34, '2002-10-09', 1900, 'Inactiva', 3074);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (616, 10616, 'DRYF800918MDFKBD78', 44, '2009-12-30', 180, 'Suspendida', 1660);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (617, 10617, 'CAJE900409MABCDEE6', 39, '2007-03-26', 1780, 'Suspendida', 4550);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (618, 10618, 'CAJE630218MABCDEAU', 28, '2021-03-27', 810, 'Suspendida', 3586);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (619, 10619, 'CAJE921001HABCDEL9', 27, '2026-05-26', 1290, 'Activa', 4775);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (620, 10620, 'CAJE860807MABCDEGE', 31, '2025-06-07', 1280, 'Suspendida', 3017);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (607, 10607, 'CAJE880117MABCDEBE', 20, '2024-08-27', 1560, 'Inactiva', 2264);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (608, 10608, 'CAJE661031MABCDE4O', 20, '2019-03-04', 1550, 'Inactiva', 2375);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (609, 10609, 'CAJE650715HABCDE0W', 20, '2011-09-13', 80, 'Inactiva', 1833);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (610, 10610, 'ALVL210915MDFGHJ87', 20, '2015-10-15', 1400, 'Activa', 852);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (611, 10611, 'CAJE630711HABCDEH9', 20, '2009-10-09', 980, 'Suspendida', 3878);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (612, 10612, 'CAJE730524MABCDED6', 20, '2016-11-07', 1780, 'Inactiva', 2490);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (613, 10613, 'QDYR060817MDFTDH92', 20, '2006-05-18', 830, 'Activa', 2182);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (614, 10614, 'CAJE641121MABCDE4A', 20, '2003-10-09', 900, 'Suspendida', 1431);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (615, 10615, 'CAJE660417HABCDE79', 20, '2002-10-09', 1900, 'Inactiva', 3074);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (616, 10616, 'DRYF800918MDFKBD78', 20, '2009-12-30', 180, 'Suspendida', 1660);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (617, 10617, 'CAJE900409MABCDEE6', 20, '2007-03-26', 1780, 'Suspendida', 4550);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (618, 10618, 'CAJE630218MABCDEAU', 20, '2021-03-27', 810, 'Suspendida', 3586);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (619, 10619, 'CAJE921001HABCDEL9', 20, '2026-05-26', 1290, 'Activa', 4775);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (620, 10620, 'CAJE860807MABCDEGE', 20, '2025-06-07', 1280, 'Suspendida', 3017);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (621, 10621, 'OJUC250710MDFFTZ07', 20, '2023-02-13', 150, 'Suspendida', 1598);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (622, 10622, 'CAJE651116MABCDE75', 24, '2006-10-04', 230, 'Inactiva', 100);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (623, 10623, 'CAJE750820MABCDEJK', 50, '2000-07-22', 1300, 'Inactiva', 997);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (624, 10624, 'CAJE780621HABCDEDI', 42, '2016-12-21', 1950, 'Inactiva', 1964);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (625, 10625, 'CAJE890111HABCDEEK', 27, '2014-02-16', 900, 'Activa', 461);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (626, 10626, 'CAJE720608HABCDE5M', 23, '2015-11-03', 1240, 'Activa', 485);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (627, 10627, 'ELWX740117MDFBYT61', 47, '2020-12-25', 1310, 'Activa', 1675);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (628, 10628, 'CAJE890510HABCDE93', 23, '2005-02-16', 1490, 'Inactiva', 64);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (629, 10629, 'CAJE640826HABCDEA4', 37, '2010-04-15', 220, 'Inactiva', 3100);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (630, 10630, 'CAJE670531MABCDE69', 21, '2025-01-12', 1430, 'Activa', 2026);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (631, 10631, 'CAJE810331MABCDEFR', 29, '2000-12-15', 1890, 'Inactiva', 422);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (632, 10632, 'CAJE740721MABCDELQ', 30, '2015-05-08', 1940, 'Suspendida', 2805);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (633, 10633, 'CAJE570121HABCDEAJ', 42, '2025-03-23', 1600, 'Suspendida', 133);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (634, 10634, 'CAJE940129MABCDEDE', 31, '2024-11-04', 570, 'Activa', 1596);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (635, 10635, 'CAJE571117HABCDEMC', 43, '2015-11-09', 50, 'Inactiva', 3649);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (636, 10636, 'CAJE800613HABCDE3X', 30, '2007-06-28', 1970, 'Activa', 1106);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (637, 10637, 'CAJE901117MABCDED5', 29, '2023-03-03', 1870, 'Suspendida', 4570);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (638, 10638, 'CAJE901117MABCDED5', 23, '2003-08-29', 990, 'Suspendida', 75);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (639, 10639, 'CAJE790617HABCDEF4', 46, '2014-10-13', 640, 'Suspendida', 162);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (640, 10640, 'CAJE800602MABCDE6I', 32, '2010-11-29', 160, 'Activa', 2888);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (641, 10641, 'CAJE730512MABCDE6S', 22, '2001-10-08', 660, 'Inactiva', 1011);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (642, 10642, 'CAJE640125MABCDE4V', 24, '2018-07-11', 1940, 'Inactiva', 3808);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (643, 10643, 'CAJE810324MABCDE13', 26, '2020-05-06', 630, 'Suspendida', 2901);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (644, 10644, 'CAJE781201MABCDE3D', 47, '2026-10-27', 470, 'Activa', 4600);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (645, 10645, 'CAJE841202MABCDEI1', 31, '2020-08-04', 270, 'Activa', 147);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (622, 10622, 'CAJE651116MABCDE75', 20, '2006-10-04', 230, 'Inactiva', 100);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (623, 10623, 'CAJE750820MABCDEJK', 20, '2000-07-22', 1300, 'Inactiva', 997);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (624, 10624, 'CAJE780621HABCDEDI', 20, '2016-12-21', 1950, 'Inactiva', 1964);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (625, 10625, 'CAJE890111HABCDEEK', 20, '2014-02-16', 900, 'Activa', 461);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (626, 10626, 'CAJE720608HABCDE5M', 20, '2015-11-03', 1240, 'Activa', 485);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (627, 10627, 'ELWX740117MDFBYT61', 20, '2020-12-25', 1310, 'Activa', 1675);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (628, 10628, 'CAJE890510HABCDE93', 20, '2005-02-16', 1490, 'Inactiva', 64);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (629, 10629, 'CAJE640826HABCDEA4', 20, '2010-04-15', 220, 'Inactiva', 3100);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (630, 10630, 'CAJE670531MABCDE69', 20, '2025-01-12', 1430, 'Activa', 2026);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (631, 10631, 'CAJE810331MABCDEFR', 20, '2000-12-15', 1890, 'Inactiva', 422);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (632, 10632, 'CAJE740721MABCDELQ', 20, '2015-05-08', 1940, 'Suspendida', 2805);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (633, 10633, 'CAJE570121HABCDEAJ', 20, '2025-03-23', 1600, 'Suspendida', 133);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (634, 10634, 'CAJE940129MABCDEDE', 20, '2024-11-04', 570, 'Activa', 1596);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (635, 10635, 'CAJE571117HABCDEMC', 20, '2015-11-09', 50, 'Inactiva', 3649);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (636, 10636, 'CAJE800613HABCDE3X', 20, '2007-06-28', 1970, 'Activa', 1106);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (637, 10637, 'CAJE901117MABCDED5', 20, '2023-03-03', 1870, 'Suspendida', 4570);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (638, 10638, 'CAJE901117MABCDED5', 20, '2003-08-29', 990, 'Suspendida', 75);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (639, 10639, 'CAJE790617HABCDEF4', 20, '2014-10-13', 640, 'Suspendida', 162);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (640, 10640, 'CAJE800602MABCDE6I', 20, '2010-11-29', 160, 'Activa', 2888);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (641, 10641, 'CAJE730512MABCDE6S', 20, '2001-10-08', 660, 'Inactiva', 1011);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (642, 10642, 'CAJE640125MABCDE4V', 20, '2018-07-11', 1940, 'Inactiva', 3808);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (643, 10643, 'CAJE810324MABCDE13', 20, '2020-05-06', 630, 'Suspendida', 2901);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (644, 10644, 'CAJE781201MABCDE3D', 20, '2026-10-27', 470, 'Activa', 4600);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (645, 10645, 'CAJE841202MABCDEI1', 20, '2020-08-04', 270, 'Activa', 147);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (646, 10646, 'JODD300711MDFCRD53', 20, '2021-06-30', 140, 'Activa', 3947);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (647, 10647, 'CAJE710712MABCDE1T', 29, '2015-05-14', 220, 'Activa', 806);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (648, 10648, 'CAJE820316MABCDEML', 50, '2014-12-18', 1730, 'Activa', 1403);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (649, 10649, 'CWWB160311MDFJHH24', 29, '2005-03-02', 1020, 'Activa', 3985);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (650, 10650, 'CAJE570121HABCDEAJ', 34, '2013-10-21', 1880, 'Suspendida', 3409);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (651, 10651, 'CAJE640707HABCDEFM', 42, '2020-01-04', 1400, 'Inactiva', 4861);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (652, 10652, 'CAJE720608HABCDE5M', 34, '2015-06-06', 180, 'Inactiva', 3703);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (653, 10653, 'JUSG000419MDFCDN11', 45, '2015-06-14', 1020, 'Suspendida', 1038);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (654, 10654, 'CAJE660119HABCDEGP', 50, '2021-03-19', 800, 'Inactiva', 3612);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (655, 10655, 'CAJE850410HABCDECI', 24, '2026-10-07', 1300, 'Suspendida', 4744);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (647, 10647, 'CAJE710712MABCDE1T', 20, '2015-05-14', 220, 'Activa', 806);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (648, 10648, 'CAJE820316MABCDEML', 20, '2014-12-18', 1730, 'Activa', 1403);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (649, 10649, 'CWWB160311MDFJHH24', 20, '2005-03-02', 1020, 'Activa', 3985);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (650, 10650, 'CAJE570121HABCDEAJ', 20, '2013-10-21', 1880, 'Suspendida', 3409);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (651, 10651, 'CAJE640707HABCDEFM', 20, '2020-01-04', 1400, 'Inactiva', 4861);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (652, 10652, 'CAJE720608HABCDE5M', 20, '2015-06-06', 180, 'Inactiva', 3703);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (653, 10653, 'JUSG000419MDFCDN11', 20, '2015-06-14', 1020, 'Suspendida', 1038);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (654, 10654, 'CAJE660119HABCDEGP', 20, '2021-03-19', 800, 'Inactiva', 3612);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (655, 10655, 'CAJE850410HABCDECI', 20, '2026-10-07', 1300, 'Suspendida', 4744);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (656, 10656, 'CAJE821019MABCDEA5', 20, '2019-07-17', 1700, 'Inactiva', 4268);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (657, 10657, 'CAJE940129MABCDEDE', 34, '2009-01-19', 1550, 'Activa', 3072);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (658, 10658, 'BWKR070519HDFBNC76', 40, '2008-12-23', 890, 'Activa', 2151);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (659, 10659, 'CAJE710712MABCDE1T', 50, '2024-03-02', 1980, 'Suspendida', 3249);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (660, 10660, 'GMIR330816HDFHFF73', 22, '2012-05-26', 350, 'Suspendida', 3486);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (661, 10661, 'CAJE791214MABCDEDN', 25, '2005-07-26', 660, 'Suspendida', 2570);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (662, 10662, 'CAJE771221HABCDE4Z', 22, '2003-01-28', 730, 'Inactiva', 2396);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (663, 10663, 'CAJE770204MABCDED2', 34, '2026-11-29', 1230, 'Suspendida', 1130);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (664, 10664, 'CAJE940310HABCDEG3', 21, '2012-09-26', 330, 'Activa', 4657);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (665, 10665, 'CAJE730304MABCDE11', 22, '2000-12-01', 460, 'Inactiva', 2037);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (666, 10666, 'CAJE770428MABCDEMN', 37, '2008-02-16', 790, 'Inactiva', 4858);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (667, 10667, 'CAJE630927MABCDE56', 49, '2001-10-29', 1090, 'Activa', 3480);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (668, 10668, 'CAJE840103HABCDEGG', 47, '2019-07-17', 90, 'Inactiva', 2914);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (669, 10669, 'CAJE560329HABCDE4W', 46, '2020-01-06', 870, 'Inactiva', 1155);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (670, 10670, 'JAQI220118MDFLXL64', 28, '2004-06-04', 1680, 'Activa', 133);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (671, 10671, 'CAJE640503MABCDE6M', 47, '2019-01-24', 530, 'Suspendida', 4680);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (672, 10672, 'CAJE880908HABCDEJ0', 31, '2022-12-20', 60, 'Suspendida', 453);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (673, 10673, 'CAJE640305MABCDEF2', 29, '2003-10-17', 1630, 'Suspendida', 1972);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (674, 10674, 'CAJE740828HABCDEHO', 42, '2015-05-09', 1120, 'Inactiva', 2960);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (675, 10675, 'CAJE761221HABCDE35', 26, '2007-11-09', 110, 'Suspendida', 4864);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (676, 10676, 'CAJE800531MABCDE0M', 22, '2011-01-02', 520, 'Inactiva', 1357);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (677, 10677, 'CAJE730701HABCDED4', 21, '2007-10-03', 1510, 'Inactiva', 1778);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (678, 10678, 'CAJE840728MABCDE39', 28, '2019-04-11', 850, 'Suspendida', 4907);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (679, 10679, 'CAJE720824MABCDEJN', 47, '2004-09-18', 50, 'Inactiva', 4657);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (680, 10680, 'CAJE970504MABCDEL1', 35, '2006-07-09', 820, 'Activa', 4572);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (681, 10681, 'XLFM480817MDFKHW39', 36, '2001-09-13', 430, 'Suspendida', 1406);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (682, 10682, 'CAJE841010MABCDE9S', 33, '2011-05-19', 1280, 'Activa', 280);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (683, 10683, 'CAJE740921MABCDEDO', 28, '2015-08-06', 830, 'Inactiva', 3144);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (684, 10684, 'CAJE610622MABCDE3P', 29, '2004-03-18', 500, 'Suspendida', 431);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (685, 10685, 'CAJE690626MABCDENM', 21, '2004-06-27', 360, 'Inactiva', 3081);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (686, 10686, 'CAJE760712MABCDE5P', 21, '2012-12-12', 1000, 'Activa', 1389);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (687, 10687, 'CAJE860724HABCDE5Z', 30, '2007-05-04', 40, 'Suspendida', 2527);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (688, 10688, 'DDUZ940715MDFQPL78', 42, '2005-08-09', 830, 'Suspendida', 1748);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (689, 10689, 'CAJE740123HABCDE77', 28, '2017-04-05', 1490, 'Activa', 1712);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (690, 10690, 'CAJE660119HABCDE6T', 46, '2025-07-26', 770, 'Suspendida', 1734);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (691, 10691, 'CAJE880704HABCDE74', 42, '2024-08-15', 90, 'Activa', 3868);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (692, 10692, 'CAJE650131HABCDE2P', 24, '2007-01-12', 1240, 'Suspendida', 3571);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (693, 10693, 'CAJE771114HABCDEDC', 37, '2017-08-31', 330, 'Activa', 292);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (694, 10694, 'CAJE911130HABCDEMJ', 22, '2021-09-21', 1600, 'Suspendida', 565);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (695, 10695, 'CAJE690124MABCDE5L', 26, '2024-06-24', 1920, 'Inactiva', 1827);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (696, 10696, 'CAJE651026HABCDELU', 33, '2024-03-06', 650, 'Inactiva', 1246);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (697, 10697, 'CAJE770217HABCDEIB', 43, '2023-02-22', 1570, 'Inactiva', 4510);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (698, 10698, 'CAJE740307MABCDEK7', 34, '2013-01-14', 490, 'Suspendida', 1000);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (699, 10699, 'CAJE560123HABCDEJ1', 37, '2024-10-24', 50, 'Suspendida', 1251);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (700, 10700, 'CAJE650306HABCDE8B', 45, '2005-04-16', 1130, 'Suspendida', 4008);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (701, 10701, 'CAJE910513HABCDEFL', 24, '2008-02-19', 240, 'Activa', 4082);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (702, 10702, 'CAJE670202HABCDEMM', 26, '2003-07-03', 1970, 'Inactiva', 2151);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (703, 10703, 'PQOC610213HDFCYH21', 40, '2007-10-05', 810, 'Inactiva', 4254);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (704, 10704, 'OVVU380312MDFFBW33', 46, '2012-08-16', 1450, 'Suspendida', 4568);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (657, 10657, 'CAJE940129MABCDEDE', 20, '2009-01-19', 1550, 'Activa', 3072);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (658, 10658, 'BWKR070519HDFBNC76', 20, '2008-12-23', 890, 'Activa', 2151);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (659, 10659, 'CAJE710712MABCDE1T', 20, '2024-03-02', 1980, 'Suspendida', 3249);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (660, 10660, 'GMIR330816HDFHFF73', 20, '2012-05-26', 350, 'Suspendida', 3486);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (661, 10661, 'CAJE791214MABCDEDN', 20, '2005-07-26', 660, 'Suspendida', 2570);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (662, 10662, 'CAJE771221HABCDE4Z', 20, '2003-01-28', 730, 'Inactiva', 2396);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (663, 10663, 'CAJE770204MABCDED2', 20, '2026-11-29', 1230, 'Suspendida', 1130);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (664, 10664, 'CAJE940310HABCDEG3', 20, '2012-09-26', 330, 'Activa', 4657);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (665, 10665, 'CAJE730304MABCDE11', 20, '2000-12-01', 460, 'Inactiva', 2037);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (666, 10666, 'CAJE770428MABCDEMN', 20, '2008-02-16', 790, 'Inactiva', 4858);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (667, 10667, 'CAJE630927MABCDE56', 20, '2001-10-29', 1090, 'Activa', 3480);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (668, 10668, 'CAJE840103HABCDEGG', 20, '2019-07-17', 90, 'Inactiva', 2914);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (669, 10669, 'CAJE560329HABCDE4W', 20, '2020-01-06', 870, 'Inactiva', 1155);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (670, 10670, 'JAQI220118MDFLXL64', 20, '2004-06-04', 1680, 'Activa', 133);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (671, 10671, 'CAJE640503MABCDE6M', 20, '2019-01-24', 530, 'Suspendida', 4680);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (672, 10672, 'CAJE880908HABCDEJ0', 20, '2022-12-20', 60, 'Suspendida', 453);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (673, 10673, 'CAJE640305MABCDEF2', 20, '2003-10-17', 1630, 'Suspendida', 1972);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (674, 10674, 'CAJE740828HABCDEHO', 20, '2015-05-09', 1120, 'Inactiva', 2960);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (675, 10675, 'CAJE761221HABCDE35', 20, '2007-11-09', 110, 'Suspendida', 4864);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (676, 10676, 'CAJE800531MABCDE0M', 20, '2011-01-02', 520, 'Inactiva', 1357);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (677, 10677, 'CAJE730701HABCDED4', 20, '2007-10-03', 1510, 'Inactiva', 1778);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (678, 10678, 'CAJE840728MABCDE39', 20, '2019-04-11', 850, 'Suspendida', 4907);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (679, 10679, 'CAJE720824MABCDEJN', 20, '2004-09-18', 50, 'Inactiva', 4657);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (680, 10680, 'CAJE970504MABCDEL1', 20, '2006-07-09', 820, 'Activa', 4572);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (681, 10681, 'XLFM480817MDFKHW39', 20, '2001-09-13', 430, 'Suspendida', 1406);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (682, 10682, 'CAJE841010MABCDE9S', 20, '2011-05-19', 1280, 'Activa', 280);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (683, 10683, 'CAJE740921MABCDEDO', 20, '2015-08-06', 830, 'Inactiva', 3144);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (684, 10684, 'CAJE610622MABCDE3P', 20, '2004-03-18', 500, 'Suspendida', 431);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (685, 10685, 'CAJE690626MABCDENM', 20, '2004-06-27', 360, 'Inactiva', 3081);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (686, 10686, 'CAJE760712MABCDE5P', 20, '2012-12-12', 1000, 'Activa', 1389);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (687, 10687, 'CAJE860724HABCDE5Z', 20, '2007-05-04', 40, 'Suspendida', 2527);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (688, 10688, 'DDUZ940715MDFQPL78', 20, '2005-08-09', 830, 'Suspendida', 1748);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (689, 10689, 'CAJE740123HABCDE77', 20, '2017-04-05', 1490, 'Activa', 1712);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (690, 10690, 'CAJE660119HABCDE6T', 20, '2025-07-26', 770, 'Suspendida', 1734);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (691, 10691, 'CAJE880704HABCDE74', 20, '2024-08-15', 90, 'Activa', 3868);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (692, 10692, 'CAJE650131HABCDE2P', 20, '2007-01-12', 1240, 'Suspendida', 3571);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (693, 10693, 'CAJE771114HABCDEDC', 20, '2017-08-31', 330, 'Activa', 292);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (694, 10694, 'CAJE911130HABCDEMJ', 20, '2021-09-21', 1600, 'Suspendida', 565);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (695, 10695, 'CAJE690124MABCDE5L', 20, '2024-06-24', 1920, 'Inactiva', 1827);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (696, 10696, 'CAJE651026HABCDELU', 20, '2024-03-06', 650, 'Inactiva', 1246);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (697, 10697, 'CAJE770217HABCDEIB', 20, '2023-02-22', 1570, 'Inactiva', 4510);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (698, 10698, 'CAJE740307MABCDEK7', 20, '2013-01-14', 490, 'Suspendida', 1000);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (699, 10699, 'CAJE560123HABCDEJ1', 20, '2024-10-24', 50, 'Suspendida', 1251);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (700, 10700, 'CAJE650306HABCDE8B', 20, '2005-04-16', 1130, 'Suspendida', 4008);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (701, 10701, 'CAJE910513HABCDEFL', 20, '2008-02-19', 240, 'Activa', 4082);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (702, 10702, 'CAJE670202HABCDEMM', 20, '2003-07-03', 1970, 'Inactiva', 2151);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (703, 10703, 'PQOC610213HDFCYH21', 20, '2007-10-05', 810, 'Inactiva', 4254);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (704, 10704, 'OVVU380312MDFFBW33', 20, '2012-08-16', 1450, 'Suspendida', 4568);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (705, 10705, 'CAJE780616MABCDE9Q', 20, '2002-03-08', 1510, 'Inactiva', 3047);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (706, 10706, 'BCFI910511HDFYBD58', 21, '2016-05-07', 480, 'Activa', 481);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (707, 10707, 'LZNJ950915MDFZYK62', 37, '2002-04-14', 150, 'Activa', 2360);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (708, 10708, 'BWKR070519HDFBNC76', 36, '2000-04-01', 1400, 'Suspendida', 2692);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (709, 10709, 'CAJE860807MABCDEGE', 26, '2016-02-02', 140, 'Activa', 1711);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (710, 10710, 'CAJE850309MABCDEEC', 44, '2013-04-29', 700, 'Activa', 3125);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (711, 10711, 'CAJE730111MABCDE9N', 27, '2007-02-21', 1000, 'Activa', 2548);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (712, 10712, 'CAJE530709HABCDEF5', 50, '2000-03-19', 110, 'Suspendida', 1885);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (713, 10713, 'CAJE850901HABCDECW', 40, '2014-11-25', 510, 'Activa', 10);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (714, 10714, 'CAJE780801HABCDE7W', 25, '2002-10-19', 1410, 'Inactiva', 4965);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (715, 10715, 'CAJE670807MABCDE37', 43, '2024-08-11', 1110, 'Activa', 1082);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (716, 10716, 'CAJE740611HABCDE4L', 28, '2014-12-03', 1900, 'Activa', 3633);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (706, 10706, 'BCFI910511HDFYBD58', 20, '2016-05-07', 480, 'Activa', 481);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (707, 10707, 'LZNJ950915MDFZYK62', 20, '2002-04-14', 150, 'Activa', 2360);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (708, 10708, 'BWKR070519HDFBNC76', 20, '2000-04-01', 1400, 'Suspendida', 2692);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (709, 10709, 'CAJE860807MABCDEGE', 20, '2016-02-02', 140, 'Activa', 1711);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (710, 10710, 'CAJE850309MABCDEEC', 20, '2013-04-29', 700, 'Activa', 3125);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (711, 10711, 'CAJE730111MABCDE9N', 20, '2007-02-21', 1000, 'Activa', 2548);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (712, 10712, 'CAJE530709HABCDEF5', 20, '2000-03-19', 110, 'Suspendida', 1885);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (713, 10713, 'CAJE850901HABCDECW', 20, '2014-11-25', 510, 'Activa', 10);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (714, 10714, 'CAJE780801HABCDE7W', 20, '2002-10-19', 1410, 'Inactiva', 4965);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (715, 10715, 'CAJE670807MABCDE37', 20, '2024-08-11', 1110, 'Activa', 1082);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (716, 10716, 'CAJE740611HABCDE4L', 20, '2014-12-03', 1900, 'Activa', 3633);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (717, 10717, 'CAJE850410HABCDECI', 20, '2004-11-22', 190, 'Suspendida', 4449);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (718, 10718, 'CAJE550104HABCDECP', 27, '2005-12-30', 10, 'Activa', 3095);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (719, 10719, 'CAJE840129HABCDEGU', 27, '2007-12-18', 1330, 'Suspendida', 1764);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (720, 10720, 'CAJE830827HABCDE0L', 32, '2005-02-15', 1250, 'Activa', 573);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (721, 10721, 'PCIP610417HDFJNM13', 45, '2012-12-11', 10, 'Suspendida', 3121);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (722, 10722, 'CAJE600727MABCDEAR', 50, '2020-11-16', 1420, 'Inactiva', 1776);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (723, 10723, 'MNUP390313MDFGNQ45', 36, '2026-01-06', 1240, 'Suspendida', 1359);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (724, 10724, 'CAJE700713HABCDE2W', 38, '2024-02-14', 220, 'Activa', 849);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (725, 10725, 'CAJE690401HABCDED0', 44, '2012-11-22', 560, 'Activa', 1567);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (726, 10726, 'CAJE841018HABCDENG', 47, '2014-01-03', 360, 'Activa', 4085);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (727, 10727, 'CAJE711124MABCDEGN', 47, '2005-12-07', 1590, 'Suspendida', 835);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (728, 10728, 'CAJE841008HABCDE2B', 47, '2026-04-27', 620, 'Activa', 158);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (729, 10729, 'CAJE770104HABCDE0N', 32, '2010-02-03', 700, 'Activa', 4473);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (730, 10730, 'UKHW670712HDFQMQ05', 43, '2023-06-09', 270, 'Activa', 433);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (731, 10731, 'CAJE750406MABCDEDL', 32, '2006-08-02', 1820, 'Activa', 1510);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (732, 10732, 'XLFM480817MDFKHW39', 44, '2022-03-28', 730, 'Suspendida', 3763);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (733, 10733, 'CAJE770501HABCDEIO', 41, '2020-01-25', 290, 'Suspendida', 3414);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (734, 10734, 'CAJE800602MABCDE6I', 37, '2000-05-25', 930, 'Activa', 481);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (735, 10735, 'SKIU810511HDFCYR13', 35, '2012-11-05', 1530, 'Inactiva', 2033);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (736, 10736, 'XYAU030711MDFTYR38', 44, '2018-07-24', 780, 'Suspendida', 4406);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (737, 10737, 'CAJE580329HABCDE5I', 27, '2025-07-09', 1960, 'Suspendida', 3805);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (738, 10738, 'CAJE651124MABCDEKA', 34, '2007-07-03', 1700, 'Inactiva', 253);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (739, 10739, 'CAJE641012MABCDE4J', 38, '2026-08-17', 160, 'Suspendida', 2269);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (740, 10740, 'CAJE661031MABCDE4O', 40, '2022-08-05', 940, 'Suspendida', 714);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (741, 10741, 'CAJE591001HABCDEN7', 41, '2018-05-21', 1890, 'Inactiva', 3317);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (742, 10742, 'CAJE820925MABCDE2J', 27, '2005-08-27', 1230, 'Suspendida', 4610);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (743, 10743, 'DWZJ230212HDFWQL25', 46, '2012-08-16', 280, 'Inactiva', 2087);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (744, 10744, 'CAJE840208HABCDE3Y', 45, '2015-05-24', 510, 'Suspendida', 1204);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (745, 10745, 'RPGX640810MDFGRJ54', 46, '2002-08-16', 10, 'Inactiva', 2951);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (746, 10746, 'CAJE780801HABCDE7W', 30, '2004-09-20', 1490, 'Suspendida', 3953);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (747, 10747, 'DRPP680713MDFYKP04', 36, '2023-07-08', 460, 'Inactiva', 4384);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (748, 10748, 'CAJE960518MABCDE7Y', 26, '2014-01-07', 430, 'Suspendida', 1304);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (749, 10749, 'CAJE721212MABCDELA', 38, '2012-11-14', 930, 'Activa', 1050);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (718, 10718, 'CAJE550104HABCDECP', 20, '2005-12-30', 10, 'Activa', 3095);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (719, 10719, 'CAJE840129HABCDEGU', 20, '2007-12-18', 1330, 'Suspendida', 1764);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (720, 10720, 'CAJE830827HABCDE0L', 20, '2005-02-15', 1250, 'Activa', 573);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (721, 10721, 'PCIP610417HDFJNM13', 20, '2012-12-11', 10, 'Suspendida', 3121);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (722, 10722, 'CAJE600727MABCDEAR', 20, '2020-11-16', 1420, 'Inactiva', 1776);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (723, 10723, 'MNUP390313MDFGNQ45', 20, '2026-01-06', 1240, 'Suspendida', 1359);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (724, 10724, 'CAJE700713HABCDE2W', 20, '2024-02-14', 220, 'Activa', 849);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (725, 10725, 'CAJE690401HABCDED0', 20, '2012-11-22', 560, 'Activa', 1567);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (726, 10726, 'CAJE841018HABCDENG', 20, '2014-01-03', 360, 'Activa', 4085);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (727, 10727, 'CAJE711124MABCDEGN', 20, '2005-12-07', 1590, 'Suspendida', 835);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (728, 10728, 'CAJE841008HABCDE2B', 20, '2026-04-27', 620, 'Activa', 158);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (729, 10729, 'CAJE770104HABCDE0N', 20, '2010-02-03', 700, 'Activa', 4473);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (730, 10730, 'UKHW670712HDFQMQ05', 20, '2023-06-09', 270, 'Activa', 433);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (731, 10731, 'CAJE750406MABCDEDL', 20, '2006-08-02', 1820, 'Activa', 1510);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (732, 10732, 'XLFM480817MDFKHW39', 20, '2022-03-28', 730, 'Suspendida', 3763);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (733, 10733, 'CAJE770501HABCDEIO', 20, '2020-01-25', 290, 'Suspendida', 3414);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (734, 10734, 'CAJE800602MABCDE6I', 20, '2000-05-25', 930, 'Activa', 481);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (735, 10735, 'SKIU810511HDFCYR13', 20, '2012-11-05', 1530, 'Inactiva', 2033);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (736, 10736, 'XYAU030711MDFTYR38', 20, '2018-07-24', 780, 'Suspendida', 4406);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (737, 10737, 'CAJE580329HABCDE5I', 20, '2025-07-09', 1960, 'Suspendida', 3805);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (738, 10738, 'CAJE651124MABCDEKA', 20, '2007-07-03', 1700, 'Inactiva', 253);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (739, 10739, 'CAJE641012MABCDE4J', 20, '2026-08-17', 160, 'Suspendida', 2269);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (740, 10740, 'CAJE661031MABCDE4O', 20, '2022-08-05', 940, 'Suspendida', 714);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (741, 10741, 'CAJE591001HABCDEN7', 20, '2018-05-21', 1890, 'Inactiva', 3317);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (742, 10742, 'CAJE820925MABCDE2J', 20, '2005-08-27', 1230, 'Suspendida', 4610);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (743, 10743, 'DWZJ230212HDFWQL25', 20, '2012-08-16', 280, 'Inactiva', 2087);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (744, 10744, 'CAJE840208HABCDE3Y', 20, '2015-05-24', 510, 'Suspendida', 1204);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (745, 10745, 'RPGX640810MDFGRJ54', 20, '2002-08-16', 10, 'Inactiva', 2951);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (746, 10746, 'CAJE780801HABCDE7W', 20, '2004-09-20', 1490, 'Suspendida', 3953);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (747, 10747, 'DRPP680713MDFYKP04', 20, '2023-07-08', 460, 'Inactiva', 4384);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (748, 10748, 'CAJE960518MABCDE7Y', 20, '2014-01-07', 430, 'Suspendida', 1304);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (749, 10749, 'CAJE721212MABCDELA', 20, '2012-11-14', 930, 'Activa', 1050);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (750, 10750, 'CAJE660207MABCDEKI', 20, '2000-09-19', 300, 'Inactiva', 2154);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (751, 10751, 'CAJE800906MABCDE29', 24, '2016-06-03', 1130, 'Inactiva', 836);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (752, 10752, 'CAJE700419HABCDEN2', 45, '2004-08-05', 1980, 'Suspendida', 2554);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (753, 10753, 'CAJE660330HABCDE9K', 27, '2018-08-01', 320, 'Inactiva', 1006);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (754, 10754, 'CAJE831219MABCDE6Z', 42, '2008-03-19', 980, 'Suspendida', 3618);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (755, 10755, 'CAJE990525MABCDEBF', 41, '2010-11-12', 440, 'Inactiva', 789);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (756, 10756, 'CAJE750622HABCDEEP', 45, '2018-10-27', 990, 'Suspendida', 2435);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (757, 10757, 'CAJE600814HABCDE5O', 24, '2001-04-23', 320, 'Activa', 2951);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (758, 10758, 'CAJE870825MABCDE5D', 41, '2012-04-11', 1570, 'Activa', 4238);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (759, 10759, 'CAJE740509HABCDEHB', 27, '2005-05-31', 50, 'Activa', 566);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (751, 10751, 'CAJE800906MABCDE29', 20, '2016-06-03', 1130, 'Inactiva', 836);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (752, 10752, 'CAJE700419HABCDEN2', 20, '2004-08-05', 1980, 'Suspendida', 2554);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (753, 10753, 'CAJE660330HABCDE9K', 20, '2018-08-01', 320, 'Inactiva', 1006);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (754, 10754, 'CAJE831219MABCDE6Z', 20, '2008-03-19', 980, 'Suspendida', 3618);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (755, 10755, 'CAJE990525MABCDEBF', 20, '2010-11-12', 440, 'Inactiva', 789);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (756, 10756, 'CAJE750622HABCDEEP', 20, '2018-10-27', 990, 'Suspendida', 2435);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (757, 10757, 'CAJE600814HABCDE5O', 20, '2001-04-23', 320, 'Activa', 2951);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (758, 10758, 'CAJE870825MABCDE5D', 20, '2012-04-11', 1570, 'Activa', 4238);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (759, 10759, 'CAJE740509HABCDEHB', 20, '2005-05-31', 50, 'Activa', 566);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (760, 10760, 'ZQHS500410MDFZPH94', 20, '2025-03-06', 650, 'Suspendida', 3860);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (761, 10761, 'CAJE691223HABCDEE8', 49, '2017-02-05', 160, 'Activa', 864);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (762, 10762, 'CAJE680201MABCDE4M', 33, '2004-01-06', 2000, 'Suspendida', 1070);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (763, 10763, 'CAJE871020MABCDEEB', 49, '2006-07-27', 1220, 'Suspendida', 3117);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (764, 10764, 'PDGQ910119HDFDJS24', 40, '2007-01-03', 310, 'Activa', 204);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (765, 10765, 'AYWT860213HDFSLS99', 39, '2018-06-07', 980, 'Suspendida', 359);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (766, 10766, 'CAJE760426HABCDECG', 47, '2003-03-16', 1030, 'Suspendida', 3740);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (767, 10767, 'CAJE910421HABCDE3U', 37, '2004-01-28', 140, 'Inactiva', 2000);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (768, 10768, 'WOCI950916MDFMHL61', 38, '2025-05-16', 1490, 'Inactiva', 3177);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (769, 10769, 'CAJE770203HABCDE9I', 28, '2010-08-01', 1510, 'Activa', 3701);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (770, 10770, 'CAJE610405MABCDE38', 23, '2015-02-24', 1680, 'Inactiva', 446);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (771, 10771, 'CAJE910203MABCDE8Y', 29, '2019-03-30', 1000, 'Inactiva', 4328);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (772, 10772, 'CAJE810409HABCDE02', 46, '2002-06-02', 720, 'Inactiva', 4416);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (773, 10773, 'CAJE630524HABCDEFZ', 41, '2006-05-12', 1130, 'Inactiva', 3186);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (774, 10774, 'WDGZ620819HDFWRS42', 32, '2009-07-30', 360, 'Suspendida', 3973);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (775, 10775, 'DRNB940219MDFXXF73', 39, '2001-12-05', 710, 'Inactiva', 4753);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (776, 10776, 'CAJE680321MABCDEG9', 29, '2010-01-17', 180, 'Activa', 2596);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (777, 10777, 'CAJE940603HABCDE2V', 28, '2003-04-09', 670, 'Activa', 4455);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (778, 10778, 'RRHO250816HDFDPP59', 49, '2021-08-26', 130, 'Activa', 1850);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (779, 10779, 'CAJE710618HABCDE5K', 38, '2026-12-11', 1780, 'Suspendida', 2590);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (780, 10780, 'CAJE671021MABCDE4N', 22, '2021-12-09', 760, 'Inactiva', 4330);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (761, 10761, 'CAJE691223HABCDEE8', 20, '2017-02-05', 160, 'Activa', 864);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (762, 10762, 'CAJE680201MABCDE4M', 20, '2004-01-06', 2000, 'Suspendida', 1070);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (763, 10763, 'CAJE871020MABCDEEB', 20, '2006-07-27', 1220, 'Suspendida', 3117);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (764, 10764, 'PDGQ910119HDFDJS24', 20, '2007-01-03', 310, 'Activa', 204);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (765, 10765, 'AYWT860213HDFSLS99', 20, '2018-06-07', 980, 'Suspendida', 359);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (766, 10766, 'CAJE760426HABCDECG', 20, '2003-03-16', 1030, 'Suspendida', 3740);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (767, 10767, 'CAJE910421HABCDE3U', 20, '2004-01-28', 140, 'Inactiva', 2000);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (768, 10768, 'WOCI950916MDFMHL61', 20, '2025-05-16', 1490, 'Inactiva', 3177);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (769, 10769, 'CAJE770203HABCDE9I', 20, '2010-08-01', 1510, 'Activa', 3701);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (770, 10770, 'CAJE610405MABCDE38', 20, '2015-02-24', 1680, 'Inactiva', 446);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (771, 10771, 'CAJE910203MABCDE8Y', 20, '2019-03-30', 1000, 'Inactiva', 4328);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (772, 10772, 'CAJE810409HABCDE02', 20, '2002-06-02', 720, 'Inactiva', 4416);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (773, 10773, 'CAJE630524HABCDEFZ', 20, '2006-05-12', 1130, 'Inactiva', 3186);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (774, 10774, 'WDGZ620819HDFWRS42', 20, '2009-07-30', 360, 'Suspendida', 3973);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (775, 10775, 'DRNB940219MDFXXF73', 20, '2001-12-05', 710, 'Inactiva', 4753);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (776, 10776, 'CAJE680321MABCDEG9', 20, '2010-01-17', 180, 'Activa', 2596);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (777, 10777, 'CAJE940603HABCDE2V', 20, '2003-04-09', 670, 'Activa', 4455);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (778, 10778, 'RRHO250816HDFDPP59', 20, '2021-08-26', 130, 'Activa', 1850);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (779, 10779, 'CAJE710618HABCDE5K', 20, '2026-12-11', 1780, 'Suspendida', 2590);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (780, 10780, 'CAJE671021MABCDE4N', 20, '2021-12-09', 760, 'Inactiva', 4330);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (781, 10781, 'CAJE710115HABCDEB2', 20, '2026-02-22', 760, 'Inactiva', 3767);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (782, 10782, 'TEMI330217HDFXXV05', 26, '2000-12-07', 1960, 'Suspendida', 3703);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (782, 10782, 'TEMI330217HDFXXV05', 20, '2000-12-07', 1960, 'Suspendida', 3703);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (783, 10783, 'CAJE840203MABCDEAI', 20, '2008-09-01', 400, 'Inactiva', 2707);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (784, 10784, 'CAJE701103MABCDE8O', 42, '2015-07-31', 720, 'Activa', 4230);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (785, 10785, 'CAJE721113HABCDE6H', 50, '2010-04-28', 880, 'Inactiva', 2695);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (784, 10784, 'CAJE701103MABCDE8O', 20, '2015-07-31', 720, 'Activa', 4230);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (785, 10785, 'CAJE721113HABCDE6H', 20, '2010-04-28', 880, 'Inactiva', 2695);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (786, 10786, 'CAJE770613MABCDEIF', 20, '2026-06-07', 300, 'Inactiva', 3028);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (787, 10787, 'CAJE720116HABCDEDR', 24, '2025-11-29', 380, 'Activa', 4366);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (788, 10788, 'CAJE840323HABCDEC7', 49, '2013-10-09', 440, 'Activa', 4453);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (787, 10787, 'CAJE720116HABCDEDR', 20, '2025-11-29', 380, 'Activa', 4366);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (788, 10788, 'CAJE840323HABCDEC7', 20, '2013-10-09', 440, 'Activa', 4453);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (789, 10789, 'CAJE890303HABCDE64', 20, '2026-03-02', 1380, 'Activa', 1528);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (790, 10790, 'CAJE750226HABCDE24', 42, '2020-09-21', 890, 'Suspendida', 3153);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (791, 10791, 'CAJE800829MABCDE84', 22, '2009-08-28', 1580, 'Activa', 803);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (792, 10792, 'CAJE860310HABCDEBX', 31, '2005-05-10', 1430, 'Suspendida', 2095);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (793, 10793, 'CAJE841202MABCDEI1', 39, '2022-06-22', 1350, 'Activa', 2602);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (794, 10794, 'CAJE840908MABCDED9', 35, '2005-12-16', 1030, 'Activa', 1320);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (795, 10795, 'CAJE800703MABCDE6B', 47, '2017-09-13', 350, 'Suspendida', 2784);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (796, 10796, 'CAJE860714HABCDEH2', 30, '2008-12-29', 530, 'Activa', 3890);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (797, 10797, 'CAJE630401MABCDE09', 44, '2004-11-29', 1030, 'Inactiva', 3200);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (798, 10798, 'CAJE631111HABCDEB9', 25, '2003-02-25', 140, 'Suspendida', 792);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (799, 10799, 'CAJE671024HABCDEAX', 45, '2019-03-19', 190, 'Activa', 4805);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (800, 10800, 'CAJE730322MABCDEBD', 48, '2017-11-15', 1840, 'Inactiva', 124);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (801, 10801, 'CAJE610817HABCDE5G', 27, '2001-12-26', 1890, 'Activa', 1772);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (802, 10802, 'CAJE851017MABCDEIV', 35, '2008-11-15', 550, 'Suspendida', 1369);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (803, 10803, 'CAJE781201MABCDENB', 44, '2018-08-24', 1260, 'Suspendida', 2990);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (804, 10804, 'CAJE850901HABCDECW', 33, '2001-01-05', 60, 'Activa', 4131);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (805, 10805, 'CAJE660320HABCDE05', 31, '2004-07-03', 130, 'Inactiva', 4879);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (806, 10806, 'CAJE661020HABCDED8', 48, '2017-10-19', 600, 'Suspendida', 4795);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (807, 10807, 'CAJE791113HABCDEFU', 41, '2018-04-17', 1060, 'Activa', 2880);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (808, 10808, 'CAJE780801HABCDE7W', 37, '2023-08-11', 1850, 'Suspendida', 1014);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (809, 10809, 'CAJE691007HABCDE48', 38, '2006-02-24', 450, 'Inactiva', 3707);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (810, 10810, 'WLCF040312MDFRRJ66', 48, '2022-02-01', 850, 'Activa', 1933);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (811, 10811, 'CAJE641221HABCDE59', 21, '2026-01-07', 1920, 'Inactiva', 1617);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (812, 10812, 'CAJE980929MABCDE4Q', 33, '2022-11-08', 1240, 'Activa', 3454);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (813, 10813, 'CAJE660719MABCDEH4', 29, '2010-07-22', 750, 'Suspendida', 4655);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (814, 10814, 'CAJE840507MABCDEGZ', 41, '2018-07-27', 260, 'Activa', 3868);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (815, 10815, 'CAJE761018HABCDEG1', 37, '2008-02-11', 820, 'Activa', 2348);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (816, 10816, 'RHCF520514HDFWHN57', 28, '2019-09-19', 130, 'Activa', 291);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (817, 10817, 'FAKO720210HDFGCZ44', 33, '2000-02-09', 640, 'Inactiva', 3659);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (818, 10818, 'WDGZ620819HDFWRS42', 35, '2003-08-15', 610, 'Activa', 483);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (819, 10819, 'CAJE781127HABCDE7J', 28, '2007-07-01', 570, 'Inactiva', 4791);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (820, 10820, 'CAJE961221HABCDE4Y', 34, '2018-07-19', 1650, 'Activa', 4780);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (821, 10821, 'CAJE780110MABCDEAY', 30, '2025-11-18', 1840, 'Activa', 4747);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (822, 10822, 'CAJE740123HABCDE77', 30, '2009-11-11', 190, 'Inactiva', 1421);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (823, 10823, 'CAJE860807MABCDEGE', 21, '2008-04-19', 1890, 'Inactiva', 1745);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (824, 10824, 'CAJE831201HABCDE7X', 26, '2024-08-28', 890, 'Inactiva', 2162);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (825, 10825, 'CAJE660325MABCDE0K', 49, '2022-08-17', 260, 'Inactiva', 1608);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (826, 10826, 'MDMX480515HDFZHB71', 32, '2024-10-27', 1750, 'Suspendida', 2588);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (827, 10827, 'TEMI330217HDFXXV05', 42, '2002-05-23', 260, 'Activa', 194);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (828, 10828, 'CAJE840129HABCDEGU', 42, '2022-12-24', 490, 'Inactiva', 2063);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (829, 10829, 'CAJE610923HABCDE6D', 48, '2016-01-19', 40, 'Inactiva', 724);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (830, 10830, 'CAJE741101MABCDE0Z', 25, '2019-05-20', 930, 'Activa', 879);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (831, 10831, 'TEMI330217HDFXXV05', 45, '2007-11-08', 1400, 'Inactiva', 4234);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (832, 10832, 'RWUQ730810MDFXND94', 33, '2022-06-10', 40, 'Inactiva', 4731);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (790, 10790, 'CAJE750226HABCDE24', 20, '2020-09-21', 890, 'Suspendida', 3153);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (791, 10791, 'CAJE800829MABCDE84', 20, '2009-08-28', 1580, 'Activa', 803);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (792, 10792, 'CAJE860310HABCDEBX', 20, '2005-05-10', 1430, 'Suspendida', 2095);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (793, 10793, 'CAJE841202MABCDEI1', 20, '2022-06-22', 1350, 'Activa', 2602);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (794, 10794, 'CAJE840908MABCDED9', 20, '2005-12-16', 1030, 'Activa', 1320);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (795, 10795, 'CAJE800703MABCDE6B', 20, '2017-09-13', 350, 'Suspendida', 2784);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (796, 10796, 'CAJE860714HABCDEH2', 20, '2008-12-29', 530, 'Activa', 3890);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (797, 10797, 'CAJE630401MABCDE09', 20, '2004-11-29', 1030, 'Inactiva', 3200);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (798, 10798, 'CAJE631111HABCDEB9', 20, '2003-02-25', 140, 'Suspendida', 792);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (799, 10799, 'CAJE671024HABCDEAX', 20, '2019-03-19', 190, 'Activa', 4805);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (800, 10800, 'CAJE730322MABCDEBD', 20, '2017-11-15', 1840, 'Inactiva', 124);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (801, 10801, 'CAJE610817HABCDE5G', 20, '2001-12-26', 1890, 'Activa', 1772);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (802, 10802, 'CAJE851017MABCDEIV', 20, '2008-11-15', 550, 'Suspendida', 1369);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (803, 10803, 'CAJE781201MABCDENB', 20, '2018-08-24', 1260, 'Suspendida', 2990);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (804, 10804, 'CAJE850901HABCDECW', 20, '2001-01-05', 60, 'Activa', 4131);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (805, 10805, 'CAJE660320HABCDE05', 20, '2004-07-03', 130, 'Inactiva', 4879);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (806, 10806, 'CAJE661020HABCDED8', 20, '2017-10-19', 600, 'Suspendida', 4795);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (807, 10807, 'CAJE791113HABCDEFU', 20, '2018-04-17', 1060, 'Activa', 2880);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (808, 10808, 'CAJE780801HABCDE7W', 20, '2023-08-11', 1850, 'Suspendida', 1014);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (809, 10809, 'CAJE691007HABCDE48', 20, '2006-02-24', 450, 'Inactiva', 3707);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (810, 10810, 'WLCF040312MDFRRJ66', 20, '2022-02-01', 850, 'Activa', 1933);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (811, 10811, 'CAJE641221HABCDE59', 20, '2026-01-07', 1920, 'Inactiva', 1617);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (812, 10812, 'CAJE980929MABCDE4Q', 20, '2022-11-08', 1240, 'Activa', 3454);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (813, 10813, 'CAJE660719MABCDEH4', 20, '2010-07-22', 750, 'Suspendida', 4655);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (814, 10814, 'CAJE840507MABCDEGZ', 20, '2018-07-27', 260, 'Activa', 3868);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (815, 10815, 'CAJE761018HABCDEG1', 20, '2008-02-11', 820, 'Activa', 2348);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (816, 10816, 'RHCF520514HDFWHN57', 20, '2019-09-19', 130, 'Activa', 291);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (817, 10817, 'FAKO720210HDFGCZ44', 20, '2000-02-09', 640, 'Inactiva', 3659);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (818, 10818, 'WDGZ620819HDFWRS42', 20, '2003-08-15', 610, 'Activa', 483);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (819, 10819, 'CAJE781127HABCDE7J', 20, '2007-07-01', 570, 'Inactiva', 4791);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (820, 10820, 'CAJE961221HABCDE4Y', 20, '2018-07-19', 1650, 'Activa', 4780);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (821, 10821, 'CAJE780110MABCDEAY', 20, '2025-11-18', 1840, 'Activa', 4747);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (822, 10822, 'CAJE740123HABCDE77', 20, '2009-11-11', 190, 'Inactiva', 1421);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (823, 10823, 'CAJE860807MABCDEGE', 20, '2008-04-19', 1890, 'Inactiva', 1745);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (824, 10824, 'CAJE831201HABCDE7X', 20, '2024-08-28', 890, 'Inactiva', 2162);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (825, 10825, 'CAJE660325MABCDE0K', 20, '2022-08-17', 260, 'Inactiva', 1608);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (826, 10826, 'MDMX480515HDFZHB71', 20, '2024-10-27', 1750, 'Suspendida', 2588);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (827, 10827, 'TEMI330217HDFXXV05', 20, '2002-05-23', 260, 'Activa', 194);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (828, 10828, 'CAJE840129HABCDEGU', 20, '2022-12-24', 490, 'Inactiva', 2063);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (829, 10829, 'CAJE610923HABCDE6D', 20, '2016-01-19', 40, 'Inactiva', 724);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (830, 10830, 'CAJE741101MABCDE0Z', 20, '2019-05-20', 930, 'Activa', 879);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (831, 10831, 'TEMI330217HDFXXV05', 20, '2007-11-08', 1400, 'Inactiva', 4234);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (832, 10832, 'RWUQ730810MDFXND94', 20, '2022-06-10', 40, 'Inactiva', 4731);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (833, 10833, 'CAJE680725HABCDE8V', 20, '2015-09-19', 350, 'Activa', 546);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (834, 10834, 'DRNB940219MDFXXF73', 33, '2006-02-02', 420, 'Activa', 1738);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (835, 10835, 'CAJE701215MABCDENF', 23, '2026-04-25', 1200, 'Suspendida', 3412);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (836, 10836, 'CAJE860203HABCDEIP', 38, '2019-09-05', 740, 'Inactiva', 2620);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (837, 10837, 'CAJE990226MABCDEEJ', 36, '2009-11-19', 1600, 'Activa', 997);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (838, 10838, 'CAJE570208MABCDE9E', 36, '2019-05-18', 920, 'Inactiva', 2434);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (839, 10839, 'CAJE550210HABCDE81', 37, '2009-05-21', 970, 'Inactiva', 2083);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (840, 10840, 'ELWX740117MDFBYT61', 49, '2003-05-03', 1410, 'Activa', 1814);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (841, 10841, 'CAJE550827HABCDE08', 29, '2011-01-30', 1320, 'Suspendida', 2029);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (842, 10842, 'CAJE660619MABCDE26', 26, '2004-08-05', 140, 'Activa', 2901);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (843, 10843, 'CAJE850901HABCDECW', 25, '2011-06-30', 1960, 'Activa', 2923);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (844, 10844, 'CAJE671024HABCDEAX', 35, '2001-08-05', 290, 'Suspendida', 4730);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (845, 10845, 'CAJE511015HABCDEIW', 37, '2007-02-07', 1570, 'Suspendida', 4628);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (846, 10846, 'CAJE870201HABCDE47', 36, '2009-02-21', 1840, 'Inactiva', 1238);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (847, 10847, 'CAJE680602MABCDELK', 25, '2016-09-29', 1340, 'Suspendida', 1057);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (848, 10848, 'DRNB940219MDFXXF73', 44, '2010-09-28', 1290, 'Activa', 3144);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (849, 10849, 'CAJE740307MABCDEK7', 34, '2026-01-21', 950, 'Activa', 1133);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (850, 10850, 'CAJE730322MABCDEBD', 40, '2012-06-26', 130, 'Inactiva', 4463);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (851, 10851, 'CAJE770129MABCDELR', 40, '2006-08-25', 1490, 'Inactiva', 4724);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (852, 10852, 'CAJE670706HABCDEFE', 47, '2016-04-07', 260, 'Inactiva', 1484);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (853, 10853, 'CAJE630115MABCDE62', 31, '2015-01-15', 1750, 'Inactiva', 1264);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (854, 10854, 'CAJE990206MABCDEEV', 21, '2006-09-11', 1360, 'Suspendida', 4634);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (855, 10855, 'CAJE841008HABCDE2B', 25, '2010-11-01', 760, 'Inactiva', 836);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (856, 10856, 'CAJE730922MABCDEB5', 49, '2003-06-30', 110, 'Suspendida', 4726);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (857, 10857, 'CAJE580806MABCDE97', 37, '2005-07-24', 1980, 'Inactiva', 1583);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (858, 10858, 'CAJE560428MABCDEH8', 44, '2025-10-15', 1820, 'Suspendida', 2601);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (859, 10859, 'CAJE730627HABCDE60', 41, '2012-02-01', 930, 'Suspendida', 3881);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (860, 10860, 'CAJE750308HABCDEMD', 39, '2009-11-09', 360, 'Activa', 4456);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (861, 10861, 'CAJE720701HABCDEEY', 25, '2005-08-29', 1430, 'Suspendida', 350);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (834, 10834, 'DRNB940219MDFXXF73', 20, '2006-02-02', 420, 'Activa', 1738);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (835, 10835, 'CAJE701215MABCDENF', 20, '2026-04-25', 1200, 'Suspendida', 3412);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (836, 10836, 'CAJE860203HABCDEIP', 20, '2019-09-05', 740, 'Inactiva', 2620);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (837, 10837, 'CAJE990226MABCDEEJ', 20, '2009-11-19', 1600, 'Activa', 997);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (838, 10838, 'CAJE570208MABCDE9E', 20, '2019-05-18', 920, 'Inactiva', 2434);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (839, 10839, 'CAJE550210HABCDE81', 20, '2009-05-21', 970, 'Inactiva', 2083);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (840, 10840, 'ELWX740117MDFBYT61', 20, '2003-05-03', 1410, 'Activa', 1814);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (841, 10841, 'CAJE550827HABCDE08', 20, '2011-01-30', 1320, 'Suspendida', 2029);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (842, 10842, 'CAJE660619MABCDE26', 20, '2004-08-05', 140, 'Activa', 2901);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (843, 10843, 'CAJE850901HABCDECW', 20, '2011-06-30', 1960, 'Activa', 2923);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (844, 10844, 'CAJE671024HABCDEAX', 20, '2001-08-05', 290, 'Suspendida', 4730);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (845, 10845, 'CAJE511015HABCDEIW', 20, '2007-02-07', 1570, 'Suspendida', 4628);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (846, 10846, 'CAJE870201HABCDE47', 20, '2009-02-21', 1840, 'Inactiva', 1238);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (847, 10847, 'CAJE680602MABCDELK', 20, '2016-09-29', 1340, 'Suspendida', 1057);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (848, 10848, 'DRNB940219MDFXXF73', 20, '2010-09-28', 1290, 'Activa', 3144);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (849, 10849, 'CAJE740307MABCDEK7', 20, '2026-01-21', 950, 'Activa', 1133);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (850, 10850, 'CAJE730322MABCDEBD', 20, '2012-06-26', 130, 'Inactiva', 4463);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (851, 10851, 'CAJE770129MABCDELR', 20, '2006-08-25', 1490, 'Inactiva', 4724);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (852, 10852, 'CAJE670706HABCDEFE', 20, '2016-04-07', 260, 'Inactiva', 1484);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (853, 10853, 'CAJE630115MABCDE62', 20, '2015-01-15', 1750, 'Inactiva', 1264);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (854, 10854, 'CAJE990206MABCDEEV', 20, '2006-09-11', 1360, 'Suspendida', 4634);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (855, 10855, 'CAJE841008HABCDE2B', 20, '2010-11-01', 760, 'Inactiva', 836);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (856, 10856, 'CAJE730922MABCDEB5', 20, '2003-06-30', 110, 'Suspendida', 4726);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (857, 10857, 'CAJE580806MABCDE97', 20, '2005-07-24', 1980, 'Inactiva', 1583);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (858, 10858, 'CAJE560428MABCDEH8', 20, '2025-10-15', 1820, 'Suspendida', 2601);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (859, 10859, 'CAJE730627HABCDE60', 20, '2012-02-01', 930, 'Suspendida', 3881);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (860, 10860, 'CAJE750308HABCDEMD', 20, '2009-11-09', 360, 'Activa', 4456);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (861, 10861, 'CAJE720701HABCDEEY', 20, '2005-08-29', 1430, 'Suspendida', 350);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (862, 10862, 'CAJE760911MABCDE58', 20, '2017-03-06', 650, 'Activa', 3010);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (863, 10863, 'RWOI880114MDFFSM23', 30, '2000-03-31', 1890, 'Inactiva', 3757);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (864, 10864, 'CAJE720608HABCDE5M', 39, '2016-09-24', 80, 'Inactiva', 3760);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (865, 10865, 'CAJE700628MABCDE54', 48, '2009-01-27', 650, 'Inactiva', 1127);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (866, 10866, 'CAJE551009MABCDE6X', 37, '2000-03-26', 560, 'Suspendida', 573);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (867, 10867, 'CAJE760818MABCDE9C', 37, '2009-07-01', 400, 'Inactiva', 2527);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (868, 10868, 'DSAC830619MDFMLJ97', 37, '2008-10-10', 1790, 'Inactiva', 2193);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (869, 10869, 'CAJE761018HABCDEG1', 21, '2011-10-29', 1720, 'Inactiva', 1625);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (870, 10870, 'CAJE710113MABCDE10', 27, '2002-10-02', 550, 'Suspendida', 2879);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (871, 10871, 'CAJE550917HABCDEBL', 26, '2013-05-19', 430, 'Activa', 467);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (872, 10872, 'CAJE700408HABCDEH1', 30, '2025-02-27', 930, 'Activa', 4922);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (873, 10873, 'CAJE660619MABCDE26', 30, '2013-11-21', 1830, 'Suspendida', 926);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (863, 10863, 'RWOI880114MDFFSM23', 20, '2000-03-31', 1890, 'Inactiva', 3757);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (864, 10864, 'CAJE720608HABCDE5M', 20, '2016-09-24', 80, 'Inactiva', 3760);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (865, 10865, 'CAJE700628MABCDE54', 20, '2009-01-27', 650, 'Inactiva', 1127);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (866, 10866, 'CAJE551009MABCDE6X', 20, '2000-03-26', 560, 'Suspendida', 573);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (867, 10867, 'CAJE760818MABCDE9C', 20, '2009-07-01', 400, 'Inactiva', 2527);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (868, 10868, 'DSAC830619MDFMLJ97', 20, '2008-10-10', 1790, 'Inactiva', 2193);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (869, 10869, 'CAJE761018HABCDEG1', 20, '2011-10-29', 1720, 'Inactiva', 1625);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (870, 10870, 'CAJE710113MABCDE10', 20, '2002-10-02', 550, 'Suspendida', 2879);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (871, 10871, 'CAJE550917HABCDEBL', 20, '2013-05-19', 430, 'Activa', 467);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (872, 10872, 'CAJE700408HABCDEH1', 20, '2025-02-27', 930, 'Activa', 4922);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (873, 10873, 'CAJE660619MABCDE26', 20, '2013-11-21', 1830, 'Suspendida', 926);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (874, 10874, 'CAJE841005MABCDEAC', 20, '2001-12-25', 1170, 'Activa', 2589);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (875, 10875, 'CAJE871009HABCDE2R', 49, '2002-11-11', 1140, 'Activa', 1202);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (875, 10875, 'CAJE871009HABCDE2R', 20, '2002-11-11', 1140, 'Activa', 1202);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (876, 10876, 'CAJE881108HABCDENJ', 20, '2019-09-15', 1120, 'Activa', 1015);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (877, 10877, 'MWKJ490410HDFZXL87', 25, '2026-01-26', 1180, 'Inactiva', 3026);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (878, 10878, 'CAJE720723MABCDEIH', 27, '2018-10-16', 150, 'Activa', 3483);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (879, 10879, 'CAJE570208MABCDE9E', 36, '2022-09-29', 270, 'Suspendida', 614);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (880, 10880, 'CAJE651116MABCDE75', 40, '2025-12-28', 290, 'Activa', 4476);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (881, 10881, 'CAJE590530MABCDELO', 29, '2001-11-24', 1520, 'Activa', 1598);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (882, 10882, 'CAJE630312MABCDEBV', 44, '2006-04-12', 1810, 'Activa', 4933);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (883, 10883, 'CAJE760724MABCDEDX', 27, '2000-06-22', 550, 'Activa', 3120);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (884, 10884, 'CAJE601126MABCDE6R', 26, '2004-01-09', 1520, 'Suspendida', 990);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (885, 10885, 'CAJE810228MABCDE4K', 33, '2010-06-19', 1620, 'Activa', 705);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (886, 10886, 'CAJE710415MABCDE1N', 41, '2024-09-21', 880, 'Suspendida', 2065);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (887, 10887, 'CAJE701103MABCDE8O', 39, '2000-08-25', 170, 'Suspendida', 1780);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (888, 10888, 'CAJE830603HABCDE7F', 45, '2025-07-24', 1550, 'Inactiva', 4245);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (889, 10889, 'CAJE691125MABCDEEX', 23, '2005-12-29', 550, 'Inactiva', 143);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (890, 10890, 'CAJE960518MABCDE7Y', 43, '2026-08-27', 1590, 'Inactiva', 3575);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (891, 10891, 'CAJE870515MABCDEMR', 50, '2002-08-15', 1020, 'Activa', 525);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (892, 10892, 'PDGQ910119HDFDJS24', 39, '2004-02-10', 1810, 'Activa', 2930);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (893, 10893, 'CAJE790617HABCDEF4', 45, '2019-07-20', 1820, 'Activa', 2710);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (894, 10894, 'CAJE610622MABCDE3P', 36, '2021-10-17', 1780, 'Inactiva', 2570);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (895, 10895, 'KDEI180819MDFZCQ99', 47, '2024-12-20', 1510, 'Activa', 4924);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (877, 10877, 'MWKJ490410HDFZXL87', 20, '2026-01-26', 1180, 'Inactiva', 3026);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (878, 10878, 'CAJE720723MABCDEIH', 20, '2018-10-16', 150, 'Activa', 3483);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (879, 10879, 'CAJE570208MABCDE9E', 20, '2022-09-29', 270, 'Suspendida', 614);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (880, 10880, 'CAJE651116MABCDE75', 20, '2025-12-28', 290, 'Activa', 4476);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (881, 10881, 'CAJE590530MABCDELO', 20, '2001-11-24', 1520, 'Activa', 1598);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (882, 10882, 'CAJE630312MABCDEBV', 20, '2006-04-12', 1810, 'Activa', 4933);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (883, 10883, 'CAJE760724MABCDEDX', 20, '2000-06-22', 550, 'Activa', 3120);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (884, 10884, 'CAJE601126MABCDE6R', 20, '2004-01-09', 1520, 'Suspendida', 990);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (885, 10885, 'CAJE810228MABCDE4K', 20, '2010-06-19', 1620, 'Activa', 705);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (886, 10886, 'CAJE710415MABCDE1N', 20, '2024-09-21', 880, 'Suspendida', 2065);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (887, 10887, 'CAJE701103MABCDE8O', 20, '2000-08-25', 170, 'Suspendida', 1780);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (888, 10888, 'CAJE830603HABCDE7F', 20, '2025-07-24', 1550, 'Inactiva', 4245);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (889, 10889, 'CAJE691125MABCDEEX', 20, '2005-12-29', 550, 'Inactiva', 143);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (890, 10890, 'CAJE960518MABCDE7Y', 20, '2026-08-27', 1590, 'Inactiva', 3575);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (891, 10891, 'CAJE870515MABCDEMR', 20, '2002-08-15', 1020, 'Activa', 525);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (892, 10892, 'PDGQ910119HDFDJS24', 20, '2004-02-10', 1810, 'Activa', 2930);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (893, 10893, 'CAJE790617HABCDEF4', 20, '2019-07-20', 1820, 'Activa', 2710);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (894, 10894, 'CAJE610622MABCDE3P', 20, '2021-10-17', 1780, 'Inactiva', 2570);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (895, 10895, 'KDEI180819MDFZCQ99', 20, '2024-12-20', 1510, 'Activa', 4924);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (896, 10896, 'CAJE750308HABCDEMD', 20, '2025-12-29', 800, 'Activa', 4633);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (897, 10897, 'CAJE640810HABCDEMO', 49, '2016-01-02', 890, 'Activa', 4047);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (898, 10898, 'RDXT650215MDFSGC80', 42, '2006-10-18', 210, 'Suspendida', 449);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (899, 10899, 'CAJE770419HABCDEND', 50, '2018-01-24', 980, 'Activa', 3339);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (900, 10900, 'CAJE871009HABCDE2R', 41, '2010-05-05', 1440, 'Activa', 3008);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (901, 10901, 'CAJE831219MABCDE6Z', 46, '2005-08-02', 1640, 'Activa', 3079);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (902, 10902, 'CAJE660827HABCDE0X', 40, '2004-06-19', 790, 'Activa', 1368);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (903, 10903, 'CAJE850709MABCDE72', 32, '2000-07-30', 1250, 'Suspendida', 4794);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (904, 10904, 'CAJE681109MABCDE2F', 42, '2019-08-02', 890, 'Inactiva', 3294);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (905, 10905, 'CAJE760513MABCDE5X', 38, '2010-10-10', 1210, 'Activa', 2524);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (906, 10906, 'CAJE750222HABCDE5U', 41, '2022-11-07', 1880, 'Activa', 4735);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (907, 10907, 'CAJE700419HABCDEN2', 31, '2009-08-09', 490, 'Suspendida', 4201);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (908, 10908, 'CAJE610923HABCDE6D', 47, '2022-12-09', 150, 'Activa', 1448);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (909, 10909, 'CAJE830603HABCDE7F', 23, '2006-01-10', 880, 'Inactiva', 426);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (910, 10910, 'CAJE700407MABCDEIZ', 25, '2000-10-03', 400, 'Inactiva', 4064);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (911, 10911, 'CAJE860310HABCDEBX', 48, '2017-06-23', 1310, 'Inactiva', 3255);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (912, 10912, 'CAJE700407MABCDEIZ', 33, '2009-04-29', 1610, 'Suspendida', 667);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (913, 10913, 'AABI510915MDFYGX68', 28, '2012-04-26', 990, 'Inactiva', 359);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (914, 10914, 'CAJE690124MABCDE5L', 34, '2006-12-25', 1150, 'Suspendida', 3756);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (915, 10915, 'CAJE780110MABCDEAY', 21, '2023-04-23', 1390, 'Inactiva', 813);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (916, 10916, 'CAJE680211HABCDE2Z', 34, '2018-05-09', 650, 'Activa', 2693);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (917, 10917, 'ALVL210915MDFGHJ87', 35, '2010-10-25', 1550, 'Activa', 3350);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (918, 10918, 'CAJE581012HABCDELZ', 36, '2020-01-29', 1940, 'Suspendida', 81);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (919, 10919, 'OJUC250710MDFFTZ07', 23, '2017-09-16', 230, 'Suspendida', 4576);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (920, 10920, 'CAJE600426MABCDELE', 35, '2009-12-29', 850, 'Activa', 3195);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (921, 10921, 'CAJE720116HABCDEDR', 47, '2000-10-09', 220, 'Inactiva', 2447);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (922, 10922, 'CAJE740123HABCDEG2', 38, '2004-11-03', 920, 'Suspendida', 2664);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (923, 10923, 'CAJE921110HABCDEJB', 42, '2023-03-23', 110, 'Activa', 4115);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (924, 10924, 'CAJE760712MABCDE5P', 21, '2018-06-23', 60, 'Activa', 4097);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (925, 10925, 'CAJE960331HABCDELM', 32, '2010-04-05', 20, 'Inactiva', 56);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (926, 10926, 'CAJE711124MABCDEGN', 42, '2007-05-20', 1100, 'Activa', 4511);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (927, 10927, 'CAJE640126HABCDELT', 40, '2001-08-25', 80, 'Inactiva', 2914);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (928, 10928, 'CAJE680524HABCDEGT', 41, '2014-09-28', 520, 'Suspendida', 3853);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (929, 10929, 'CAJE860724HABCDE5Z', 46, '2015-01-14', 1160, 'Suspendida', 88);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (930, 10930, 'CAJE800830MABCDE1Y', 29, '2008-01-09', 1200, 'Suspendida', 4415);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (931, 10931, 'CAJE820925MABCDE2J', 31, '2014-06-09', 110, 'Inactiva', 2159);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (932, 10932, 'CAJE830503MABCDEHY', 23, '2001-11-06', 370, 'Inactiva', 4790);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (933, 10933, 'CAJE610817HABCDE5G', 42, '2003-01-07', 110, 'Activa', 4519);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (934, 10934, 'CAJE741206MABCDE1F', 44, '2009-09-01', 1090, 'Inactiva', 3698);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (935, 10935, 'CAJE840310MABCDEJ5', 24, '2026-08-29', 590, 'Inactiva', 598);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (936, 10936, 'CAJE620913HABCDE43', 41, '2005-07-09', 660, 'Suspendida', 2693);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (937, 10937, 'CAJE970501HABCDEG7', 30, '2010-08-18', 290, 'Inactiva', 4514);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (938, 10938, 'CAJE981107MABCDEDM', 29, '2023-11-01', 50, 'Inactiva', 1898);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (939, 10939, 'CAJE920825HABCDEE7', 35, '2011-08-19', 1510, 'Activa', 2825);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (940, 10940, 'CAJE660529MABCDE7O', 48, '2002-03-30', 790, 'Activa', 3930);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (941, 10941, 'CAJE710904HABCDE7L', 50, '2015-04-20', 1680, 'Activa', 1854);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (942, 10942, 'CAJE791004HABCDEBM', 29, '2012-11-12', 1870, 'Inactiva', 4877);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (943, 10943, 'CAJE710718MABCDEHV', 28, '2022-11-28', 350, 'Activa', 1656);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (944, 10944, 'CAJE670223HABCDECE', 48, '2012-06-10', 1300, 'Activa', 2962);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (945, 10945, 'CAJE670429HABCDE5N', 39, '2007-01-16', 620, 'Suspendida', 2990);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (946, 10946, 'CAJE840619HABCDEEO', 41, '2013-11-11', 1690, 'Suspendida', 3717);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (947, 10947, 'CAJE880117MABCDEBE', 39, '2003-10-23', 1350, 'Suspendida', 1905);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (948, 10948, 'CAJE890111HABCDEEK', 49, '2013-12-10', 90, 'Inactiva', 83);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (949, 10949, 'QWWS180114HDFWTN72', 24, '2004-07-31', 380, 'Suspendida', 4224);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (950, 10950, 'CAJE750222HABCDE5U', 29, '2014-01-31', 560, 'Inactiva', 3395);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (951, 10951, 'CAJE720517HABCDEIC', 31, '2006-07-16', 840, 'Suspendida', 624);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (952, 10952, 'CAJE800703MABCDE6B', 42, '2017-03-28', 230, 'Inactiva', 3413);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (953, 10953, 'CAJE601101HABCDE5H', 32, '2008-04-16', 910, 'Suspendida', 2256);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (954, 10954, 'CAJE771005MABCDEMZ', 37, '2023-10-17', 1720, 'Activa', 671);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (955, 10955, 'CAJE770829MABCDEEI', 49, '2018-03-28', 310, 'Suspendida', 3072);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (956, 10956, 'CAJE820620HABCDEI6', 44, '2009-08-30', 1040, 'Activa', 4849);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (957, 10957, 'MPCH390517MDFLGH42', 40, '2016-04-16', 1350, 'Inactiva', 2320);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (958, 10958, 'CAJE610923HABCDE6D', 49, '2003-12-30', 800, 'Activa', 2652);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (959, 10959, 'MRKX970314MDFKZH58', 40, '2010-10-13', 1170, 'Suspendida', 2070);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (960, 10960, 'CAJE700825HABCDEMF', 24, '2008-12-01', 950, 'Activa', 1375);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (961, 10961, 'TYJR110315MDFMTF16', 42, '2021-03-25', 80, 'Inactiva', 3185);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (962, 10962, 'CAJE660705MABCDEHQ', 38, '2002-09-28', 780, 'Suspendida', 2584);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (963, 10963, 'CAJE730211MABCDEM3', 21, '2014-05-31', 820, 'Suspendida', 588);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (964, 10964, 'CAJE720323HABCDEGH', 48, '2011-12-25', 1470, 'Inactiva', 2959);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (965, 10965, 'CAJE810614MABCDE2D', 26, '2016-07-23', 1590, 'Inactiva', 1886);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (966, 10966, 'CAJE831014MABCDEN5', 35, '2001-04-09', 1760, 'Activa', 1384);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (967, 10967, 'CAJE660103MABCDEKG', 28, '2007-04-02', 1630, 'Activa', 4822);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (968, 10968, 'NYGJ210613MDFDCK90', 41, '2007-11-16', 930, 'Suspendida', 177);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (969, 10969, 'CAJE921108MABCDEG6', 32, '2010-02-13', 1150, 'Inactiva', 3294);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (970, 10970, 'CAJE710412MABCDENC', 45, '2010-10-01', 370, 'Inactiva', 1724);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (971, 10971, 'CAJE680415MABCDEI7', 37, '2009-02-28', 740, 'Activa', 747);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (972, 10972, 'CAJE940821HABCDE9D', 24, '2011-07-20', 1600, 'Inactiva', 3666);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (973, 10973, 'CAJE740123HABCDE77', 29, '2002-08-12', 1640, 'Activa', 3141);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (974, 10974, 'JAQI220118MDFLXL64', 36, '2020-11-01', 1770, 'Inactiva', 1737);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (975, 10975, 'CAJE760807MABCDE8T', 34, '2007-06-03', 670, 'Activa', 2310);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (976, 10976, 'CAJE640523HABCDE0P', 43, '2021-02-11', 330, 'Activa', 3370);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (977, 10977, 'CAJE630927MABCDE56', 29, '2000-10-15', 760, 'Inactiva', 2514);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (978, 10978, 'CAJE820830MABCDEIJ', 37, '2004-10-11', 1960, 'Inactiva', 4625);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (979, 10979, 'CAJE601019MABCDEFO', 37, '2016-07-15', 1530, 'Inactiva', 651);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (980, 10980, 'CAJE810425HABCDEEG', 36, '2026-10-31', 70, 'Suspendida', 240);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (897, 10897, 'CAJE640810HABCDEMO', 20, '2016-01-02', 890, 'Activa', 4047);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (898, 10898, 'RDXT650215MDFSGC80', 20, '2006-10-18', 210, 'Suspendida', 449);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (899, 10899, 'CAJE770419HABCDEND', 20, '2018-01-24', 980, 'Activa', 3339);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (900, 10900, 'CAJE871009HABCDE2R', 20, '2010-05-05', 1440, 'Activa', 3008);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (901, 10901, 'CAJE831219MABCDE6Z', 20, '2005-08-02', 1640, 'Activa', 3079);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (902, 10902, 'CAJE660827HABCDE0X', 20, '2004-06-19', 790, 'Activa', 1368);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (903, 10903, 'CAJE850709MABCDE72', 20, '2000-07-30', 1250, 'Suspendida', 4794);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (904, 10904, 'CAJE681109MABCDE2F', 20, '2019-08-02', 890, 'Inactiva', 3294);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (905, 10905, 'CAJE760513MABCDE5X', 20, '2010-10-10', 1210, 'Activa', 2524);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (906, 10906, 'CAJE750222HABCDE5U', 20, '2022-11-07', 1880, 'Activa', 4735);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (907, 10907, 'CAJE700419HABCDEN2', 20, '2009-08-09', 490, 'Suspendida', 4201);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (908, 10908, 'CAJE610923HABCDE6D', 20, '2022-12-09', 150, 'Activa', 1448);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (909, 10909, 'CAJE830603HABCDE7F', 20, '2006-01-10', 880, 'Inactiva', 426);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (910, 10910, 'CAJE700407MABCDEIZ', 20, '2000-10-03', 400, 'Inactiva', 4064);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (911, 10911, 'CAJE860310HABCDEBX', 20, '2017-06-23', 1310, 'Inactiva', 3255);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (912, 10912, 'CAJE700407MABCDEIZ', 20, '2009-04-29', 1610, 'Suspendida', 667);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (913, 10913, 'AABI510915MDFYGX68', 20, '2012-04-26', 990, 'Inactiva', 359);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (914, 10914, 'CAJE690124MABCDE5L', 20, '2006-12-25', 1150, 'Suspendida', 3756);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (915, 10915, 'CAJE780110MABCDEAY', 20, '2023-04-23', 1390, 'Inactiva', 813);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (916, 10916, 'CAJE680211HABCDE2Z', 20, '2018-05-09', 650, 'Activa', 2693);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (917, 10917, 'ALVL210915MDFGHJ87', 20, '2010-10-25', 1550, 'Activa', 3350);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (918, 10918, 'CAJE581012HABCDELZ', 20, '2020-01-29', 1940, 'Suspendida', 81);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (919, 10919, 'OJUC250710MDFFTZ07', 20, '2017-09-16', 230, 'Suspendida', 4576);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (920, 10920, 'CAJE600426MABCDELE', 20, '2009-12-29', 850, 'Activa', 3195);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (921, 10921, 'CAJE720116HABCDEDR', 20, '2000-10-09', 220, 'Inactiva', 2447);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (922, 10922, 'CAJE740123HABCDEG2', 20, '2004-11-03', 920, 'Suspendida', 2664);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (923, 10923, 'CAJE921110HABCDEJB', 20, '2023-03-23', 110, 'Activa', 4115);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (924, 10924, 'CAJE760712MABCDE5P', 20, '2018-06-23', 60, 'Activa', 4097);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (925, 10925, 'CAJE960331HABCDELM', 20, '2010-04-05', 20, 'Inactiva', 56);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (926, 10926, 'CAJE711124MABCDEGN', 20, '2007-05-20', 1100, 'Activa', 4511);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (927, 10927, 'CAJE640126HABCDELT', 20, '2001-08-25', 80, 'Inactiva', 2914);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (928, 10928, 'CAJE680524HABCDEGT', 20, '2014-09-28', 520, 'Suspendida', 3853);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (929, 10929, 'CAJE860724HABCDE5Z', 20, '2015-01-14', 1160, 'Suspendida', 88);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (930, 10930, 'CAJE800830MABCDE1Y', 20, '2008-01-09', 1200, 'Suspendida', 4415);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (931, 10931, 'CAJE820925MABCDE2J', 20, '2014-06-09', 110, 'Inactiva', 2159);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (932, 10932, 'CAJE830503MABCDEHY', 20, '2001-11-06', 370, 'Inactiva', 4790);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (933, 10933, 'CAJE610817HABCDE5G', 20, '2003-01-07', 110, 'Activa', 4519);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (934, 10934, 'CAJE741206MABCDE1F', 20, '2009-09-01', 1090, 'Inactiva', 3698);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (935, 10935, 'CAJE840310MABCDEJ5', 20, '2026-08-29', 590, 'Inactiva', 598);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (936, 10936, 'CAJE620913HABCDE43', 20, '2005-07-09', 660, 'Suspendida', 2693);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (937, 10937, 'CAJE970501HABCDEG7', 20, '2010-08-18', 290, 'Inactiva', 4514);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (938, 10938, 'CAJE981107MABCDEDM', 20, '2023-11-01', 50, 'Inactiva', 1898);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (939, 10939, 'CAJE920825HABCDEE7', 20, '2011-08-19', 1510, 'Activa', 2825);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (940, 10940, 'CAJE660529MABCDE7O', 20, '2002-03-30', 790, 'Activa', 3930);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (941, 10941, 'CAJE710904HABCDE7L', 20, '2015-04-20', 1680, 'Activa', 1854);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (942, 10942, 'CAJE791004HABCDEBM', 20, '2012-11-12', 1870, 'Inactiva', 4877);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (943, 10943, 'CAJE710718MABCDEHV', 20, '2022-11-28', 350, 'Activa', 1656);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (944, 10944, 'CAJE670223HABCDECE', 20, '2012-06-10', 1300, 'Activa', 2962);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (945, 10945, 'CAJE670429HABCDE5N', 20, '2007-01-16', 620, 'Suspendida', 2990);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (946, 10946, 'CAJE840619HABCDEEO', 20, '2013-11-11', 1690, 'Suspendida', 3717);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (947, 10947, 'CAJE880117MABCDEBE', 20, '2003-10-23', 1350, 'Suspendida', 1905);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (948, 10948, 'CAJE890111HABCDEEK', 20, '2013-12-10', 90, 'Inactiva', 83);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (949, 10949, 'QWWS180114HDFWTN72', 20, '2004-07-31', 380, 'Suspendida', 4224);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (950, 10950, 'CAJE750222HABCDE5U', 20, '2014-01-31', 560, 'Inactiva', 3395);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (951, 10951, 'CAJE720517HABCDEIC', 20, '2006-07-16', 840, 'Suspendida', 624);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (952, 10952, 'CAJE800703MABCDE6B', 20, '2017-03-28', 230, 'Inactiva', 3413);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (953, 10953, 'CAJE601101HABCDE5H', 20, '2008-04-16', 910, 'Suspendida', 2256);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (954, 10954, 'CAJE771005MABCDEMZ', 20, '2023-10-17', 1720, 'Activa', 671);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (955, 10955, 'CAJE770829MABCDEEI', 20, '2018-03-28', 310, 'Suspendida', 3072);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (956, 10956, 'CAJE820620HABCDEI6', 20, '2009-08-30', 1040, 'Activa', 4849);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (957, 10957, 'MPCH390517MDFLGH42', 20, '2016-04-16', 1350, 'Inactiva', 2320);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (958, 10958, 'CAJE610923HABCDE6D', 20, '2003-12-30', 800, 'Activa', 2652);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (959, 10959, 'MRKX970314MDFKZH58', 20, '2010-10-13', 1170, 'Suspendida', 2070);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (960, 10960, 'CAJE700825HABCDEMF', 20, '2008-12-01', 950, 'Activa', 1375);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (961, 10961, 'TYJR110315MDFMTF16', 20, '2021-03-25', 80, 'Inactiva', 3185);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (962, 10962, 'CAJE660705MABCDEHQ', 20, '2002-09-28', 780, 'Suspendida', 2584);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (963, 10963, 'CAJE730211MABCDEM3', 20, '2014-05-31', 820, 'Suspendida', 588);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (964, 10964, 'CAJE720323HABCDEGH', 20, '2011-12-25', 1470, 'Inactiva', 2959);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (965, 10965, 'CAJE810614MABCDE2D', 20, '2016-07-23', 1590, 'Inactiva', 1886);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (966, 10966, 'CAJE831014MABCDEN5', 20, '2001-04-09', 1760, 'Activa', 1384);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (967, 10967, 'CAJE660103MABCDEKG', 20, '2007-04-02', 1630, 'Activa', 4822);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (968, 10968, 'NYGJ210613MDFDCK90', 20, '2007-11-16', 930, 'Suspendida', 177);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (969, 10969, 'CAJE921108MABCDEG6', 20, '2010-02-13', 1150, 'Inactiva', 3294);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (970, 10970, 'CAJE710412MABCDENC', 20, '2010-10-01', 370, 'Inactiva', 1724);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (971, 10971, 'CAJE680415MABCDEI7', 20, '2009-02-28', 740, 'Activa', 747);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (972, 10972, 'CAJE940821HABCDE9D', 20, '2011-07-20', 1600, 'Inactiva', 3666);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (973, 10973, 'CAJE740123HABCDE77', 20, '2002-08-12', 1640, 'Activa', 3141);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (974, 10974, 'JAQI220118MDFLXL64', 20, '2020-11-01', 1770, 'Inactiva', 1737);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (975, 10975, 'CAJE760807MABCDE8T', 20, '2007-06-03', 670, 'Activa', 2310);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (976, 10976, 'CAJE640523HABCDE0P', 20, '2021-02-11', 330, 'Activa', 3370);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (977, 10977, 'CAJE630927MABCDE56', 20, '2000-10-15', 760, 'Inactiva', 2514);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (978, 10978, 'CAJE820830MABCDEIJ', 20, '2004-10-11', 1960, 'Inactiva', 4625);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (979, 10979, 'CAJE601019MABCDEFO', 20, '2016-07-15', 1530, 'Inactiva', 651);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (980, 10980, 'CAJE810425HABCDEEG', 20, '2026-10-31', 70, 'Suspendida', 240);
 insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (981, 10981, 'CAJE720413MABCDEKM', 20, '2018-06-09', 520, 'Activa', 3222);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (982, 10982, 'CAJE770314HABCDE7K', 43, '2022-05-23', 180, 'Inactiva', 4820);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (983, 10983, 'CAJE641121MABCDE4A', 43, '2018-03-08', 490, 'Activa', 1720);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (984, 10984, 'CAJE970609HABCDECF', 45, '2022-04-07', 290, 'Suspendida', 4790);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (985, 10985, 'CAJE681224HABCDE67', 36, '2004-08-18', 650, 'Suspendida', 1737);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (986, 10986, 'CAJE581208MABCDEC9', 37, '2026-01-14', 760, 'Suspendida', 2700);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (987, 10987, 'CAJE710904HABCDE7L', 31, '2011-09-12', 770, 'Activa', 2185);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (988, 10988, 'CAJE881118MABCDEHH', 28, '2010-10-05', 1250, 'Inactiva', 4010);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (989, 10989, 'CAJE670325HABCDE95', 43, '2009-08-11', 1340, 'Activa', 2024);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (990, 10990, 'CAJE680709MABCDEC1', 43, '2010-03-06', 1770, 'Suspendida', 3762);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (991, 10991, 'CAJE660802MABCDE1B', 34, '2001-12-05', 570, 'Suspendida', 298);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (992, 10992, 'CAJE691226HABCDEDF', 32, '2007-10-14', 620, 'Suspendida', 1124);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (993, 10993, 'CAJE690722HABCDECO', 36, '2019-06-21', 40, 'Inactiva', 2813);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (994, 10994, 'CAJE671031HABCDECA', 23, '2009-07-15', 1630, 'Suspendida', 199);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (995, 10995, 'CAJE670924HABCDELG', 39, '2002-05-02', 700, 'Inactiva', 2446);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (996, 10996, 'GNSA940410MDFCPG04', 35, '2012-07-14', 1540, 'Activa', 4815);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (997, 10997, 'CAJE750517MABCDE73', 39, '2001-09-17', 420, 'Inactiva', 1202);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (998, 10998, 'CAJE790301HABCDE07', 25, '2022-02-28', 690, 'Suspendida', 1677);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (999, 10999, 'CAJE670219HABCDE87', 42, '2006-04-05', 940, 'Inactiva', 148);
-insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (1000, 11000, 'PLMC130610HDFJKG22', 39, '2021-06-18', 820, 'Inactiva', 1709);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (982, 10982, 'CAJE770314HABCDE7K', 20, '2022-05-23', 180, 'Inactiva', 4820);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (983, 10983, 'CAJE641121MABCDE4A', 20, '2018-03-08', 490, 'Activa', 1720);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (984, 10984, 'CAJE970609HABCDECF', 20, '2022-04-07', 290, 'Suspendida', 4790);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (985, 10985, 'CAJE681224HABCDE67', 20, '2004-08-18', 650, 'Suspendida', 1737);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (986, 10986, 'CAJE581208MABCDEC9', 20, '2026-01-14', 760, 'Suspendida', 2700);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (987, 10987, 'CAJE710904HABCDE7L', 20, '2011-09-12', 770, 'Activa', 2185);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (988, 10988, 'CAJE881118MABCDEHH', 20, '2010-10-05', 1250, 'Inactiva', 4010);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (989, 10989, 'CAJE670325HABCDE95', 20, '2009-08-11', 1340, 'Activa', 2024);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (990, 10990, 'CAJE680709MABCDEC1', 20, '2010-03-06', 1770, 'Suspendida', 3762);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (991, 10991, 'CAJE660802MABCDE1B', 20, '2001-12-05', 570, 'Suspendida', 298);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (992, 10992, 'CAJE691226HABCDEDF', 20, '2007-10-14', 620, 'Suspendida', 1124);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (993, 10993, 'CAJE690722HABCDECO', 20, '2019-06-21', 40, 'Inactiva', 2813);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (994, 10994, 'CAJE671031HABCDECA', 20, '2009-07-15', 1630, 'Suspendida', 199);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (995, 10995, 'CAJE670924HABCDELG', 20, '2002-05-02', 700, 'Inactiva', 2446);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (996, 10996, 'GNSA940410MDFCPG04', 20, '2012-07-14', 1540, 'Activa', 4815);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (997, 10997, 'CAJE750517MABCDE73', 20, '2001-09-17', 420, 'Inactiva', 1202);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (998, 10998, 'CAJE790301HABCDE07', 20, '2022-02-28', 690, 'Suspendida', 1677);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (999, 10999, 'CAJE670219HABCDE87', 20, '2006-04-05', 940, 'Inactiva', 148);
+insert into "Tarjeta" ("idCliente", "numeroTarjeta", "CURP", "costoAdquisición", "fechaCompra", "saldo", "estado", "puntosAcumulados") values (1000, 11000, 'PLMC130610HDFJKG22', 20, '2021-06-18', 820, 'Inactiva', 1709);
 
-
--- ==========================================
--- 23. Inserts de Visita
--- ==========================================
+-- 23. Visitas
 CREATE FUNCTION pg_temp.u(semilla text) RETURNS numeric LANGUAGE sql IMMUTABLE AS
 $$ SELECT (('x' || substr(md5(semilla), 1, 8))::bit(32)::bigint) / 4294967296.0 $$;
 
@@ -8219,7 +8215,7 @@ WITH suc AS (
     SELECT array_agg("idSucursal" ORDER BY "idSucursal") AS ids FROM "SUCURSAL"
 ), tj AS (
     SELECT t."idCliente", t."numeroTarjeta", t."fechaCompra", c."idSucursal" AS suc_base,
-           CASE WHEN pg_temp.u('p' || t."idCliente") < 0.30 THEN 12
+           CASE WHEN pg_temp.u('p' || t."idCliente") < 0.30 THEN 15
                 WHEN pg_temp.u('p' || t."idCliente") < 0.60 THEN 7
                 WHEN pg_temp.u('p' || t."idCliente") < 0.88 THEN 3
                 ELSE 1 END AS base,
@@ -8231,15 +8227,15 @@ WITH suc AS (
     FROM "Tarjeta" t
     JOIN "Cajero" c ON c."CURP" = t."CURP"
 ), dias AS (
-    SELECT tj.*, g::date AS fecha, extract(month FROM g)::int AS mes
+    SELECT tj.*, g::date AS fecha, date_trunc('month',g)::date AS periodo
     FROM tj
-    JOIN generate_series(DATE '2000-01-01', DATE '2026-11-30', INTERVAL '1 day') AS g
+    JOIN generate_series(DATE '2025-12-01', DATE '2026-11-30', INTERVAL '1 day') AS g
       ON extract(month FROM g) <= tj.ultimo_mes AND g::date >= tj."fechaCompra"
 ), elegidos AS (
     SELECT dias.*,
-           row_number() OVER (PARTITION BY "idCliente", mes
+           row_number() OVER (PARTITION BY "idCliente", periodo
                               ORDER BY md5("idCliente" || '-' || fecha)) AS orden,
-           round(base * (0.55 + 0.9 * pg_temp.u('m' || "idCliente" || '-' || mes))) AS n
+           round(base * (0.55 + 0.9 * pg_temp.u('m' || "idCliente" || '-' || periodo))) AS n
     FROM dias
 ), visitas AS (
     SELECT e."idCliente", e."numeroTarjeta", e.fecha,
@@ -8255,9 +8251,378 @@ SELECT "idCliente", "numeroTarjeta", "idSucursal",
        fecha
 FROM visitas;
 
--- ==========================================
--- 24. Inserts de Canje
--- ==========================================
+-- 24. Categorías de juegos
+INSERT INTO "tipoDeJuego"
+    ("idTipo", "nombre", "reglaPuntuacion", "condicion")
+VALUES
+    (
+        801,
+        'Ritmo',
+        'Otorga 20 puntos siempre y cuando el puntaje resultante del jugador quede dentro de los primeros 5 lugares.',
+        'El jugador debe quedar dentro de los primeros 5 lugares.'
+    ),
+    (
+        802,
+        'Velocidad',
+        'Otorga 20 puntos siempre y cuando el puntaje resultante del jugador quede dentro de los primeros 5 lugares.',
+        'El jugador debe quedar dentro de los primeros 5 lugares.'
+    ),
+    (
+        803,
+        'Destreza',
+        'Contabiliza 1 punto por cada caso de éxito.',
+        'Cada canasta encestada cuenta como un caso de éxito.'
+    ),
+    (
+        804,
+        'Disparos',
+        'Contabiliza 1 punto por cada caso de éxito.',
+        'Cada disparo acertado en el blanco cuenta como un caso de éxito.'
+    );
+
+-- 25. Juegos
+WITH tipos AS (
+    SELECT "idTipo", "nombre"
+    FROM "tipoDeJuego"
+    WHERE "idTipo" IN (801, 802, 803, 804)
+),
+ultimo AS (
+    SELECT COALESCE(MAX("idJuego"), 800) AS max_id
+    FROM "Juego"
+)
+INSERT INTO "Juego" ("idJuego", "costo", "nombre", "idTipo")
+SELECT
+    ultimo.max_id + ROW_NUMBER() OVER (
+        ORDER BY tipos."idTipo", n
+    ),
+    10 * (2 + ((n - 1) % 4)),
+    tipos."nombre" || ' ' || LPAD(n::text, 2, '0'),
+    tipos."idTipo"
+FROM tipos
+CROSS JOIN generate_series(1, 25) AS serie(n)
+CROSS JOIN ultimo;
+
+-- 26. Máquinas
+WITH juegos AS MATERIALIZED (
+    SELECT
+        "idJuego",
+        ROW_NUMBER() OVER (ORDER BY "idJuego") AS numero
+    FROM "Juego"
+),
+maquinas AS MATERIALIZED (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY s."idSucursal", serie.n)
+            + (SELECT COALESCE(MAX("idMaquina"), 0) FROM "Máquina") AS idMaquina,
+        s."idSucursal",
+        serie.n,
+        (FLOOR(RANDOM() * (SELECT COUNT(*) FROM "Juego")) + 1)::integer AS numeroJuego
+    FROM "SUCURSAL" s
+    CROSS JOIN generate_series(1, 3) AS serie(n)
+)
+INSERT INTO "Máquina" ("idMaquina", "estado", "idJuego", "idSucursal")
+SELECT
+    m.idMaquina,
+    (ARRAY['Activa', 'En mantenimiento', 'Fuera de servicio'])[m.n],
+    j."idJuego",
+    m."idSucursal"
+FROM maquinas m
+JOIN juegos j ON j.numero = m.numeroJuego;
+
+-- 27. Mantenimiento
+WITH maquinas AS MATERIALIZED (
+    SELECT
+        "idMaquina",
+        "idSucursal",
+        ROW_NUMBER() OVER (ORDER BY RANDOM()) AS orden,
+        COUNT(*) OVER () AS total
+    FROM "Máquina"
+),
+ultimo AS (
+    SELECT COALESCE(MAX("idMantenimiento"), 0) AS id
+    FROM "Mantenimiento"
+),
+-- Se decide una sola vez por fila si el técnico será de la misma sucursal (90 %) o no (10 %)
+asignaciones AS MATERIALIZED (
+    SELECT g.n, m."idMaquina", m."idSucursal",
+           (RANDOM() < 0.90) AS misma_sucursal
+    FROM generate_series(1, 1000) AS g(n)
+    JOIN maquinas m ON m.orden = ((g.n - 1) % m.total) + 1
+)
+INSERT INTO "Mantenimiento"
+    ("idMaquina", "idMantenimiento", "fecha",
+     "descripcionProblema", "tipoMantenimiento", "CURP")
+SELECT
+    a."idMaquina",
+    u.id + a.n,
+    tec."fechaContratación" +
+        FLOOR(
+            RANDOM() * (DATE '2026-11-30' - tec."fechaContratación" + 1)
+        )::integer,
+    (ARRAY[
+        'Falla en el sonido',
+        'Sobrecalentamiento',
+        'Botones atascados',
+        'Palanca floja',
+        'Pantalla sin imagen',
+        'No reconoce monedas',
+        'Falla eléctrica',
+        'Problemas de conexión'
+    ])[FLOOR(RANDOM() * 8 + 1)::integer],
+    (ARRAY['Preventivo', 'Correctivo'])
+        [FLOOR(RANDOM() * 2 + 1)::integer],
+    tec."CURP"
+FROM asignaciones a
+CROSS JOIN ultimo u
+CROSS JOIN LATERAL (
+    SELECT t."CURP", t."fechaContratación"
+    FROM "Técnico" t
+    WHERE t."fechaContratación" <= DATE '2026-11-30'
+    ORDER BY ((t."idSucursal" = a."idSucursal") = a.misma_sucursal) DESC, RANDOM()
+    LIMIT 1
+) AS tec;
+
+-- 28. Partidas
+WITH maximo AS (
+    SELECT COALESCE(MAX("idPartida"), 0) AS ultimo
+    FROM "Partida"
+),
+maquinas_elegibles AS (
+    SELECT array_agg(ma."idMaquina" ORDER BY ma."idMaquina") AS ids
+    FROM "Máquina" ma JOIN "Juego" j USING ("idJuego")
+    WHERE ma."estado" = 'Activa' AND j."idTipo" IN (803, 804)
+),
+vip AS MATERIALIZED (
+    SELECT
+        "idCliente",
+        "numeroTarjeta",
+        (
+            DATE_TRUNC('month', "fecha")
+            + INTERVAL '1 month'
+        )::date AS mes_vip
+    FROM "VISITA"
+    GROUP BY
+        "idCliente",
+        "numeroTarjeta",
+        DATE_TRUNC('month', "fecha")
+    HAVING COUNT(*) >= 10
+),
+tarjetas AS MATERIALIZED (
+    SELECT
+        t."idCliente",
+        t."numeroTarjeta",
+        t."puntosAcumulados",
+        t."fechaCompra" + 1
+        + FLOOR(
+            RANDOM() * (
+                DATE '2026-11-30'
+                - t."fechaCompra"
+            )
+        )::integer AS fecha,
+        FLOOR(RANDOM() * 6 + 1)::integer AS cantidad_partidas
+    FROM "Tarjeta" AS t
+    WHERE t."fechaCompra" < DATE '2026-11-30'
+),
+tarjetas_vip AS MATERIALIZED (
+    SELECT
+        t.*,
+        (v."idCliente" IS NOT NULL) AS es_vip
+    FROM tarjetas AS t
+    LEFT JOIN vip AS v
+        ON v."idCliente" = t."idCliente"
+        AND v."numeroTarjeta" = t."numeroTarjeta"
+        AND v.mes_vip = DATE_TRUNC('month', t.fecha)::date
+),
+puntos AS MATERIALIZED (
+    SELECT
+        t.*,
+        exacto.aciertos,
+        anterior.aciertos AS aciertos_anterior,
+        CASE
+            WHEN t.es_vip
+                 AND exacto.aciertos IS NULL
+                 AND t."puntosAcumulados" > 0
+            THEN GREATEST(t.cantidad_partidas, 2)
+            ELSE t.cantidad_partidas
+        END AS total_partidas
+    FROM tarjetas_vip AS t
+    LEFT JOIN LATERAL (
+        SELECT g.n AS aciertos
+        FROM generate_series(
+            GREATEST(
+                0,
+                FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer - 2
+            ),
+            FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer + 2
+        ) AS g(n)
+        WHERE ROUND(g.n * 1.10)::integer =
+              t."puntosAcumulados"
+        LIMIT 1
+    ) AS exacto ON TRUE
+    LEFT JOIN LATERAL (
+        SELECT g.n AS aciertos
+        FROM generate_series(
+            GREATEST(
+                0,
+                FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer - 2
+            ),
+            FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer + 2
+        ) AS g(n)
+        WHERE ROUND(g.n * 1.10)::integer =
+              t."puntosAcumulados" - 1
+        LIMIT 1
+    ) AS anterior ON TRUE
+),
+nuevas AS MATERIALIZED (
+    SELECT
+        t."idCliente",
+        t."numeroTarjeta",
+        m.ids[1 + floor(pg_temp.u('partida:' || t."idCliente" || ':' || g.n)
+                                    * cardinality(m.ids))::integer] AS "idMaquina",
+        maximo.ultimo + ROW_NUMBER() OVER (
+            ORDER BY t."idCliente", t."numeroTarjeta", g.n
+        ) AS "idPartida",
+        t.fecha,
+        CASE
+            WHEN NOT t.es_vip THEN
+                (
+                    t."puntosAcumulados" / t.total_partidas
+                )
+                + CASE
+                    WHEN g.n <=
+                         t."puntosAcumulados" % t.total_partidas
+                    THEN 1
+                    ELSE 0
+                  END
+
+            WHEN t.aciertos IS NOT NULL THEN
+                CASE
+                    WHEN g.n = 1 THEN t.aciertos
+                    ELSE 0
+                END
+
+            ELSE
+                CASE
+                    WHEN g.n = 1 THEN t.aciertos_anterior
+                    WHEN g.n = 2 THEN 1
+                    ELSE 0
+                END
+        END AS "puntajeObtenido",
+        t.es_vip,
+        (
+            TIMETZ '07:00:00-06'
+            + FLOOR(RANDOM() * 57600)::integer
+              * INTERVAL '1 second'
+        ) AS hora
+    FROM puntos AS t
+    CROSS JOIN LATERAL generate_series(
+        1, t.total_partidas
+    ) AS g(n)
+    CROSS JOIN maximo
+    CROSS JOIN maquinas_elegibles AS m
+)
+INSERT INTO "Partida" (
+    "idCliente",
+    "numeroTarjeta",
+    "idMaquina",
+    "idPartida",
+    "fecha",
+    "puntosGanados",
+    "hora",
+    "puntajeObtenido"
+)
+SELECT
+    n."idCliente",
+    n."numeroTarjeta",
+    n."idMaquina",
+    n."idPartida",
+    n.fecha,
+    CASE
+        WHEN n.es_vip THEN
+            ROUND(n."puntajeObtenido"::numeric * 1.10)::integer
+        ELSE
+            n."puntajeObtenido"
+    END,
+    n.hora,
+    n."puntajeObtenido"
+FROM nuevas AS n;
+
+-- 29. Conciliación de visitas y puntos
+-- Una visita por tarjeta, sucursal y día de juego. El historial de visitas
+-- también incluye otros usos de las tarjetas, como consultar su saldo.
+WITH nuevas AS (
+    SELECT DISTINCT p."idCliente", p."numeroTarjeta", m."idSucursal", p."fecha"
+    FROM "Partida" p JOIN "Máquina" m USING ("idMaquina")
+), ultimas AS (
+    SELECT "idCliente", "numeroTarjeta", "idSucursal", max("idVisita") AS ultimo
+    FROM "VISITA" GROUP BY "idCliente", "numeroTarjeta", "idSucursal"
+)
+INSERT INTO "VISITA" ("idCliente", "numeroTarjeta", "idSucursal", "idVisita", "fecha")
+SELECT n."idCliente", n."numeroTarjeta", n."idSucursal", coalesce(u.ultimo, 0)
+       + row_number() OVER (PARTITION BY n."idCliente", n."numeroTarjeta", n."idSucursal" ORDER BY n."fecha"),
+       n."fecha"
+FROM nuevas n LEFT JOIN ultimas u USING ("idCliente", "numeroTarjeta", "idSucursal")
+ON CONFLICT ON CONSTRAINT uq_visita_dia DO NOTHING;
+
+WITH vip AS (
+    SELECT "idCliente", "numeroTarjeta", date_trunc('month', "fecha") + interval '1 month' AS mes
+    FROM "VISITA" GROUP BY "idCliente", "numeroTarjeta", date_trunc('month', "fecha")
+    HAVING count(*) >= 10
+)
+UPDATE "Partida" p
+SET "puntosGanados" = CASE WHEN EXISTS (
+    SELECT 1 FROM vip v WHERE v."idCliente" = p."idCliente" AND v."numeroTarjeta" = p."numeroTarjeta"
+      AND v.mes = date_trunc('month', p."fecha")
+) THEN round(p."puntajeObtenido" * 1.10)::integer ELSE p."puntajeObtenido" END;
+
+UPDATE "Tarjeta" t SET "puntosAcumulados" = coalesce((
+    SELECT sum(p."puntosGanados") FROM "Partida" p
+    WHERE (p."idCliente",p."numeroTarjeta") = (t."idCliente",t."numeroTarjeta")
+), 0);
+
+-- 30. Recargas
+-- El primer abono es de 10 pesos. Los demás cubren el gasto de las partidas
+-- más el saldo objetivo, y se registran antes del primer juego de la tarjeta.
+WITH gastos AS (
+    SELECT p."idCliente", p."numeroTarjeta", min(p."fecha") AS primera, sum(j."costo")::integer AS gasto
+    FROM "Partida" p JOIN "Máquina" m USING ("idMaquina") JOIN "Juego" j USING ("idJuego")
+    GROUP BY p."idCliente",p."numeroTarjeta"
+), saldos AS (
+    SELECT t.*, c."idSucursal", c."horarioTrabajo",
+           greatest(0, (t."saldo" + coalesce(g.gasto,0) - 10) / 10) AS bloques,
+           greatest(t."fechaCompra", coalesce(g.primera - 1, DATE '2026-11-30')) AS fecha_tope
+    FROM "Tarjeta" t JOIN "Cajero" c ON c."CURP" = t."CURP"
+    LEFT JOIN gastos g ON (g."idCliente",g."numeroTarjeta") = (t."idCliente",t."numeroTarjeta")
+), plan AS (
+    SELECT s.*, least(s.bloques, 2 + s."idCliente" % 4) AS adicionales
+    FROM saldos s
+)
+INSERT INTO "RECARGA" ("idCliente","numeroTarjeta","idSucursal","idRecarga",
+                       "CURP","monto","fecha","hora","métodoAbono")
+SELECT "idCliente","numeroTarjeta","idSucursal", n+1,"CURP",
+       CASE WHEN n=0 THEN 10 ELSE 10 * (
+           bloques / nullif(adicionales,0) + (n <= bloques % nullif(adicionales,0))::integer
+       ) END,
+       CASE WHEN n=0 THEN "fechaCompra"
+            ELSE "fechaCompra" + (fecha_tope - "fechaCompra") * n / nullif(adicionales,0) END,
+       ("horarioTrabajo" + make_interval(mins => n * 12 + "idCliente" % 40))::timetz,
+       (ARRAY['Efectivo','Tarjeta de crédito o débito','PayPal'])[1 + ("idCliente"+n) % 3]
+FROM plan CROSS JOIN LATERAL generate_series(0, adicionales) AS g(n)
+ORDER BY "idCliente",n;
+
+-- Si el objetivo era cero y no hubo gastos, queda el abono inicial de 10.
+WITH abonos AS (
+    SELECT "idCliente","numeroTarjeta",sum("monto") AS total
+    FROM "RECARGA" GROUP BY "idCliente","numeroTarjeta"
+), gastos AS (
+    SELECT p."idCliente",p."numeroTarjeta",sum(j."costo") AS total
+    FROM "Partida" p JOIN "Máquina" m USING ("idMaquina") JOIN "Juego" j USING ("idJuego")
+    GROUP BY p."idCliente",p."numeroTarjeta"
+)
+UPDATE "Tarjeta" t SET "saldo" = a.total - coalesce(g.total,0)
+FROM abonos a LEFT JOIN gastos g USING ("idCliente","numeroTarjeta")
+WHERE (t."idCliente",t."numeroTarjeta") = (a."idCliente",a."numeroTarjeta");
+
+-- 31. Canjes
 WITH maximo AS (
     SELECT COALESCE(MAX("idCanje"), 0) AS ultimo
     FROM "Canje"
@@ -8265,15 +8630,19 @@ WITH maximo AS (
 tarjetas AS MATERIALIZED (
     SELECT
         t."idCliente",
-        t."fechaCompra",
+        greatest(t."fechaCompra", coalesce(p.ultima + 1, t."fechaCompra")) AS fecha_minima,
         t."puntosAcumulados",
         CASE
             WHEN t."puntosAcumulados" < 40 THEN 1
             ELSE 1 + FLOOR(RANDOM() * 2)::integer
         END AS cantidad_canjes
     FROM "Tarjeta" AS t
+    LEFT JOIN (
+        SELECT "idCliente", max("fecha") AS ultima
+        FROM "Partida" GROUP BY "idCliente"
+    ) p USING ("idCliente")
     WHERE t."puntosAcumulados" >= 20
-      AND t."fechaCompra" <= DATE '2026-11-30'
+      AND t."fechaCompra" <= DATE '2026-12-15'
 ),
 nuevos AS MATERIALIZED (
     SELECT
@@ -8282,11 +8651,11 @@ nuevos AS MATERIALIZED (
         t.cantidad_canjes,
         g.n,
 
-        GREATEST(DATE '2000-01-01', t."fechaCompra")
+        t.fecha_minima
         + FLOOR(
             RANDOM() * (
-                DATE '2026-11-30'
-                - GREATEST(DATE '2000-01-01', t."fechaCompra")
+                DATE '2026-12-15'
+                - t.fecha_minima
                 + 1
             )
         )::integer AS fecha
@@ -8327,7 +8696,7 @@ canjes AS MATERIALIZED (
             ON p."idPremio" = d."idPremio"
         JOIN "Encargado de premios" AS e
             ON e."idSucursal" = d."idSucursal"
-        WHERE d."cantidadDisponible" > 0
+        WHERE d."cantidadDisponible" > 0 AND e."fechaContratación" <= n.fecha
           AND p."puntosNecesarios" <=
               FLOOR(
                   n."puntosAcumulados"::numeric
@@ -8397,462 +8766,5 @@ SELECT
 FROM disponibles AS d
 CROSS JOIN maximo
 ORDER BY d."idCliente", d.n;
-
--- ==========================================
--- 25. Inserts de RECARGA
--- ==========================================
-WITH maximo AS (
-    SELECT COALESCE(MAX("idRecarga"), 0) AS ultimo
-    FROM "RECARGA"
-),
-tarjetas AS MATERIALIZED (
-    SELECT
-        t."idCliente",
-        t."numeroTarjeta",
-        t."CURP",
-        t."fechaCompra",
-        t."saldo",
-        FLOOR(
-            RANDOM() * LEAST(5, t."saldo" / 10)
-        )::integer AS cantidad_adicionales
-
-    FROM "Tarjeta" AS t
-    WHERE t."saldo" >= 10
-      AND t."saldo" % 10 = 0
-),
-adicionales AS MATERIALIZED (
-    SELECT
-        t."idCliente",
-        t."numeroTarjeta",
-        t."CURP",
-        t."fechaCompra",
-        g.n,
-        (
-            ((t."saldo" - 10) / 10)
-            / t.cantidad_adicionales
-
-            + CASE
-                WHEN ROW_NUMBER() OVER (
-                    PARTITION BY t."idCliente", t."numeroTarjeta"
-                    ORDER BY RANDOM()
-                ) <=
-                ((t."saldo" - 10) / 10)
-                % t.cantidad_adicionales
-                THEN 1
-                ELSE 0
-              END
-        ) * 10 AS monto,
-        t."fechaCompra"
-        + FLOOR(
-            RANDOM() * (
-                CURRENT_DATE - t."fechaCompra" + 1
-            )
-        )::integer AS fecha
-
-    FROM tarjetas AS t
-    CROSS JOIN LATERAL generate_series(
-        1, t.cantidad_adicionales
-    ) AS g(n)
-),
-recargas AS MATERIALIZED (
-    SELECT
-        t."idCliente",
-        t."numeroTarjeta",
-        t."CURP",
-        t."fechaCompra" AS fecha,
-        10 AS monto,
-        1 AS numero_recarga
-
-    FROM tarjetas AS t
-    UNION ALL
-    SELECT
-        a."idCliente",
-        a."numeroTarjeta",
-        a."CURP",
-        a.fecha,
-        a.monto,
-        a.n + 1 AS numero_recarga
-
-    FROM adicionales AS a
-),
-datos AS MATERIALIZED (
-    SELECT
-        r."idCliente",
-        r."numeroTarjeta",
-        c."idSucursal",
-        r."CURP",
-        r.monto,
-        r.fecha,
-        r.numero_recarga,
-        (
-            CASE
-                WHEN c."horarioTrabajo" = TIME '07:00:00'
-                    THEN TIMETZ '07:00:00-06'
-                ELSE
-                    TIMETZ '15:00:00-06'
-            END
-            + FLOOR(RANDOM() * 28800)::integer
-              * INTERVAL '1 second'
-        ) AS hora,
-        (ARRAY[
-            'Efectivo',
-            'Tarjeta de crédito o débito',
-            'PayPal'
-        ])[FLOOR(RANDOM() * 3 + 1)::integer] AS metodo
-    FROM recargas AS r
-    JOIN "Cajero" AS c
-        ON c."CURP" = r."CURP"
-)
-INSERT INTO "RECARGA" (
-    "idCliente",
-    "numeroTarjeta",
-    "idSucursal",
-    "idRecarga",
-    "CURP",
-    "monto",
-    "fecha",
-    "hora",
-    "métodoAbono"
-)
-SELECT
-    d."idCliente",
-    d."numeroTarjeta",
-    d."idSucursal",
-    maximo.ultimo + ROW_NUMBER() OVER (
-        ORDER BY
-            d."idCliente",
-            d."numeroTarjeta",
-            d.numero_recarga
-    ),
-    d."CURP",
-    d.monto,
-    d.fecha,
-    d.hora,
-    d.metodo
-FROM datos AS d
-CROSS JOIN maximo
-ORDER BY
-    d."idCliente",
-    d.numero_recarga;
-
-
--- ==========================================
--- 26. Inserts de tipoDeJuego
--- ==========================================
-INSERT INTO "tipoDeJuego"
-    ("idTipo", "nombre", "reglaPuntuacion", "condicion")
-VALUES
-    (
-        801,
-        'Ritmo',
-        'Otorga 20 puntos siempre y cuando el puntaje resultante del jugador quede dentro de los primeros 5 lugares.',
-        'El jugador debe quedar dentro de los primeros 5 lugares.'
-    ),
-    (
-        802,
-        'Velocidad',
-        'Otorga 20 puntos siempre y cuando el puntaje resultante del jugador quede dentro de los primeros 5 lugares.',
-        'El jugador debe quedar dentro de los primeros 5 lugares.'
-    ),
-    (
-        803,
-        'Destreza',
-        'Contabiliza 1 punto por cada caso de éxito.',
-        'Cada canasta encestada cuenta como un caso de éxito.'
-    ),
-    (
-        804,
-        'Disparos',
-        'Contabiliza 1 punto por cada caso de éxito.',
-        'Cada disparo acertado en el blanco cuenta como un caso de éxito.'
-    );
-
--- ==========================================
--- 27. Inserts de Juego
--- ==========================================
-WITH tipos AS (
-    SELECT "idTipo", "nombre"
-    FROM "tipoDeJuego"
-    WHERE "idTipo" IN (801, 802, 803, 804)
-),
-ultimo AS (
-    SELECT COALESCE(MAX("idJuego"), 800) AS max_id
-    FROM "Juego"
-)
-INSERT INTO "Juego" ("idJuego", "costo", "nombre", "idTipo")
-SELECT
-    ultimo.max_id + ROW_NUMBER() OVER (
-        ORDER BY tipos."idTipo", n
-    ),
-    10 * (2 + ((n - 1) % 4)),
-    tipos."nombre" || ' ' || LPAD(n::text, 2, '0'),
-    tipos."idTipo"
-FROM tipos
-CROSS JOIN generate_series(1, 25) AS serie(n)
-CROSS JOIN ultimo;
-
-
--- ==========================================
--- 28. Inserts de Máquina
--- ==========================================
-WITH juegos AS MATERIALIZED (
-    SELECT
-        "idJuego",
-        ROW_NUMBER() OVER (ORDER BY "idJuego") AS numero
-    FROM "Juego"
-),
-maquinas AS MATERIALIZED (
-    SELECT
-        ROW_NUMBER() OVER (ORDER BY s."idSucursal", serie.n)
-            + (SELECT COALESCE(MAX("idMaquina"), 0) FROM "Máquina") AS idMaquina,
-        s."idSucursal",
-        serie.n,
-        (FLOOR(RANDOM() * (SELECT COUNT(*) FROM "Juego")) + 1)::integer AS numeroJuego
-    FROM "SUCURSAL" s
-    CROSS JOIN generate_series(1, 3) AS serie(n)
-)
-INSERT INTO "Máquina" ("idMaquina", "estado", "idJuego", "idSucursal")
-SELECT
-    m.idMaquina,
-    (ARRAY['Activa', 'En mantenimiento', 'Fuera de servicio'])[m.n],
-    j."idJuego",
-    m."idSucursal"
-FROM maquinas m
-JOIN juegos j ON j.numero = m.numeroJuego;
-
--- ==========================================
--- 29. Inserts de Mantenimiento
--- ==========================================
-WITH maquinas AS MATERIALIZED (
-    SELECT
-        "idMaquina",
-        "idSucursal",
-        ROW_NUMBER() OVER (ORDER BY RANDOM()) AS orden,
-        COUNT(*) OVER () AS total
-    FROM "Máquina"
-),
-ultimo AS (
-    SELECT COALESCE(MAX("idMantenimiento"), 0) AS id
-    FROM "Mantenimiento"
-),
--- Se decide una sola vez por fila si el técnico será de la misma sucursal (90 %) o no (10 %)
-asignaciones AS MATERIALIZED (
-    SELECT g.n, m."idMaquina", m."idSucursal",
-           (RANDOM() < 0.90) AS misma_sucursal
-    FROM generate_series(1, 1000) AS g(n)
-    JOIN maquinas m ON m.orden = ((g.n - 1) % m.total) + 1
-)
-INSERT INTO "Mantenimiento"
-    ("idMaquina", "idMantenimiento", "fecha",
-     "descripcionProblema", "tipoMantenimiento", "CURP")
-SELECT
-    a."idMaquina",
-    u.id + a.n,
-    DATE '2000-01-01' +
-        FLOOR(
-            RANDOM() * (DATE '2026-11-30' - DATE '2000-01-01' + 1)
-        )::integer,
-    (ARRAY[
-        'Falla en el sonido',
-        'Sobrecalentamiento',
-        'Botones atascados',
-        'Palanca floja',
-        'Pantalla sin imagen',
-        'No reconoce monedas',
-        'Falla eléctrica',
-        'Problemas de conexión'
-    ])[FLOOR(RANDOM() * 8 + 1)::integer],
-    (ARRAY['Preventivo', 'Correctivo'])
-        [FLOOR(RANDOM() * 2 + 1)::integer],
-    tec."CURP"
-FROM asignaciones a
-CROSS JOIN ultimo u
-CROSS JOIN LATERAL (
-    SELECT t."CURP"
-    FROM "Técnico" t
-    WHERE (t."idSucursal" = a."idSucursal") = a.misma_sucursal
-    ORDER BY RANDOM()
-    LIMIT 1
-) AS tec;
-
--- ==========================================
--- 30. Inserts de Partida
--- ==========================================
-WITH maximo AS (
-    SELECT COALESCE(MAX("idPartida"), 0) AS ultimo
-    FROM "Partida"
-),
-vip AS MATERIALIZED (
-    SELECT
-        "idCliente",
-        "numeroTarjeta",
-        (
-            DATE_TRUNC('month', "fecha")
-            + INTERVAL '1 month'
-        )::date AS mes_vip
-    FROM "VISITA"
-    GROUP BY
-        "idCliente",
-        "numeroTarjeta",
-        DATE_TRUNC('month', "fecha")
-    HAVING COUNT(*) >= 10
-),
-tarjetas AS MATERIALIZED (
-    SELECT
-        t."idCliente",
-        t."numeroTarjeta",
-        t."puntosAcumulados",
-        GREATEST(DATE '2000-01-01', t."fechaCompra")
-        + FLOOR(
-            RANDOM() * (
-                DATE '2026-11-30'
-                - GREATEST(DATE '2000-01-01', t."fechaCompra")
-                + 1
-            )
-        )::integer AS fecha,
-        FLOOR(RANDOM() * 6 + 1)::integer AS cantidad_partidas
-    FROM "Tarjeta" AS t
-    WHERE t."fechaCompra" <= DATE '2026-11-30'
-),
-tarjetas_vip AS MATERIALIZED (
-    SELECT
-        t.*,
-        (v."idCliente" IS NOT NULL) AS es_vip
-    FROM tarjetas AS t
-    LEFT JOIN vip AS v
-        ON v."idCliente" = t."idCliente"
-        AND v."numeroTarjeta" = t."numeroTarjeta"
-        AND v.mes_vip = DATE_TRUNC('month', t.fecha)::date
-),
-puntos AS MATERIALIZED (
-    SELECT
-        t.*,
-        exacto.aciertos,
-        anterior.aciertos AS aciertos_anterior,
-        CASE
-            WHEN t.es_vip
-                 AND exacto.aciertos IS NULL
-                 AND t."puntosAcumulados" > 0
-            THEN GREATEST(t.cantidad_partidas, 2)
-            ELSE t.cantidad_partidas
-        END AS total_partidas
-    FROM tarjetas_vip AS t
-    LEFT JOIN LATERAL (
-        SELECT g.n AS aciertos
-        FROM generate_series(
-            GREATEST(
-                0,
-                FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer - 2
-            ),
-            FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer + 2
-        ) AS g(n)
-        WHERE ROUND(g.n * 1.10)::integer =
-              t."puntosAcumulados"
-        LIMIT 1
-    ) AS exacto ON TRUE
-    LEFT JOIN LATERAL (
-        SELECT g.n AS aciertos
-        FROM generate_series(
-            GREATEST(
-                0,
-                FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer - 2
-            ),
-            FLOOR(t."puntosAcumulados"::numeric / 1.10)::integer + 2
-        ) AS g(n)
-        WHERE ROUND(g.n * 1.10)::integer =
-              t."puntosAcumulados" - 1
-        LIMIT 1
-    ) AS anterior ON TRUE
-),
-nuevas AS MATERIALIZED (
-    SELECT
-        t."idCliente",
-        t."numeroTarjeta",
-        m."idMaquina",
-        maximo.ultimo + ROW_NUMBER() OVER (
-            ORDER BY t."idCliente", t."numeroTarjeta", g.n
-        ) AS "idPartida",
-        t.fecha,
-        CASE
-            WHEN NOT t.es_vip THEN
-                (
-                    t."puntosAcumulados" / t.total_partidas
-                )
-                + CASE
-                    WHEN g.n <=
-                         t."puntosAcumulados" % t.total_partidas
-                    THEN 1
-                    ELSE 0
-                  END
-
-            WHEN t.aciertos IS NOT NULL THEN
-                CASE
-                    WHEN g.n = 1 THEN t.aciertos
-                    ELSE 0
-                END
-
-            ELSE
-                CASE
-                    WHEN g.n = 1 THEN t.aciertos_anterior
-                    WHEN g.n = 2 THEN 1
-                    ELSE 0
-                END
-        END AS "puntajeObtenido",
-        t.es_vip,
-        (
-            TIMETZ '07:00:00-06'
-            + FLOOR(RANDOM() * 57600)::integer
-              * INTERVAL '1 second'
-        ) AS hora
-    FROM puntos AS t
-    CROSS JOIN LATERAL generate_series(
-        1, t.total_partidas
-    ) AS g(n)
-    CROSS JOIN maximo
-    CROSS JOIN LATERAL (
-        SELECT
-            ma."idMaquina"
-        FROM "Máquina" AS ma
-        JOIN "Juego" AS j
-            ON j."idJuego" = ma."idJuego"
-        WHERE ma."estado" = 'Activa'
-        AND j."idTipo" IN (803, 804)
-        ORDER BY MD5(
-            ma."idMaquina"::text ||
-            t."idCliente"::text ||
-            t."numeroTarjeta"::text ||
-            g.n::text ||
-            RANDOM()::text
-        )
-        LIMIT 1
-    ) AS m
-)
-INSERT INTO "Partida" (
-    "idCliente",
-    "numeroTarjeta",
-    "idMaquina",
-    "idPartida",
-    "fecha",
-    "puntosGanados",
-    "hora",
-    "puntajeObtenido"
-)
-SELECT
-    n."idCliente",
-    n."numeroTarjeta",
-    n."idMaquina",
-    n."idPartida",
-    n.fecha,
-    CASE
-        WHEN n.es_vip THEN
-            ROUND(n."puntajeObtenido"::numeric * 1.10)::integer
-        ELSE
-            n."puntajeObtenido"
-    END,
-    n.hora,
-    n."puntajeObtenido"
-FROM nuevas AS n;
-
-
 
 COMMIT;

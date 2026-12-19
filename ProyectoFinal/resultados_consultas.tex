@@ -1,0 +1,328 @@
+
+\clearpage
+\section{Resultados de la carga}
+\PanelPuella{PuellaWash}{%
+  \sffamily\noindent
+  \begin{minipage}[t]{.31\linewidth}\raggedright
+    {\Huge\bfseries\color{PuellaTeal}1\,000}\par Clientes y tarjetas
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.30\linewidth}\raggedright
+    {\Huge\bfseries\color{PuellaTeal}1\,000}\par Sucursales
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.30\linewidth}\raggedright
+    {\Huge\bfseries\color{PuellaTeal}3\,000}\par Máquinas
+  \end{minipage}}%
+\vspace{6pt}
+
+La ejecución de los cuatro scripts en una base vacía de PostgreSQL
+18.7 produjo 3\,499 partidas y 1\,490 canjes. El catálogo contiene 100 juegos
+en 4 tipos. De 1\,000 mantenimientos,
+899 fueron atendidos por técnicos de la propia sucursal.
+
+Se verificaron los saldos en pesos y los puntos de las 1\,000
+tarjetas al cierre de la carga. Las quince consultas alcanzaron el mínimo de
+50 filas. Las tablas de las páginas siguientes muestran dos filas de ejemplo.
+Los CSV de \path{Docs/Evidencias/} contienen todos los campos y registros.
+
+\par\vspace{8pt}
+\begingroup
+\renewcommand{\arraystretch}{1.53}%
+\noindent\begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}lr}
+\ReglaTablaPuella
+\TituloTablaPuella{Módulo} & \TituloTablaPuella{Consultas} & \TituloTablaPuella{Filas por consulta}\\
+\ReglaTablaPuella
+Sucursales y personal & Q01--Q03 & 1\,000, 2\,000, 1\,822 \\
+Clientes y tarjetas & Q04--Q06 & 583, 442, 1\,000 \\
+Juegos y mantenimiento & Q07--Q09 & 2\,000, 523, 50 \\
+Recargas y pagos & Q10--Q12 & 1\,749, 4\,261, 1\,000 \\
+Premios y canjes & Q13--Q15 & 385, 19\,981, 1\,000 \\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+
+\clearpage
+\ConsultaPuella{Q01}{Distribución geográfica}
+¿En qué estados se encuentran las sucursales y qué parte de la red representa cada estado?\par\medskip
+\DatosConsultaPuella{1\,000}{\path{Docs/Evidencias/Q01.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Hidalgo & Sucursal Aeropuerto\\
+Estado & Tamaulipas & Tamaulipas\\
+Sucursales del estado & 48 & 48\\
+Porcentaje de la red & 4.80 & 4.80\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Tamaulipas encabeza la distribución con 48 sucursales. El porcentaje se calcula sobre las 1\,000 sedes, aunque el resultado muestra una fila por sucursal.}
+
+\clearpage
+\ConsultaPuella{Q02}{Personal de atención al público}
+¿Quiénes están asignados a atención al público por sucursal y en qué turno?\par\medskip
+\DatosConsultaPuella{2\,000}{\path{Docs/Evidencias/Q02.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Oriente & Sucursal Oriente\\
+Puesto & Cajero & Encargado de premios\\
+Nombre & Maria & Diego\\
+Hora de entrada & 07:00 & 15:00\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{El directorio incluye 1\,000 cajeros y 1\,000 encargados de premios. El identificador de sede permite distinguir sucursales con el mismo nombre.}
+
+\clearpage
+\ConsultaPuella{Q03}{Salarios por puesto}
+¿Qué empleados perciben un salario superior al promedio general de la plantilla?\par\medskip
+\DatosConsultaPuella{1\,822}{\path{Docs/Evidencias/Q03.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Puesto & Gerente & Gerente\\
+Nombre & Orv & Yankee\\
+Apellido paterno & Rumbold & Coate\\
+Salario & 59993.32 & 59985.52\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{La consulta devuelve 1\,822 trabajadores por encima del promedio general. La columna de puesto permite distinguir gerentes, cajeros, encargados y técnicos en el resultado.}
+
+\clearpage
+\ConsultaPuella{Q04}{Estado de tarjetas}
+¿Cómo se distribuyen las tarjetas activas, inactivas y suspendidas por sucursal de venta?\par\medskip
+\DatosConsultaPuella{583}{\path{Docs/Evidencias/Q04.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Bosques & Sucursal Oriente\\
+Tarjetas & 5 & 6\\
+Activas & 5 & 4\\
+Inactivas & 0 & 1\\
+Suspendidas & 0 & 1\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Hay 583 sucursales con tarjetas vendidas y 336 tarjetas activas. El porcentaje usa como denominador las ventas de cada sede.}
+
+\clearpage
+\ConsultaPuella{Q05}{Obtención y permanencia VIP}
+¿Qué clientes obtuvieron o conservaron VIP en 2026 y cuánto duraron sus rachas?\par\medskip
+\DatosConsultaPuella{442}{\path{Docs/Evidencias/Q05.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Cliente & 65 & 135\\
+Meses VIP & 11 & 11\\
+Racha máxima & 11 & 11\\
+Categoría en diciembre & VIP & VIP\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{442 clientes tuvieron categoría VIP al menos un mes y 107 conservaron o alcanzaron la categoría en diciembre. Las visitas de un mes determinan el beneficio del siguiente.}
+
+\clearpage
+\ConsultaPuella{Q06}{Frecuencia de visitas}
+¿Con qué frecuencia visitaron los clientes las sucursales entre junio y noviembre de 2026?\par\medskip
+\DatosConsultaPuella{1\,000}{\path{Docs/Evidencias/Q06.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Cliente & 545 & 967\\
+Visitas & 107 & 106\\
+Sucursales distintas & 27 & 27\\
+Frecuencia & Muy frecuente & Muy frecuente\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{El máximo observado fue de 107 visitas. La consulta incluye clientes sin visitas y usa cuartiles para distinguir los niveles de frecuencia.}
+
+\clearpage
+\ConsultaPuella{Q07}{Máquinas fuera de operación}
+¿Qué máquinas están en mantenimiento o fuera de servicio y en qué sede?\par\medskip
+\DatosConsultaPuella{2\,000}{\path{Docs/Evidencias/Q07.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Oriente & Sucursal Oriente\\
+Máquina & 2 & 3\\
+Estado & En mantenimiento & Fuera de servicio\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{2\,000 de 3\,000 máquinas están en mantenimiento o fuera de servicio, el 66,7\,\% del parque. La salida permite localizar cada unidad.}
+
+\clearpage
+\ConsultaPuella{Q08}{Uso e ingresos por juego}
+¿Cuántas partidas e ingresos registra cada juego por sucursal?\par\medskip
+\DatosConsultaPuella{523}{\path{Docs/Evidencias/Q08.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Aeropuerto & Sucursal Aeropuerto\\
+Juego & Destreza 10 & Destreza 19\\
+Partidas & 10 & 9\\
+Ingresos (MXN) & 300 & 360\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Los 523 grupos reúnen 3\,499 partidas. Los ingresos se calculan con el costo de cada juego por partida en la sede donde se jugó.}
+
+\clearpage
+\ConsultaPuella{Q09}{Rendimiento por juego}
+¿Qué puntajes mínimos, máximos y promedio se observan en los juegos con partidas?\par\medskip
+\DatosConsultaPuella{50}{\path{Docs/Evidencias/Q09.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Juego & Destreza 23 & Disparos 17\\
+Tipo & Destreza & Disparos\\
+Mínimo & 0 & 3\\
+Máximo & 4\,207 & 4\,933\\
+Promedio & 876.55 & 864.16\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Se observó actividad en 50 juegos de destreza y disparos. El mayor promedio del conjunto corresponde a Destreza 23, con 876.55 aciertos de promedio.}
+
+\clearpage
+\ConsultaPuella{Q10}{Recargas por método}
+¿Cuántas recargas registra cada sucursal por medio de abono y cuánto recauda?\par\medskip
+\DatosConsultaPuella{1\,749}{\path{Docs/Evidencias/Q10.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Oriente & Sucursal Oriente\\
+Método & Tarjeta de crédito o débito & PayPal\\
+Recargas & 2 & 2\\
+Monto total (MXN) & 390 & 390\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Se registraron 4\,500 recargas por 1\,096\,580 MXN. El mayor importe acumulado correspondió a Efectivo, con 367\,700 MXN.}
+
+\clearpage
+\ConsultaPuella{Q11}{Recargas por periodo}
+¿Cómo se distribuye la recaudación de recargas en el tiempo y por sede?\par\medskip
+\DatosConsultaPuella{4\,261}{\path{Docs/Evidencias/Q11.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Año & 2\,000 & 2\,000\\
+Mes & 1 & 1\\
+Sucursal & Sucursal Esmeralda & Sucursal Bosques\\
+Recargas & 1 & 1\\
+Monto total (MXN) & 10 & 10\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Al sumar todas las sedes, el periodo 2024-06 obtuvo el mayor importe, 14\,810 MXN. La salida permite verificar el detalle de cada sede.}
+
+\clearpage
+\ConsultaPuella{Q12}{Recurrencia por tarjeta}
+¿Con qué frecuencia se recarga cada tarjeta y cuánto se le abona?\par\medskip
+\DatosConsultaPuella{1\,000}{\path{Docs/Evidencias/Q12.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Tarjeta & 10\,659 & 10\,011\\
+Recargas & 6 & 6\\
+Monto total (MXN) & 2\,200 & 2\,170\\
+Último abono & 2026-03-01 & 2024-11-08\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{1\,000 tarjetas registraron más de un abono. El máximo fue de 6 operaciones para una tarjeta.}
+
+\clearpage
+\ConsultaPuella{Q13}{Premios más canjeados}
+¿Qué premios concentran la demanda de canjes?\par\medskip
+\DatosConsultaPuella{385}{\path{Docs/Evidencias/Q13.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Premio & Taza & Libreta\\
+Identificador & 723 & 919\\
+Unidades & 28 & 25\\
+Sucursales con canjes & 15 & 13\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{El artículo con mayor demanda fue Taza, identificado con el número 723, con 28 unidades. La consulta distingue artículos homónimos por identificador.}
+
+\clearpage
+\ConsultaPuella{Q14}{Inventario y demanda}
+¿Qué existencias hay por premio y sucursal, y qué demanda registran?\par\medskip
+\DatosConsultaPuella{19\,981}{\path{Docs/Evidencias/Q14.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Sucursal & Sucursal Oriente & Sucursal Oriente\\
+Premio & Sin dato & Carrito pequeño\\
+Existencias & Sin dato & 0\\
+Unidades canjeadas & 0 & 0\\
+Disponibilidad & Sin inventario registrado & Agotado\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{El catálogo de inventario contiene 19\,980 pares registrados de sede y premio. La consulta distingue el inventario agotado de la ausencia de un registro de inventario.}
+
+\clearpage
+\ConsultaPuella{Q15}{Frecuencia de canjes}
+¿Cuántas veces canjeó cada cliente durante 2026 y cuántos puntos le quedan?\par\medskip
+\DatosConsultaPuella{1\,000}{\path{Docs/Evidencias/Q15.csv}}
+\begingroup
+\renewcommand{\arraystretch}{1.47}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}}
+\ReglaTablaPuella
+\TituloTablaPuella{Campo} & \TituloTablaPuella{Primera fila} & \TituloTablaPuella{Segunda fila}\\
+\ReglaTablaPuella
+Cliente & 1 & 3\\
+Canjes & 2 & 2\\
+Premios obtenidos & 2 & 2\\
+Puntos disponibles & 2\,047 & 1\,550\\
+\ReglaTablaPuella
+\end{tabular*}\endgroup
+\par\vspace{11pt}
+\LecturaConsultaPuella{Se registraron 1\,490 canjes. La consulta incluye 532 clientes sin canjes, lo que permite medir la participación respecto de toda la base de clientes.}

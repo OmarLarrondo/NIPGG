@@ -27,7 +27,7 @@ ORDER BY posicion_activas, tarjetas DESC, s."idSucursal";
 -- Una visita es una fila de VISITA (tarjeta, sucursal y fecha únicas). Se evalúa de enero a diciembre de 2026.
 WITH meses AS (
     SELECT g::date AS mes, row_number() OVER (ORDER BY g) AS n
-    FROM generate_series(DATE '2026-01-01', DATE '2026-12-01', INTERVAL '1 month') AS g
+    FROM generate_series(DATE '2025-12-01', DATE '2026-12-01', INTERVAL '1 month') AS g
 ), visitas_mes AS (
     SELECT "idCliente", date_trunc('month', "fecha")::date AS mes,
            count(DISTINCT ("idSucursal", "fecha")) AS visitas
@@ -54,7 +54,7 @@ WITH meses AS (
            count(*) FILTER (WHERE e.conserva) AS veces_conservo,
            max(e.visitas) AS mejor_mes_visitas,
            bool_or(e.es_vip) FILTER (WHERE e.mes = DATE '2026-12-01') AS vip_diciembre
-    FROM estatus AS e GROUP BY e."idCliente"
+    FROM estatus AS e WHERE e.mes >= DATE '2026-01-01' GROUP BY e."idCliente"
 )
 SELECT c."idCliente" AS id_cliente,
        c."nombre" || ' ' || c."apellidoPaterno" || ' ' || c."apellidoMaterno" AS cliente,

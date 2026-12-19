@@ -1,4 +1,21 @@
-# PuellaGame · Propuesta de reparto para votación
+# PuellaGame · Proyecto final
+
+El paquete de entrega local se genera en `output/entrega/ProyectoFinal_ÑIPGG.zip`.
+El ZIP reúne el README del equipo, el reporte ejecutivo, los diagramas, los
+cuatro scripts autónomos y las evidencias de Q01 a Q15. Git conserva las
+fuentes y `output/` contiene archivos generados.
+
+En una base PostgreSQL 18 vacía, ejecutar en este orden los archivos
+`ddl_centro_entretenimiento.sql`, `progdb_centro_entretenimiento.sql`,
+`dml_centro_entretenimiento.sql` y `dql_centro_entretenimiento.sql`.
+El poblamiento requiere los disparadores de canjes activos.
+
+Las fuentes de los dos PDF son `README_ÑIPGG.tex` y
+`reporte_centro_entretenimiento.tex`. Para incorporar los PNG al anexo del
+reporte, colocar las tres imágenes dentro de
+`output/entrega/ProyectoFinal_ÑIPGG/Diagramas/` antes de compilar.
+
+## Propuesta de reparto para votación
 
 La propuesta es repartir PuellaGame en cinco áreas. Cada integrante se encargaría de las reglas de su área, el DDL, los datos de prueba, tres consultas y su sección del reporte. Los temas salen del enunciado. El alcance y las reglas de cada área se confirmarían con el Caso de Uso y la retroalimentación de laboratorio.
 

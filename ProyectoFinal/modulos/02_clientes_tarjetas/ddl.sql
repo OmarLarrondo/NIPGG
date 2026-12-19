@@ -1,6 +1,9 @@
 -- Clientes y tarjetas
--- Decisión de equipo: no se modifican Cliente, correoElectrónico, teléfono ni Tarjeta, porque
--- otros módulos las referencian (recargas, canjes, partidas). Solo se refuerza VISITA.
+-- Se conservan las claves que comparten clientes, recargas, canjes y partidas.
+ALTER TABLE "Tarjeta" DROP CONSTRAINT ck_tarjeta_costo,
+    ADD CONSTRAINT ck_tarjeta_costo CHECK ("costoAdquisición" = 20);
+COMMENT ON CONSTRAINT ck_tarjeta_costo ON "Tarjeta" IS
+'El precio de emisión es de 20 pesos. La recarga inicial de 10 se registra aparte.';
 
 -- Regla del Caso de Uso: varias partidas en la misma sucursal y fecha cuentan como una sola visita.
 -- La PK incluye idVisita, así que por sí sola no impide dos visitas de una tarjeta en una sucursal el mismo día.

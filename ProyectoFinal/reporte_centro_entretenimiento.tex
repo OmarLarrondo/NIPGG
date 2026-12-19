@@ -5,39 +5,57 @@
 \usepackage[spanish]{babel}
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx}
-\usepackage{amsmath,amssymb,booktabs,longtable,fancyhdr}
+\usepackage{amsmath,amssymb,booktabs,longtable,fancyhdr,array}
 \usepackage[hidelinks]{hyperref}
+\input{diseno_puellagame}
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{PuellaGame}
-\fancyhead[R]{Fundamentos de Bases de Datos}
-\fancyfoot[L]{Equipo ÑIPGG}
-\fancyfoot[R]{\thepage}
+\fancyhead[L]{\sffamily\bfseries\color{PuellaNavy} PuellaGame}
+\fancyhead[R]{\sffamily\small\color{PuellaMuted} Fundamentos de Bases de Datos}
+\fancyfoot[L]{\sffamily\small\color{PuellaMuted} Equipo ÑIPGG}
+\fancyfoot[R]{\sffamily\bfseries\color{PuellaTeal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{PuellaLine}\leaders\hrule height .55pt\hfill}}
 \setlength{\headheight}{14pt}
-
-\title{\bfseries PuellaGame\\Reporte del proyecto}
-\author{Equipo ÑIPGG\\Facultad de Ciencias, UNAM\\Semestre 2027-1}
-\date{18 de diciembre de 2026}
+\hypersetup{colorlinks=true,linkcolor=PuellaTeal,urlcolor=PuellaTeal,
+  pdftitle={PuellaGame | Reporte del proyecto},pdfauthor={Equipo ÑIPGG}}
+\newcommand{\ConsultaPuella}[2]{%
+  \refstepcounter{subsection}%
+  \addcontentsline{toc}{subsection}{#1 · #2}%
+  \PanelPuella{PuellaNavy}{%
+    {\sffamily\bfseries\small\color{PuellaMint}#1\par}\vspace{3pt}%
+    {\sffamily\bfseries\LARGE\color{white}#2\par}}%
+  \vspace{11pt}%
+}
+\newcommand{\DatosConsultaPuella}[2]{%
+  \PanelPuella{PuellaWash}{%
+    \sffamily
+    {\bfseries\color{PuellaTeal}Filas obtenidas.}\enspace{\large\bfseries #1}\par
+    \vspace{3pt}{\bfseries\color{PuellaTeal}Evidencia.}\enspace #2}%
+  \vspace{9pt}%
+}
+\newcommand{\LecturaConsultaPuella}[1]{\PanelPuella{PuellaPaper}{\color{PuellaInk}#1}}
+\newcommand{\DiagramaPuella}[2]{%
+  \IfFileExists{output/entrega/ProyectoFinal_ÑIPGG/Diagramas/#1.png}{%
+    \includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{output/entrega/ProyectoFinal_ÑIPGG/Diagramas/#1.png}%
+  }{%
+    \PanelPuella{PuellaPaper}{\path{#1.drawio}}
+  }%
+}
 
 \begin{document}
-\maketitle
-\begin{center}
-\begin{tabular}{lr}
-\toprule
-Integrante & Número de cuenta\\
-\midrule
-Omar Alejandro Juárez Larrondo & 322245244\\
-Yahir León Bautista & 322176542\\
-Diego Hernández Gómez & 321069942\\
-Miguel Ángel Jiménez Ramírez & 119000887\\
-Ana Lilia Carballido Camacateco & 315314601\\
-\bottomrule
-\end{tabular}
-\end{center}
-\newpage
+\color{PuellaInk}
+\thispagestyle{empty}
+\vspace*{13mm}
+\HeroPuella{27pt}{52}{Reporte del proyecto}%
+  {Facultad de Ciencias, UNAM \enspace·\enspace Semestre 2027-1}
+\vspace{13mm}
+\noindent\RotuloPuella{EQUIPO ÑIPGG}\hfill{\sffamily\small\color{PuellaMuted}18 de diciembre de 2026}\par
+\vspace{5pt}
+\TablaEquipoPuella
+\clearpage
 \tableofcontents
-\newpage
+\clearpage
 
 \section{Requerimientos y decisiones de diseño}
 PuellaGame reúne información de sucursales, personal, clientes, tarjetas,
@@ -53,9 +71,8 @@ propone la normalización a 3FN como actividad opcional con diez puntos
 porcentuales extra.
 
 Partimos del esquema de la Práctica 08. Cada módulo agrega sus reglas y conserva
-los nombres de tablas e identificadores compartidos. Las diferencias entre el
-esquema de partida y el Caso de Uso se anotan en
-\path{acuerdos.md}.
+los nombres de tablas e identificadores compartidos. El reporte señala el
+alcance de la implementación y las reglas añadidas a la base de la práctica.
 
 \section{Modelo conceptual y modelo relacional}
 El modelo entidad--relación está en \path{mer_centro_entretenimiento.drawio}
@@ -75,115 +92,88 @@ El diagrama \path{mrnorm_centro_entretenimiento.drawio} acompaña la propuesta d
 normalización. Los scripts de la implementación conservan el esquema de las
 prácticas, incluida la categoría en \texttt{Premio}.
 
-\section{Implementación en PostgreSQL}
-La base usa PK, FK, \texttt{UNIQUE}, \texttt{NOT NULL} y \texttt{CHECK}. Mantenemos
-entre comillas los nombres de tablas y columnas heredados, incluso cuando tienen
-acentos o grafías de las prácticas, y usamos \texttt{snake\_case} en los objetos
-nuevos. Las restricciones de cada módulo se encuentran en su archivo
-\texttt{ddl.sql}. La carga general está en
-\path{dml_centro_entretenimento.sql} e incluye 1\,000 sucursales, 1\,000 clientes
-y 1\,000 tarjetas, además de los datos de visitas, recargas, canjes, juegos y
-mantenimiento.
 
-Cada recarga registra la tarjeta, la sucursal, el cajero, la fecha, la hora,
-el monto y el método de abono. La tarjeta se identifica con el par
-(\texttt{idCliente}, \texttt{numeroTarjeta}). Las restricciones del módulo
-exigen un monto positivo y múltiplo de diez. Los medios permitidos son efectivo,
-tarjeta de crédito o débito y PayPal.
+\section{Implementación en PostgreSQL}
+El esquema físico conserva las 30 relaciones del modelo relacional y
+respeta sus nombres y claves compartidas. Las claves primarias identifican
+cada entidad y evento. Las claves foráneas garantizan que sus participantes
+existan, y las restricciones \texttt{NOT NULL}, \texttt{UNIQUE} y \texttt{CHECK}
+fijan la obligatoriedad y los dominios de los datos. Las dos referencias
+diferibles en \texttt{Administrar} completan la asignación de un gerente por
+sucursal y de una sucursal administrada por gerente.
+
+Cada técnico tiene una sucursal de adscripción por su relación con
+\texttt{SUCURSAL}. Un mantenimiento identifica a la máquina y al técnico que
+lo hizo, con lo que se pueden registrar apoyos entre sedes. La carga usa
+principalmente técnicos de la sede de la máquina e incluye apoyos entre
+sucursales. La fecha del evento es posterior o igual a la contratación del
+técnico.
+
+Cada tarjeta cuesta 20 MXN y su primer abono es de 10 MXN. El monto de una
+recarga es un múltiplo positivo de diez y el método de abono es efectivo,
+tarjeta de crédito o débito, o PayPal. La implementación usa una sola fila
+de tarjeta por cliente y conserva la clave compuesta del modelo para
+partidas, visitas y recargas. Con ello se cumple el máximo de una tarjeta
+activa. Registrar un historial con varias tarjetas por persona requeriría
+revisar las referencias de los canjes y la unicidad de las tarjetas activas.
+
+La visita diaria es única por tarjeta y sucursal. El estado VIP se deriva
+del mes anterior, a partir de diez visitas. En los datos de prueba, las
+partidas de destreza y disparos suman un punto por acierto y agregan un
+10\,\% redondeado al entero más cercano cuando corresponde el beneficio VIP.
+También se conserva el catálogo de ritmo y velocidad. El cálculo de
+posiciones competitivas queda representado en las reglas del catálogo.
 
 \subsection{Procedimientos y disparadores}
-El módulo de sucursales y personal verifica con disparadores que una CURP
-corresponda a un solo puesto. El de premios y canjes ofrece el procedimiento
-\texttt{registrar\_canje}. Sus disparadores descuentan los puntos y el
-inventario al insertar un canje y protegen el comprobante contra cambios
-directos. En la prueba modular, los canjes históricos se añadieron antes de
-activar estos disparadores para evitar descontarlos dos veces. Queda pendiente
-el segundo procedimiento solicitado en el enunciado.
-
-\subsection{Datos usados en las consultas}
-El 18 de diciembre se ejecutaron las quince consultas en PostgreSQL 18.4
-sobre el esquema de la Práctica 08, las restricciones de los cinco módulos
-y la carga general del proyecto. Se usó la semilla \texttt{setseed(0.42)}
-para la generación aleatoria de los datos. La carga también usa la fecha del
-sistema para generar recargas.
-
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Módulo & Consultas en orden & Filas por consulta \\
-\midrule
-Sucursales y personal & Q01, Q02, Q03 & 1\,000, 2\,000, 1\,822 \\
-Clientes y tarjetas & Q04, Q05, Q06 & 583, 41, 1\,000 \\
-Juegos y mantenimiento & Q07, Q08, Q09 & 2\,000, 617, 99 \\
-Recargas y pagos & Q10, Q11, Q12 & 1\,322, 2\,836, 998 \\
-Premios y canjes & Q13, Q14, Q15 & 408, 19\,981, 1\,000 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Catorce consultas alcanzaron las cincuenta filas requeridas. Q05 devolvió
-41 clientes que obtuvieron la categoría VIP al menos un mes. Las secciones
-de los módulos 01, 02, 03 y 05 también conservan sus resultados de pruebas
-previas para que coincidan con los CSV publicados. Por ejemplo, Q15 analiza
-160 clientes en la prueba de premios y canjes y 1\,000 en la carga general.
-En los CSV de juegos y mantenimiento, las 656 filas de Q08 corresponden a
-combinaciones de sucursal y juego, y las 100 de Q09 a juegos con partidas.
-
-\input{modulos/01_sucursales_personal/reporte}
-\input{modulos/02_clientes_tarjetas/reporte}
-\input{modulos/03_juegos_mantenimiento/reporte}
-\input{modulos/04_recargas_pagos/reporte}
-
-\textbf{Q10.} ¿Cuánto se recauda en cada sucursal por método de abono? La
-consulta informa el número de operaciones, el total y el promedio para cada
-combinación de sucursal y método. En la carga general se obtuvieron 1\,322
-combinaciones y se registraron 2\,949 recargas que sumaron 768\,940 MXN.
-PayPal fue el método más usado, con 999 operaciones y 264\,390 MXN.
-
-\textbf{Q11.} ¿Cómo cambian los ingresos por recargas de cada sede a lo largo
-del tiempo? Se obtuvieron 2\,836 combinaciones de sucursal, año y mes. Al sumar
-todas las sedes por periodo, noviembre de 2026 registró el mayor total mensual,
-con 18\,410 MXN.
-
-\textbf{Q12.} ¿Con qué frecuencia se recarga cada tarjeta? La salida incluyó
-998 tarjetas con recargas. De ellas, 775 registraron más de una operación y el
-máximo por tarjeta fue de cinco.
-
-\input{modulos/05_premios_canjes/reporte}
-
-\section{Conclusiones}
-La carga general produjo 2\,000 máquinas en mantenimiento o fuera de servicio
-de un total de 3\,000. Q15 permitió revisar la frecuencia de canjes de los
-1\,000 clientes, incluidos quienes no hicieron canjes. El identificador del
-premio permite distinguir artículos con el mismo nombre. La consulta de
-inventario también distingue los artículos agotados de los que carecen de un
-registro de existencias en esa sede.
-
-Al registrar un canje, el comprobante, los puntos y el inventario se actualizan
-en la misma transacción. Los datos sintéticos sirven para probar las consultas y
-las reglas del sistema. Queda por ajustar la carga de visitas para que Q05
-alcance las cincuenta filas solicitadas.
-
-\section{Relación de archivos entregados}
 \begin{description}
-\item[Modelos.] \path{mer_centro_entretenimiento.drawio},
-\path{mr_centro_entretenimiento.drawio} y la propuesta opcional
-\path{mrnorm_centro_entretenimiento.drawio}.
-\item[Creación y carga.] \path{dml_centro_entretenimento.sql} contiene el
-poblamiento general. El esquema de partida está en \path{Practica08/base/DDL.sql}
-y los complementos de definición y programación están en los archivos
-\texttt{ddl.sql} y \texttt{progdb.sql} de los módulos correspondientes. Queda
-pendiente reunirlos en los archivos generales de definición y programación.
-\item[Consultas.] \path{dql_centro_entretenimiento.sql} reúne doce consultas.
-Q07--Q09 están documentadas en este reporte y su SQL se encuentra en
-\path{modulos/03_juegos_mantenimiento/dql.sql}.
-\item[Reporte y evidencias.] La fuente principal es
-\path{reporte_centro_entretenimiento.tex} y las secciones se incluyen desde
-\path{modulos/*/reporte.tex}. Las carpetas de evidencias de los módulos 01, 02,
-03 y 05 contienen las salidas CSV de sus consultas.
+\item[\texttt{registrar\_recarga}] Registra un abono operativo y actualiza
+el saldo en la misma transacción. Bloquea la fila de la tarjeta para
+coordinar abonos simultáneos y valida el estado activo, la fecha y la
+adscripción del cajero. El DDL valida el monto y el método de pago.
+\item[\texttt{registrar\_canje}] Calcula el costo del premio por la cantidad
+solicitada y registra el evento. El disparador \texttt{trg\_aplicar\_canje}
+comprueba el importe, los puntos y las existencias, y descuenta ambos
+recursos. \texttt{trg\_conservar\_canje} protege el comprobante ante cambios y
+borrados directos.
+\item[Exclusividad de puesto.] Cuatro disparadores sobre las tablas de
+personal validan que una misma CURP corresponda a un solo puesto.
 \end{description}
-Los lineamientos piden un ZIP con \texttt{Diagramas/}, \texttt{SQL/},
-\texttt{Docs/} y \texttt{README\_ÑIPGG.pdf}. La entrega también debe incluir los
-diagramas en formato de imagen.
+La carga sintética registra partidas, visitas, recargas y canjes antes de
+ejecutar el DQL. El saldo al cierre equivale a los abonos menos el costo de
+las partidas. Los puntos al cierre equivalen a los puntos ganados menos los
+canjes. La carga registra canjes después de las partidas y usa el mismo
+disparador de descuento que un alta operativa.
 
+\input{resultados_consultas}
+
+\clearpage
+\section{Relación de archivos}
+\begin{description}
+\item[\texttt{Diagramas/}] Los modelos \path{mer_centro_entretenimiento},
+\path{mr_centro_entretenimiento} y \path{mrnorm_centro_entretenimiento}
+en formato Draw.io y PNG. Las imágenes se reproducen en el anexo.
+\item[\texttt{SQL/}] \path{ddl_centro_entretenimiento.sql},
+\path{progdb_centro_entretenimiento.sql},
+\path{dml_centro_entretenimiento.sql} y
+\path{dql_centro_entretenimiento.sql}. El README indica el orden de ejecución.
+\item[\texttt{Docs/}] Este reporte y las salidas completas de Q01 a Q15, en
+archivos CSV bajo \path{Docs/Evidencias/}.
+\item[\texttt{README\_ÑIPGG.pdf}] Identificación del equipo y guía de ejecución.
+\end{description}
+\clearpage
+\section{Anexo de diagramas}
+\noindent\textbf{Modelo entidad--relación.} Sucursales, personal, operaciones
+de tarjetas, juegos, máquinas, mantenimiento y canjes.
+\par\smallskip
+\noindent\DiagramaPuella{mer_centro_entretenimiento}{.76}
+\clearpage
+\noindent\textbf{Modelo relacional.} Relaciones y llaves que sustentan el
+esquema físico del proyecto.
+\par\smallskip
+\noindent\DiagramaPuella{mr_centro_entretenimiento}{.80}
+\clearpage
+\noindent\textbf{Modelo relacional en 3FN.} Propuesta y dependencias
+descritas en la sección de normalización.
+\par\smallskip
+\noindent\DiagramaPuella{mrnorm_centro_entretenimiento}{.80}
 \end{document}

@@ -1,0 +1,56 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage[margin=23mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{diseno_puellagame}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newsavebox{\CodigoPuella}
+\begin{document}
+\thispagestyle{empty}
+\color{PuellaInk}
+\HeroPuella{13pt}{34}{Proyecto final del equipo ÑIPGG}%
+  {Facultad de Ciencias, UNAM \enspace·\enspace Semestre 2027-1}
+
+\section*{Integrantes}
+\TablaEquipoPuella
+
+\section*{Ejecución}
+Desde la raíz del ZIP extraído, ejecutar en una base PostgreSQL 18 recién
+creada. \texttt{ON\_ERROR\_STOP} detiene la carga si falla una sentencia.
+
+\begin{lrbox}{\CodigoPuella}
+\begin{minipage}{\dimexpr\linewidth-24pt\relax}
+\small
+\begin{verbatim}
+createdb -E UTF8 puellagame
+psql -X -v ON_ERROR_STOP=1 -d puellagame \
+  -f SQL/ddl_centro_entretenimiento.sql \
+  -f SQL/progdb_centro_entretenimiento.sql \
+  -f SQL/dml_centro_entretenimiento.sql \
+  -f SQL/dql_centro_entretenimiento.sql
+\end{verbatim}
+\end{minipage}
+\end{lrbox}
+\noindent\begingroup
+\setlength{\fboxsep}{12pt}%
+\colorbox{PuellaPaper}{\usebox{\CodigoPuella}}%
+\endgroup\par
+
+El esquema crea las tablas y sus restricciones. Los disparadores y los
+procedimientos se instalan antes del poblamiento. La carga se ejecuta una vez
+y el último archivo devuelve las consultas Q01 a Q15 en orden.
+
+\section*{Contenido}
+\begin{description}
+\item[\texttt{Diagramas/}] Modelos entidad--relación, relacional y propuesta
+en tercera forma normal. Cada modelo se entrega en Draw.io y PNG.
+\item[\texttt{SQL/}] Creación, programación, poblamiento y consultas.
+\item[\texttt{Docs/}] Reporte ejecutivo y resultados completos de las quince
+consultas en \texttt{Evidencias/}. Los archivos CSV están en UTF-8.
+\end{description}
+\end{document}

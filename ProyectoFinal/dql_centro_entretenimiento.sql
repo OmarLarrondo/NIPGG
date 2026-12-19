@@ -1,4 +1,4 @@
--- PuellaGame | PostgreSQL | Pendientes: Q07, Q08, Q09
+-- PuellaGame | PostgreSQL | Consultas Q01 a Q15
 
 -- Fuente: modulos/01_sucursales_personal/dql.sql
 -- Q01 | Presencia geográfica por sede y peso de la entidad en toda la red.
@@ -90,7 +90,7 @@ ORDER BY posicion_activas, tarjetas DESC, s."idSucursal";
 -- Una visita es una fila de VISITA (tarjeta, sucursal y fecha únicas). Se evalúa de enero a diciembre de 2026.
 WITH meses AS (
     SELECT g::date AS mes, row_number() OVER (ORDER BY g) AS n
-    FROM generate_series(DATE '2026-01-01', DATE '2026-12-01', INTERVAL '1 month') AS g
+    FROM generate_series(DATE '2025-12-01', DATE '2026-12-01', INTERVAL '1 month') AS g
 ), visitas_mes AS (
     SELECT "idCliente", date_trunc('month', "fecha")::date AS mes,
            count(DISTINCT ("idSucursal", "fecha")) AS visitas
@@ -117,7 +117,7 @@ WITH meses AS (
            count(*) FILTER (WHERE e.conserva) AS veces_conservo,
            max(e.visitas) AS mejor_mes_visitas,
            bool_or(e.es_vip) FILTER (WHERE e.mes = DATE '2026-12-01') AS vip_diciembre
-    FROM estatus AS e GROUP BY e."idCliente"
+    FROM estatus AS e WHERE e.mes >= DATE '2026-01-01' GROUP BY e."idCliente"
 )
 SELECT c."idCliente" AS id_cliente,
        c."nombre" || ' ' || c."apellidoPaterno" || ' ' || c."apellidoMaterno" AS cliente,
@@ -168,6 +168,43 @@ ORDER BY n.visitas DESC, c."idCliente";
 -- Consultas 07 a 09. Verificar al menos 50 filas por consulta.
 
 -- Fuente: modulos/04_recargas_pagos/dql.sql
+-- Q07 | Máquinas en mantenimiento o fuera de servicio.
+SELECT s."idSucursal",
+       s."nombre" AS sucursal,
+       m."idMaquina",
+       m."estado"
+FROM "Máquina" m
+JOIN "SUCURSAL" s ON s."idSucursal" = m."idSucursal"
+WHERE m."estado" IN ('En mantenimiento', 'Fuera de servicio')
+ORDER BY s."idSucursal", m."idMaquina";
+
+-- Q08 | Juegos más utilizados y los ingresos que genera cada uno por sucursal.
+SELECT s."nombre"            AS sucursal,
+       j."nombre"            AS juego,
+       count(p."idPartida")  AS partidas_jugadas,
+       sum(j."costo")        AS ingresos
+FROM "Partida" AS p
+INNER JOIN "Máquina"  AS m ON p."idMaquina"  = m."idMaquina"
+INNER JOIN "Juego"    AS j ON m."idJuego"    = j."idJuego"
+INNER JOIN "SUCURSAL" AS s ON m."idSucursal" = s."idSucursal"
+GROUP BY s."idSucursal", s."nombre", j."idJuego", j."nombre"
+ORDER BY s."nombre", partidas_jugadas DESC, j."nombre", s."idSucursal", j."idJuego";
+
+-- Q09 | Rendimiento de jugadores por juego.
+-- Se agrupa por idJuego para no mezclar juegos con el mismo nombre.
+SELECT
+    j."nombre",
+    t."nombre" AS "tipo de juego",
+    MIN(p."puntajeObtenido") AS "puntaje mínimo",
+    MAX(p."puntajeObtenido") AS "puntaje máximo",
+    ROUND(AVG(p."puntajeObtenido"), 2) AS "puntaje promedio"
+FROM "Juego" AS j
+JOIN "tipoDeJuego" AS t ON t."idTipo" = j."idTipo"
+JOIN "Máquina" AS m ON m."idJuego" = j."idJuego"
+JOIN "Partida" AS p ON p."idMaquina" = m."idMaquina"
+GROUP BY j."idJuego", j."nombre", t."nombre"
+ORDER BY AVG(p."puntajeObtenido") DESC, j."nombre", j."idJuego";
+
 -- Q10: Distribución de recargas por sucursal y método de abono.
 -- Se obtiene la cantidad de operaciones y el monto recaudado
 -- para cada combinación de sucursal y método de abono.

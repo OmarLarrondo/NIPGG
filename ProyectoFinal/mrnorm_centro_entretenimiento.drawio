@@ -10,7 +10,7 @@
         <mxCell id="norm-key" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="PK · clave primaria     CA · candidata alternativa     FK · clave foránea     CA1 · columnas de una misma candidata en VISITA" vertex="1">
           <mxGeometry height="29" width="2100" x="55" y="57" as="geometry" />
         </mxCell>
-        <mxCell id="norm-scope" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="Tarjeta y sus referencias usan provisionalmente una tarjeta por cliente. VISITA usa la clave diaria. La tarifa fija de emisión se recupera como 20 MXN." vertex="1">
+        <mxCell id="norm-scope" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="El modelo usa una sola tarjeta por cliente. VISITA se identifica por cliente, sucursal y fecha. La tarifa fija de emisión se recupera como 20 MXN." vertex="1">
           <mxGeometry height="29" width="2100" x="55" y="88" as="geometry" />
         </mxCell>
         <mxCell id="norm-puntos-premio" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontSize=14;" value="PuntosPremio" vertex="1">

@@ -1,0 +1,57 @@
+\usepackage{xcolor}
+
+\definecolor{PuellaNavy}{HTML}{14243D}
+\definecolor{PuellaInk}{HTML}{1C2B3D}
+\definecolor{PuellaMuted}{HTML}{4E6276}
+\definecolor{PuellaTeal}{HTML}{086856}
+\definecolor{PuellaMint}{HTML}{BCEBD9}
+\definecolor{PuellaWash}{HTML}{EDF6F4}
+\definecolor{PuellaPaper}{HTML}{F4F7FB}
+\definecolor{PuellaLine}{HTML}{CBD9E5}
+
+\newcommand{\RotuloPuella}[1]{{\sffamily\bfseries\small\color{PuellaTeal}#1}}
+\newcommand{\TituloTablaPuella}[1]{{\sffamily\bfseries\color{PuellaTeal}#1}}
+\newcommand{\ReglaTablaPuella}{\noalign{\begingroup\color{PuellaLine}\hrule height .65pt\endgroup}}
+\newcommand{\PanelPuella}[2]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{12pt}%
+  \colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#2\end{minipage}}%
+  \endgroup\par
+}
+\newcommand{\HeroPuella}[4]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{PuellaNavy}{\begin{minipage}{\linewidth}%
+    \textcolor{PuellaMint}{\rule{\linewidth}{3pt}}\par
+    \vspace{#1}\hspace*{18pt}%
+    \begin{minipage}{\dimexpr\linewidth-36pt\relax}%
+      \sffamily\color{white}%
+      {\small\bfseries\color{PuellaMint} FUNDAMENTOS DE BASES DE DATOS}\par
+      \vspace{5pt}%
+      {\fontsize{#2}{#2}\selectfont\bfseries PuellaGame\par}%
+      \vspace{5pt}{\large #3\par}%
+      \vspace{7pt}{\small\color{PuellaMint} #4\par}%
+    \end{minipage}\par\vspace{#1}%
+  \end{minipage}}\endgroup\par
+}
+\newcommand{\TablaEquipoPuella}{%
+  \begingroup
+  \renewcommand{\arraystretch}{1.30}%
+  \noindent\begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+    \ReglaTablaPuella
+    \TituloTablaPuella{Nombre completo} & \TituloTablaPuella{Número de cuenta}\\
+    \ReglaTablaPuella
+    Omar Alejandro Juárez Larrondo & 322245244\\
+    Yahir León Bautista & 322176542\\
+    Diego Hernández Gómez & 321069942\\
+    Miguel Ángel Jiménez Ramírez & 119000887\\
+    Ana Lilia Carballido Camacateco & 315314601\\
+    \ReglaTablaPuella
+  \end{tabular*}\endgroup\par
+}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.5ex \@plus -1ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\sffamily\Large\bfseries\color{PuellaNavy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.1ex \@plus -.7ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{PuellaTeal}}}
+\makeatother
